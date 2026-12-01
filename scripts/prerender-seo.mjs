@@ -1702,9 +1702,10 @@ const SEO_PAGES = [
                   var total = slice.length;
                   var parts = slice.map(function(m, idx){
                     var num = total - idx;
+                    var ord = num === 1 ? '1st' : num === 2 ? '2nd' : num === 3 ? '3rd' : num + 'th';
                     var note = NAMES[m % 12] + (Math.floor(m / 12) - 1);
                     var hz = a4 * Math.pow(2, (m - 69) / 12);
-                    return num + 'th ' + note + ' (' + hz.toFixed(2) + ' Hz)';
+                    return ord + ' ' + note + ' (' + hz.toFixed(2) + ' Hz)';
                   });
                   oEl.textContent = sys.name + ' (' + courses + '-Course @ A4=' + a4 + ' Hz): ' + parts.join(' | ') + ' — Ideal Scale: ' + sys.scale + '.';
                 }
@@ -2178,7 +2179,8 @@ const SEO_PAGES = [
                     var hz = a4 * Math.pow(2, (m - 69) / 12);
                     return LABELS[i] + ' (' + hz.toFixed(2) + ' Hz)';
                   });
-                  oEl.textContent = 'Drop C (' + sc + '" Scale · ' + fl + ' @ A4=' + a4 + ' Hz): Recommended Gauge ' + r.set + ' (Low C2 ~' + r.lbs + ' — ' + r.tip + ') — Targets: ' + parts.join(' | ') + '.';
+                  var flLabel = fl === 'light' ? 'Light' : fl === 'tight' ? 'Tight' : 'Balanced';
+                  oEl.textContent = 'Drop C (' + sc + '" Scale · ' + flLabel + ' @ A4=' + a4 + ' Hz): Recommended Gauge ' + r.set + ' (Low C2 ~' + r.lbs + ' — ' + r.tip + ') — Targets: ' + parts.join(' | ') + '.';
                 }
                 if(bEl) bEl.addEventListener('click', calc);
                 if(sEl) sEl.addEventListener('change', calc);
