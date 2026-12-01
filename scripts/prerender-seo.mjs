@@ -1599,6 +1599,615 @@ const SEO_PAGES = [
             </p>
           </section>`,
   },
+  {
+    slug: 'oud-tuner',
+    canonicalPath: '/oud-tuner',
+    priority: '0.88',
+    keyword: 'online oud tuner',
+    title: 'Online Oud Tuner - Arabic & Turkish Tuning | PluckBench',
+    description:
+      'Tune your Arabic, Turkish, or Iraqi oud free online via microphone. Lock C-F-A-D-G-C or D-A-B-E-A-D courses accurately with maqam charts and peg tips!',
+    h1: 'Online Oud Tuner — Arabic (C-F-A-D-G-C), Turkish (D-A-B-E-A-D) & Iraqi Maqam Tuning',
+    instrumentName: 'Arabic, Turkish & Iraqi Oud (5-Course & 6-Course)',
+    tuningSummary: 'Arabic Standard (C2-F2-A2-D3-G3-C4) · Turkish Standard (D2-A2-B2-E3-A3-D4)',
+    freqRange: '65.41 Hz (Arabic Low C2) – 349.23 Hz (Iraqi High F4)',
+    timbreDesc: 'warm nylon-and-silver-wound short-neck lute reference tones modeled for fretless bowls',
+    tuningRows: [
+      ['6th Course (Lowest Bass)', 'Arabic C2 / Turkish D2 / Iraqi F2', '65.41 / 73.42 / 87.31 Hz', 'Usually Single String (Bamm / Qarar)'],
+      ['5th Course (Low-Mid)', 'Arabic F2 / Turkish A2 / Iraqi C3', '87.31 / 110.00 / 130.81 Hz', 'Doubled Wound Course — Tune Unison'],
+      ['4th Course (Middle Bass)', 'Arabic A2 / Turkish B2 / Iraqi D3', '110.00 / 123.47 / 146.83 Hz', 'Key Reference Anchor (Yegah / Ashiran)'],
+      ['3rd Course (Middle)', 'Arabic D3 / Turkish E3 / Iraqi G3', '146.83 / 164.81 / 196.00 Hz', 'Core Maqam Center (Dukah / Neva)'],
+      ['2nd Course (Treble)', 'Arabic G3 / Turkish A3 / Iraqi C4', '196.00 / 220.00 / 261.63 Hz', 'Clear Nylon / PVDF — Check Both Strings'],
+      ['1st Course (Highest)', 'Arabic C4 / Turkish D4 / Iraqi F4', '261.63 / 293.66 / 349.23 Hz', 'Highest Tension — Turn Peg Slowly'],
+    ],
+    faq: [
+      {
+        q: 'What is the difference between Arabic oud tuning and Turkish oud tuning?',
+        a: 'Standard 6-course Arabic oud tuning is C2-F2-A2-D3-G3-C4 (often called C-to-C tuning), which suits longer ~60–62 cm Arabic scales and produces a deep, warm resonance. Standard Turkish oud tuning sits one whole step higher at D2-A2-B2-E3-A3-D4 (or C#2-F#2-B2-E3-A3-D4) for shorter ~58.5 cm Turkish scales and brighter tonal projection.',
+      },
+      {
+        q: 'Should I tune both strings of a doubled oud course at the same time?',
+        a: 'No. Mute one string of the pair lightly with your fretting-hand finger while plucking the other string cleanly with your risha (plectrum). Once the first string locks within ±2 cents, tune the second string to the exact same frequency and verify zero acoustic beating when plucked together.',
+      },
+      {
+        q: 'How do I stop wooden oud friction pegs from slipping out of tune?',
+        a: 'Push the ebony or rosewood peg gently inward into the pegbox while turning up to pitch. If a peg repeatedly slips during seasonal humidity changes, pull it out slightly and apply a light dusting of peg chalk or Hill peg compound rather than forcing it deeper.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive Oud Regional Tuning &amp; Course Frequency Calculator (Arabic / Turkish / Iraqi)
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Because the oud is played across Egypt, Syria, Lebanon, Iraq, Turkey, and Greece with different bowl sizes and string scale lengths (58.5 cm to 62 cm), there is no single universal tuning. Select your regional school, 5-course or 6-course layout, and reference A4 pitch below to compute every course target frequency instantly:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="oudSystemSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Regional Oud Tuning School</label>
+                <select id="oudSystemSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="arabic_c" selected>Arabic Standard (C2-F2-A2-D3-G3-C4)</option>
+                  <option value="arabic_f">Arabic High-F / Syrian (F2-A2-D3-G3-C4-F4)</option>
+                  <option value="turkish_d">Turkish Standard (D2-A2-B2-E3-A3-D4)</option>
+                  <option value="turkish_cs">Turkish Bolahenk (C#2-F#2-B2-E3-A3-D4)</option>
+                  <option value="iraqi_f">Iraqi / Munir Bashir (F2-C3-D3-G3-C4-F4)</option>
+                </select>
+              </div>
+              <div>
+                <label for="oudCourseSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Course Configuration</label>
+                <select id="oudCourseSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="6" selected>6-Course Oud (11 Strings: 5 Doubled + 1 Bass)</option>
+                  <option value="5">5-Course Traditional Oud (10 Strings)</option>
+                </select>
+              </div>
+              <div>
+                <label for="oudA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Reference Pitch A4 (Hz)</label>
+                <input id="oudA4Input" type="number" value="440" min="415" max="452" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="oudCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate Oud Course Frequencies &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Modal Scales &amp; Theory eBooks &rarr;</a>
+                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Book Live Oud Session Players on Fiverr &rarr;</a>
+              </div>
+            </div>
+            <div id="oudCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Arabic Standard (6-Course @ A4=440 Hz): 6th C2 (65.41 Hz) | 5th F2 (87.31 Hz) | 4th A2 (110.00 Hz) | 3rd D3 (146.83 Hz) | 2nd G3 (196.00 Hz) | 1st C4 (261.63 Hz) — Ideal Scale: 60–62 cm Arabic Oud.
+            </div>
+            <script>
+            (function(){
+              var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+              var SYSTEMS = {
+                arabic_c:  { name: 'Arabic Standard', midis: [36, 41, 45, 50, 55, 60], scale: '60–62 cm Arabic Oud (C-to-C)' },
+                arabic_f:  { name: 'Arabic High-F / Syrian', midis: [41, 45, 50, 55, 60, 65], scale: '59–61 cm Syrian/Egyptian Oud (High F4 treble)' },
+                turkish_d: { name: 'Turkish Standard', midis: [38, 45, 47, 52, 57, 62], scale: '58.5 cm Turkish Oud (Bolahenk D-to-D)' },
+                turkish_cs:{ name: 'Turkish C# Bolahenk', midis: [37, 42, 47, 52, 57, 62], scale: '58.5 cm Turkish Classical Ensemble' },
+                iraqi_f:   { name: 'Iraqi / Munir Bashir', midis: [41, 48, 50, 55, 60, 65], scale: '61–62 cm Iraqi Floating-Bridge Oud' }
+              };
+              function initOud(){
+                var sEl = document.getElementById('oudSystemSelect');
+                var cEl = document.getElementById('oudCourseSelect');
+                var aEl = document.getElementById('oudA4Input');
+                var bEl = document.getElementById('oudCalcBtn');
+                var oEl = document.getElementById('oudCalcResult');
+                function calc(){
+                  if(!sEl || !cEl || !aEl || !oEl) return;
+                  var sys = SYSTEMS[sEl.value] || SYSTEMS.arabic_c;
+                  var courses = parseInt(cEl.value, 10) || 6;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var slice = courses === 5 ? sys.midis.slice(1) : sys.midis;
+                  var total = slice.length;
+                  var parts = slice.map(function(m, idx){
+                    var num = total - idx;
+                    var note = NAMES[m % 12] + (Math.floor(m / 12) - 1);
+                    var hz = a4 * Math.pow(2, (m - 69) / 12);
+                    return num + 'th ' + note + ' (' + hz.toFixed(2) + ' Hz)';
+                  });
+                  oEl.textContent = sys.name + ' (' + courses + '-Course @ A4=' + a4 + ' Hz): ' + parts.join(' | ') + ' — Ideal Scale: ' + sys.scale + '.';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(sEl) sEl.addEventListener('change', calc);
+                if(cEl) cEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initOud); else initOud();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Oud Tuning Workflow: Double-Course Unison, Friction Pegs &amp; Maqam Intonation
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Tuning a fretless 11-string oud demands a gentler technique than a steel-string guitar with geared machine heads. Because traditional ouds rely on tapered hardwood friction pegs and lightweight spruce soundboards without heavy internal bracing, sudden tension spikes can either slip the peg or stress the bridge. Follow this five-step sequence with our <strong>online oud tuner</strong>:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Verify String Set Tension Matches Your Scale Length:</strong> Never tune an Arabic 61.5 cm oud set up to Turkish D4 pitch unless the strings are specifically rated for Turkish tension—over-tensioning an Arabic soundboard can warp the belly near the bridge.</li>
+              <li><strong>Lock the Center Anchor Course First (3rd &amp; 4th Courses):</strong> Start with the middle wound courses (Arabic D3 &amp; A2, or Turkish E3 &amp; B2) so the bridge settles evenly across the soundboard before pulling up the treble C4/D4 courses.</li>
+              <li><strong>Tune One String of Each Pair at a Time:</strong> Rest a fingertip gently on the twin string while striking a single string with your risha near the main rosette. Lock within ±2 cents, then release and match the second string until the slow acoustic wave ("beating") disappears completely.</li>
+              <li><strong>Seat Friction Pegs With Inward Pressure:</strong> Always approach the target pitch from slightly flat, rotating upward while pressing the peg smoothly into the pegbox cheek. This seats the wood taper firmly without needing excessive torque.</li>
+              <li><strong>Use Open Courses to Anchor Maqam Quarter-Tones:</strong> While open oud strings themselves are tuned to pure fourths and fifths (or standard 12-TET in ensembles), your open courses act as constant drone references when stopping neutral thirds and half-flat notes in Maqam Rast, Bayati, Saba, and Hijaz.</li>
+            </ol>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">Arabic vs. Turkish vs. Iraqi Oud Quick Comparison</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">Tradition</th>
+                    <th class="py-2 pr-3">Typical Scale Length</th>
+                    <th class="py-2 pr-3">Standard 6-Course Notes</th>
+                    <th class="py-2">Acoustic Character</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Arabic (Egyptian / Syrian)</td><td class="py-1.5 pr-3 font-mono">60.0 – 62.0 cm</td><td class="py-1.5 pr-3 font-mono text-emerald-400">C2-F2-A2-D3-G3-C4</td><td class="py-1.5">Deep, resonant bass sustain; warm romantic phrasing</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Turkish (Bolahenk)</td><td class="py-1.5 pr-3 font-mono">58.5 cm</td><td class="py-1.5 pr-3 font-mono text-emerald-400">D2-A2-B2-E3-A3-D4</td><td class="py-1.5">Bright, crisp articulation for rapid Ottoman repertoire</td></tr>
+                  <tr><td class="py-1.5 pr-3 font-semibold">Iraqi (Floating Bridge)</td><td class="py-1.5 pr-3 font-mono">61.0 – 62.0 cm</td><td class="py-1.5 pr-3 font-mono text-emerald-400">F2-C3-D3-G3-C4-F4</td><td class="py-1.5">Guitar-like clarity with wide melodic range on treble F4</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Playing in a historical ensemble or testing pure fifth resonance? Compare 12-TET vs. Pythagorean intervals in our <a href="/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator" class="text-emerald-400 underline">Pitch Frequency &amp; Temperament Calculator</a> or explore acoustic beating ratios in our <a href="/interval-ear-trainer-frequency-ratio-calculator" class="text-emerald-400 underline">Interval Ratio &amp; Beat Frequency Tool</a>.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'shamisen-tuner',
+    canonicalPath: '/shamisen-tuner',
+    priority: '0.88',
+    keyword: 'online shamisen tuner',
+    title: 'Online Shamisen Tuner - Honchoshi & Niagari | PluckBench',
+    description:
+      'Tune your shamisen to Honchoshi, Niagari, or Sansagari via microphone. Calculate exact Hz by traditional hon base pitch with Tsugaru & Nagauta guides!',
+    h1: 'Online Shamisen Tuner — Honchōshi, Niagari & Sansagari Calibration by Hon Base Pitch',
+    instrumentName: 'Japanese Shamisen (Tsugaru, Nagauta, Jiuta & Sanshin)',
+    tuningSummary: 'Honchōshi (P4 + P5) · Niagari (P5 + P4) · Sansagari (P4 + P4) — Relative to Hon Pitch',
+    freqRange: '123.47 Hz (1-Hon B2) – 415.30 Hz (10-Hon G#4)',
+    timbreDesc: 'crisp percussive bachi-plucked shamisen and lute reference tones for clean interval locking',
+    tuningRows: [
+      ['1st String (Ichi-no-ito · 一の糸)', 'Base Pitch (4-Hon = D3)', '146.83 Hz (at 4-Hon)', 'Thickest String — Passes Over Sawari Groove'],
+      ['2nd String (Ni-no-ito · 二の糸)', 'Honchōshi G3 / Niagari A3', '196.00 Hz / 220.00 Hz', 'Middle String — Raises 1 Whole Step for Niagari'],
+      ['3rd String (San-no-ito · 三の糸)', 'Honchōshi D4 / Sansagari C4', '293.66 Hz / 261.63 Hz', 'Thinnest Melody String — Drops 1 Step for Sansagari'],
+    ],
+    faq: [
+      {
+        q: 'What are the three main shamisen tunings (Honchoshi, Niagari, Sansagari)?',
+        a: 'Shamisen tunings are defined by relative intervals rather than fixed absolute notes: Honchōshi tunes 1st-to-2nd a perfect fourth and 2nd-to-3rd a perfect fifth (e.g., D3-G3-D4). Niagari raises the 2nd string up a whole step (D3-A3-D4, popular in Tsugaru shamisen). Sansagari lowers the 3rd string down a whole step (D3-G3-C4) for lyrical, melancholic pieces.',
+      },
+      {
+        q: 'What does 4-hon (四本) mean on a shamisen tuner?',
+        a: 'In traditional Japanese pitch numbering (hon / 本), each hon step rises by one semitone to match a vocalist’s comfortable range. On standard modern shamisen pitch pipes (chōshibue), 1-hon is B2, 2-hon is C3, 3-hon is C#3, 4-hon is D3 (146.83 Hz), 5-hon is D#3, and 6-hon is E3. Most Tsugaru and Nagauta beginners start at 4-hon (D3) or 3-hon (C#3).',
+      },
+      {
+        q: 'Why does the sawari buzz affect my shamisen tuner reading on the 1st string?',
+        a: 'The azuma-sawari (buzz adjuster) adds rich overtone harmonics that give the shamisen its signature voice, but heavy buzz can confuse basic tuners into reading an octave high. Turn the sawari screw back slightly while locking the fundamental pitch on Ichi-no-ito, then dial your preferred sawari shimmer back in afterward.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive Shamisen Hon (本) Base-Pitch &amp; Tuning Mode Calculator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Unlike Western guitars locked to one standard key, shamisen players transpose their entire instrument up or down by <strong>hon (本)</strong> steps to fit the singer, the ensemble, or the seasonal tension of silk and Tetron strings. Pick your <em>hon</em> base pitch and tuning mode below to get exact note names and target Hz for all three strings:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="shamiModeSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Shamisen Tuning Mode (調子)</label>
+                <select id="shamiModeSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="honchoshi" selected>Honchōshi (本調子 — 4th + 5th, Standard)</option>
+                  <option value="niagari">Niagari (二上り — 5th + 4th, Tsugaru / Bright)</option>
+                  <option value="sansagari">Sansagari (三下り — 4th + 4th, Lyrical)</option>
+                </select>
+              </div>
+              <div>
+                <label for="shamiHonSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Base Pitch (1st String · Hon 本)</label>
+                <select id="shamiHonSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="47">1-Hon (一本 · B2 — Low / Jiuta)</option>
+                  <option value="48">2-Hon (二本 · C3 — Common Tsugaru)</option>
+                  <option value="49">3-Hon (三本 · C#3 — Tsugaru / Folk)</option>
+                  <option value="50" selected>4-Hon (四本 · D3 — Standard Reference)</option>
+                  <option value="51">5-Hon (五本 · D#3 — Medium Bright)</option>
+                  <option value="52">6-Hon (六本 · E3 — Classic Nagauta)</option>
+                  <option value="53">7-Hon (七本 · F3 — High Vocal)</option>
+                  <option value="54">8-Hon (八本 · F#3 — High Nagauta)</option>
+                  <option value="55">9-Hon (九本 · G3 — Very High)</option>
+                </select>
+              </div>
+              <div>
+                <label for="shamiA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Reference Pitch A4 (Hz)</label>
+                <input id="shamiA4Input" type="number" value="440" min="430" max="448" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="shamiCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate Shamisen 3-String Hz &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Music Theory &amp; Scale eBooks &rarr;</a>
+                <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#ea580c !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Shop Musician Practice Accessories &rarr;</a>
+              </div>
+            </div>
+            <div id="shamiCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Honchōshi @ 4-Hon (A4=440 Hz): 1st Ichi-no-ito D3 (146.83 Hz) | 2nd Ni-no-ito G3 (196.00 Hz) | 3rd San-no-ito D4 (293.66 Hz) — Interval Ratio: Perfect 4th + Perfect 5th (1st &amp; 3rd form a pure octave).
+            </div>
+            <script>
+            (function(){
+              var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+              var MODES = {
+                honchoshi: { label: 'Honchōshi (本調子)', offsets: [0, 5, 12], desc: 'Perfect 4th + Perfect 5th (1st & 3rd form a pure octave)' },
+                niagari:   { label: 'Niagari (二上り)',   offsets: [0, 7, 12], desc: 'Perfect 5th + Perfect 4th (classic Tsugaru driving drone)' },
+                sansagari: { label: 'Sansagari (三下り)', offsets: [0, 5, 10], desc: 'Perfect 4th + Perfect 4th (lyrical, expressive minor feel)' }
+              };
+              function initShami(){
+                var mEl = document.getElementById('shamiModeSelect');
+                var hEl = document.getElementById('shamiHonSelect');
+                var aEl = document.getElementById('shamiA4Input');
+                var bEl = document.getElementById('shamiCalcBtn');
+                var oEl = document.getElementById('shamiCalcResult');
+                function calc(){
+                  if(!mEl || !hEl || !aEl || !oEl) return;
+                  var mode = MODES[mEl.value] || MODES.honchoshi;
+                  var base = parseInt(hEl.value, 10) || 50;
+                  var honNum = base - 46;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var labels = ['1st Ichi-no-ito', '2nd Ni-no-ito', '3rd San-no-ito'];
+                  var parts = mode.offsets.map(function(off, i){
+                    var m = base + off;
+                    var n = NAMES[m % 12] + (Math.floor(m / 12) - 1);
+                    var hz = a4 * Math.pow(2, (m - 69) / 12);
+                    return labels[i] + ' ' + n + ' (' + hz.toFixed(2) + ' Hz)';
+                  });
+                  oEl.textContent = mode.label + ' @ ' + honNum + '-Hon (A4=' + a4 + ' Hz): ' + parts.join(' | ') + ' — ' + mode.desc + '.';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(mEl) mEl.addEventListener('change', calc);
+                if(hEl) hEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShami); else initShami();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Practical Shamisen Tuning Guide: Koma Placement, Itomaki Pegs &amp; Sawari Control
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Even a perfectly calibrated <strong>online shamisen tuner</strong> cannot compensate for a misplaced <em>koma</em> (bridge) or slipping <em>itomaki</em> (wooden pegs). Because the shamisen’s bridge is held in place purely by string tension over a stretched drum head (<em>kawa</em>), follow these habits every time you tune:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Position the Koma Before Tightening:</strong> Place the bridge roughly two to three finger-widths up from the bottom edge of the body (closer to the tailpiece for brighter Nagauta tone, slightly higher for deeper Tsugaru punch). Always remove the koma after practice so skin tension does not weaken the drum head overnight.</li>
+              <li><strong>Pre-Stretch Silk &amp; Tetron Strings:</strong> Traditional braided silk (<em>kinu</em>) and synthetic Tetron strings stretch noticeably during the first 10 minutes of playing. Tune up, play several vigorous open strikes with your <em>bachi</em>, and re-check all three strings.</li>
+              <li><strong>Turn Itomaki Pegs With Gentle Inward Pressure:</strong> Just like an oud or violin, press the peg firmly into the wooden pegbox while twisting up to pitch. If you hear a sharp crack or feel slipping, stop and seat the peg evenly instead of wrenching it.</li>
+              <li><strong>Dial In Azuma-Sawari Last:</strong> Back off the sawari screw before tuning Ichi-no-ito so the microphone tracks the clean fundamental frequency. Once all three strings lock within ±3 cents, slowly tighten the sawari until the characteristic sympathetic buzz rings evenly across open-string and 2nd-string octaves.</li>
+            </ol>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">Traditional Shamisen Genres &amp; Common Tuning Choices</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">Shamisen Style</th>
+                    <th class="py-2 pr-3">Neck Width</th>
+                    <th class="py-2 pr-3">Most Common Mode</th>
+                    <th class="py-2">Typical Hon Range</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Tsugaru Shamisen (津軽)</td><td class="py-1.5 pr-3">Futozao (Thick)</td><td class="py-1.5 pr-3 text-emerald-400">Niagari (C3-G3-C4 / D3-A3-D4)</td><td class="py-1.5">2-Hon to 4-Hon (heavy percussive bachi)</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Nagauta (長唄 · Kabuki)</td><td class="py-1.5 pr-3">Hosozao (Thin)</td><td class="py-1.5 pr-3 text-emerald-400">Honchōshi &amp; Niagari</td><td class="py-1.5">4-Hon to 7-Hon (crisp theater projection)</td></tr>
+                  <tr><td class="py-1.5 pr-3 font-semibold">Jiuta / Folk (地唄・民謡)</td><td class="py-1.5 pr-3">Chūzao (Medium)</td><td class="py-1.5 pr-3 text-emerald-400">Honchōshi &amp; Sansagari</td><td class="py-1.5">1-Hon to 5-Hon (warm vocal accompaniment)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Exploring other Asian plucked string instruments? Try our dedicated <a href="/pipa-tuner" class="text-emerald-400 underline">Online Pipa Tuner</a>, <a href="/guzheng-tuner" class="text-emerald-400 underline">21-String Guzheng Tuner</a>, and <a href="/erhu-tuner" class="text-emerald-400 underline">Online Erhu Tuner</a>.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'dadgad-tuner',
+    canonicalPath: '/dadgad-tuner',
+    priority: '0.88',
+    keyword: 'dadgad guitar tuner',
+    title: 'DADGAD Guitar Tuner - Celtic Open Dsus4 | PluckBench Pro',
+    description:
+      'Tune your guitar to DADGAD (D2-A2-D3-G3-A3-D4) free online via microphone. Includes an interactive DADGAD capo shifter, Celtic chord shapes & gauge tips!',
+    h1: 'DADGAD Guitar Tuner — Celtic & Fingerstyle Dsus4 Open Tuning (D2-A2-D3-G3-A3-D4)',
+    instrumentName: '6-String Acoustic & Electric Guitar (DADGAD Open Tuning)',
+    tuningSummary: 'DADGAD Modal Dsus4 (6th D2 · 5th A2 · 4th D3 · 3rd G3 · 2nd A3 · 1st D4)',
+    freqRange: '73.42 Hz (D2 Low 6th) – 293.66 Hz (D4 High 1st)',
+    timbreDesc: 'warm spruce-top acoustic dreadnought and OM fingerstyle steel-string reference tones',
+    tuningRows: [
+      ['6th String (Low E → D)', 'D2 (&minus;2 Semitones DOWN from E2)', '73.42 Hz', 'Deep Celtic Bass Drone (&minus;20.6% Tension)'],
+      ['5th String (A → A)', 'A2 (Unchanged)', '110.00 Hz', 'Open Fifth Anchor'],
+      ['4th String (D → D)', 'D3 (Unchanged)', '146.83 Hz', 'Octave Root Reinforcer'],
+      ['3rd String (G → G)', 'G3 (Unchanged)', '196.00 Hz', 'Suspended 4th Color Tone'],
+      ['2nd String (B → A)', 'A3 (&minus;2 Semitones DOWN from B3)', '220.00 Hz', 'Upper Fifth Drone (&minus;20.6% Tension)'],
+      ['1st String (High E → D)', 'D4 (&minus;2 Semitones DOWN from E4)', '293.66 Hz', 'Double-Octave Root (&minus;20.6% Tension)'],
+    ],
+    faq: [
+      {
+        q: 'Which three strings do you tune down to get DADGAD from Standard E?',
+        a: 'Drop only three strings each by one whole step (2 semitones): tune the 6th string down from E2 to D2 (73.42 Hz), the 2nd string down from B3 to A3 (220.00 Hz), and the 1st string down from E4 to D4 (293.66 Hz). Leave the 5th (A2), 4th (D3), and 3rd (G3) strings completely untouched.',
+      },
+      {
+        q: 'Why is DADGAD called a modal tuning instead of major or minor?',
+        a: 'Strumming all six open strings produces D-A-D-G-A-D (a Dsus4 chord) with no F# (major third) or F natural (minor third). Because the third is omitted, DADGAD works seamlessly in D major, D minor, D Dorian, and D Mixolydian Celtic reels and folk airs.',
+      },
+      {
+        q: 'What acoustic string gauge sounds best in DADGAD tuning?',
+        a: 'Because three strings are detuned a whole step, light .011 sets can feel loose on the 1st and 6th strings. Most Celtic fingerstyle players prefer .012–.053 Phosphor Bronze light sets or .013–.056 medium sets (or hybrid Bluegrass .012–.056) for crisp chime and zero fret buzz.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive DADGAD Capo Key Transposer &amp; Acoustic Tension Calculator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Pioneered by Davey Graham, Pierre Bensusan, and Jimmy Page (<em>Kashmir</em>, <em>Black Mountain Side</em>), <strong>DADGAD</strong> turns any acoustic guitar into a harp-like Celtic &amp; fingerstyle machine. Choose your capo fret and string gauge below to see the exact transposed open pitches, frequencies, and neck-tension change versus Standard E:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="dadCapoSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Capo Fret Position</label>
+                <select id="dadCapoSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="0" selected>No Capo (Open DADGAD — Key of D)</option>
+                  <option value="2">Capo 2 (EBEABE — Key of E)</option>
+                  <option value="3">Capo 3 (FCFBBbF — Key of F)</option>
+                  <option value="5">Capo 5 (GDGCDG — Key of G)</option>
+                  <option value="7">Capo 7 (AEADEA — Key of A)</option>
+                </select>
+              </div>
+              <div>
+                <label for="dadGaugeSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Guitar String Gauge</label>
+                <select id="dadGaugeSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="ac12" selected>Acoustic .012–.053 Light Phosphor Bronze</option>
+                  <option value="ac13">Acoustic .013–.056 Medium (Celtic Stage Favorite)</option>
+                  <option value="elec10">Electric .010–.046 Regular Light</option>
+                </select>
+              </div>
+              <div>
+                <label for="dadA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Reference Pitch A4 (Hz)</label>
+                <input id="dadA4Input" type="number" value="440" min="430" max="448" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="dadCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate DADGAD Capo Notes &amp; Tension &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Celtic &amp; Alternate Tuning eBooks &rarr;</a>
+                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Acoustic Fingerstyle Guitarists on Fiverr &rarr;</a>
+              </div>
+            </div>
+            <div id="dadCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Open DADGAD (No Capo @ A4=440 Hz): D2 (73.42 Hz) | A2 (110.00 Hz) | D3 (146.83 Hz) | G3 (196.00 Hz) | A3 (220.00 Hz) | D4 (293.66 Hz) — Acoustic .012–.053 Est. Neck Load: 145.6 lbs (&minus;10.1% vs Standard E; smooth fingerstyle tension).
+            </div>
+            <script>
+            (function(){
+              var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+              var BASE = [38, 45, 50, 55, 57, 62]; // D2 A2 D3 G3 A3 D4
+              var SETS = {
+                ac12:   { label: 'Acoustic .012–.053', lbs: 145.6, note: '-10.1% vs Standard E; smooth fingerstyle tension' },
+                ac13:   { label: 'Acoustic .013–.056', lbs: 168.4, note: 'Strong projection & zero rattle on dropped D2/D4 strings' },
+                elec10: { label: 'Electric .010–.046', lbs: 93.2,  note: 'Very slinky; consider .011–.049 if staying in DADGAD' }
+              };
+              function initDad(){
+                var cEl = document.getElementById('dadCapoSelect');
+                var gEl = document.getElementById('dadGaugeSelect');
+                var aEl = document.getElementById('dadA4Input');
+                var bEl = document.getElementById('dadCalcBtn');
+                var oEl = document.getElementById('dadCalcResult');
+                function calc(){
+                  if(!cEl || !gEl || !aEl || !oEl) return;
+                  var capo = parseInt(cEl.value, 10) || 0;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var gs = SETS[gEl.value] || SETS.ac12;
+                  var parts = BASE.map(function(m){
+                    var nm = m + capo;
+                    var name = NAMES[nm % 12] + (Math.floor(nm / 12) - 1);
+                    var hz = a4 * Math.pow(2, (nm - 69) / 12);
+                    return name + ' (' + hz.toFixed(2) + ' Hz)';
+                  });
+                  oEl.textContent = (capo === 0 ? 'Open DADGAD' : 'DADGAD + Capo ' + capo) + ' @ A4=' + a4 + ' Hz: ' + parts.join(' | ') + ' — ' + gs.label + ' Est. Neck Load: ' + gs.lbs + ' lbs (' + gs.note + ').';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(cEl) cEl.addEventListener('change', calc);
+                if(gEl) gEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDad); else initDad();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              6 Essential DADGAD Chord Voicings &amp; Tuning Stability Checklist
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Once our <strong>DADGAD guitar tuner</strong> locks your three detuned strings (D2, A3, D4), always approach each downward-tuned string slightly below pitch and tune <em>upward</em> into the green ±5¢ zone so tuning gear backlash never causes the string to slip flat mid-song. Then test these six signature Celtic chord shapes:
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">Chord Shape</th>
+                    <th class="py-2 pr-3">Fret Tab (D-A-D-G-A-D)</th>
+                    <th class="py-2 pr-3">Function in Key of D</th>
+                    <th class="py-2">Playing Tip</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">D5 / Dsus4</td><td class="py-1.5 pr-3 font-mono text-emerald-400">0-0-0-0-0-0</td><td class="py-1.5 pr-3">Open Modal Drone</td><td class="py-1.5">Let open D2/A2/D4 strings ring behind melody runs</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">D Major (Lush)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">0-0-4-2-0-0</td><td class="py-1.5 pr-3">I Tonic (Major 3rd F#)</td><td class="py-1.5">Classic Pierre Bensusan resolution with open treble drone</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Gadd9 / G6</td><td class="py-1.5 pr-3 font-mono text-emerald-400">5-5-0-0-0-0</td><td class="py-1.5 pr-3">IV Subdominant</td><td class="py-1.5">Rich bagpipe-style fourths; slide smoothly up to fret 7 for A</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">A7sus4</td><td class="py-1.5 pr-3 font-mono text-emerald-400">7-7-0-0-0-0</td><td class="py-1.5 pr-3">V Dominant</td><td class="py-1.5">Alternative compact grip: <code>x-0-2-0-0-0</code> for folk strumming</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Bm7add11</td><td class="py-1.5 pr-3 font-mono text-emerald-400">9-9-0-0-0-0</td><td class="py-1.5 pr-3">vi Relative Minor</td><td class="py-1.5">Low compact alternative: <code>x-2-0-2-0-0</code></td></tr>
+                  <tr><td class="py-1.5 pr-3 font-semibold">Em7 / Em9</td><td class="py-1.5 pr-3 font-mono text-emerald-400">2-2-2-0-0-0</td><td class="py-1.5 pr-3">ii Passing Minor</td><td class="py-1.5">Easy one-finger mini-bar across the bottom three wound strings</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">4-Step DADGAD Transition &amp; Fingerstyle Setup Tips</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Detune in Reverse-Tension Order (6th, 1st, then 2nd):</strong> Lower the 6th string (E2 &rarr; D2) first, then the 1st string (E4 &rarr; D4), and finally the 2nd string (B3 &rarr; A3). Because dropping three strings reduces total pull on an acoustic soundboard by roughly 10%, re-check the unchanged 5th (A2), 4th (D3), and 3rd (G3) strings—they will typically rise 2 to 5 cents sharp as the neck relaxes.</li>
+              <li><strong>Always Overshoot Slightly Flat and Pull Upward:</strong> Never stop tuning while turning a gear peg downward. Drop 10–15 cents below D2, A3, or D4 and wind smoothly upward into the green ±5¢ target so slack in the worm gear cannot slip loose during vigorous Irish strumming.</li>
+              <li><strong>Pair DADGAD With a Partial Capo (Esus / Cut Capo):</strong> Many Celtic and worship acoustic arrangers leave their guitar in DADGAD and place a standard capo on fret 2 (Key of E) or fret 5 (Key of G) while keeping identical one-finger D-shape grips, avoiding barre-chord fatigue during long sets.</li>
+              <li><strong>Match Pick Attack &amp; Thumb-Damping to Open Bass Drones:</strong> Because three open strings share the pitch class D (D2, D3, D4), ringing bass notes can cloud fast chord changes. Lightly rest the side of your picking-hand palm near the saddle when moving to G or Bm voicings for crisp studio separation.</li>
+            </ol>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Need exact per-string pound tension for a 25.4-inch Martin or 24.75-inch Gibson acoustic in DADGAD? Check our <a href="/guitar-string-gauge-tension-calculator" class="text-emerald-400 underline">Guitar String Gauge &amp; Tension Calculator</a>, compare tunings in the <a href="/drop-d-alternate-guitar-tuning-chart" class="text-emerald-400 underline">Alternate Guitar Tuning Chart</a>, or try our <a href="/facgce-tuner" class="text-emerald-400 underline">FACGCE Midwest Emo Tuner</a>.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'drop-c-tuner',
+    canonicalPath: '/drop-c-tuner',
+    priority: '0.88',
+    keyword: 'drop c guitar tuner',
+    title: 'Drop C Guitar Tuner - C-G-C-F-A-D Metal | PluckBench Pro',
+    description:
+      'Tune your guitar to Drop C (C2-G2-C3-F3-A3-D4) free online via microphone. Includes a Drop C string gauge tension advisor, scale length chart & riff tips!',
+    h1: 'Drop C Guitar Tuner — Heavy Metal & Rock C2-G2-C3-F3-A3-D4 Tuning & String Gauge Guide',
+    instrumentName: '6-String Electric & Acoustic Guitar (Drop C Metal Tuning)',
+    tuningSummary: 'Drop C Tuning (6th C2 · 5th G2 · 4th C3 · 3rd F3 · 2nd A3 · 1st D4)',
+    freqRange: '65.41 Hz (C2 Low 6th) – 293.66 Hz (D4 High 1st)',
+    timbreDesc: 'tight high-clarity electric guitar reference tones tuned for low-end sub-80 Hz tracking',
+    tuningRows: [
+      ['6th String (Low E → C)', 'C2 (&minus;4 Semitones DOWN from E2)', '65.41 Hz', 'Heavy Gauge Required (.054–.060) to Prevent Flop'],
+      ['5th String (A → G)', 'G2 (&minus;2 Semitones DOWN from A2)', '98.00 Hz', 'Power Chord Fifth Interval (One-Finger Bar)'],
+      ['4th String (D → C)', 'C3 (&minus;2 Semitones DOWN from D3)', '130.81 Hz', 'Power Chord Octave Root'],
+      ['3rd String (G → F)', 'F3 (&minus;2 Semitones DOWN from G3)', '174.61 Hz', 'Use .020p or .022w for Crisp Palm Mutes'],
+      ['2nd String (B → A)', 'A3 (&minus;2 Semitones DOWN from B3)', '220.00 Hz', 'Lead & Harmony Treble String'],
+      ['1st String (High E → D)', 'D4 (&minus;2 Semitones DOWN from E4)', '293.66 Hz', 'Match .011–.012 Gauge for Clean Bends'],
+    ],
+    faq: [
+      {
+        q: 'What are the exact notes of Drop C guitar tuning?',
+        a: 'From thickest (6th) to thinnest (1st) string, Drop C is C2 - G2 - C3 - F3 - A3 - D4 (65.41 Hz, 98.00 Hz, 130.81 Hz, 174.61 Hz, 220.00 Hz, 293.66 Hz). It is identical to D Standard with the 6th string dropped one additional whole step to C2.',
+      },
+      {
+        q: 'What string gauge should I use for Drop C tuning?',
+        a: 'On a 25.5-inch scale guitar (Ibanez, Fender, Jackson, ESP), .011–.054 or .011–.056 (skinny top, heavy bottom) delivers tight palm-muting without muddy pitch drift. On a shorter 24.75-inch scale guitar (Gibson Les Paul, Epiphone, SG), move up to .011–.056 or .012–.060 to maintain roughly 18–20 lbs of tension on the low C2 string.',
+      },
+      {
+        q: 'Why does my low C2 string sound sharp right after picking in Drop C?',
+        a: 'Detuning a thin .046 string down four semitones drops its tension below 11 lbs, causing extreme pick-attack pitch chirp (+25 to +40 cents) and fret buzz. Switch to a .054–.060 low string and pick gently near the neck pickup while letting our sustain-lock algorithm read the settled note.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive Drop C String Gauge &amp; Scale-Length Tension Advisor
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Used by <em>System of a Down</em>, <em>Deftones</em>, <em>Killswitch Engage</em>, <em>Bullet for My Valentine</em>, and <em>Queens of the Stone Age</em>, <strong>Drop C</strong> (<code>C-G-C-F-A-D</code>) hits massive sub-70 Hz weight while keeping one-finger bar power chords on the bottom three strings. Because dropping the 6th string 4 semitones slashes tension by 37%, choose your guitar’s scale length and playing feel below for an instant gauge recommendation:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="dcScaleSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Guitar Scale Length</label>
+                <select id="dcScaleSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="24.75">24.75" Short Scale (Gibson Les Paul / SG)</option>
+                  <option value="25.0">25.0" Medium Scale (PRS Custom / SE)</option>
+                  <option value="25.5" selected>25.5" Standard Scale (Ibanez / Fender / ESP)</option>
+                  <option value="26.5">26.5" Extended / Baritone Scale</option>
+                </select>
+              </div>
+              <div>
+                <label for="dcFeelSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Rhythm &amp; Pick Attack Feel</label>
+                <select id="dcFeelSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="light">Slinky / Lead Bends (~16 lbs Low C2)</option>
+                  <option value="balanced" selected>Balanced Rock &amp; Metal (~18.5 lbs Low C2)</option>
+                  <option value="tight">Tight Fast Chugging (~21 lbs Low C2)</option>
+                </select>
+              </div>
+              <div>
+                <label for="dcA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Reference Pitch A4 (Hz)</label>
+                <input id="dcA4Input" type="number" value="440" min="430" max="448" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="dcCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate Drop C Gauge &amp; Target Hz &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Metal Riff &amp; Scale eBooks &rarr;</a>
+                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Metal Session Guitarists on Fiverr &rarr;</a>
+              </div>
+            </div>
+            <div id="dcCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Drop C (25.5" Scale · Balanced @ A4=440 Hz): Recommended Gauge .011–.056 (Low C2 Tension ~18.6 lbs) — Targets: C2 (65.41 Hz) | G2 (98.00 Hz) | C3 (130.81 Hz) | F3 (174.61 Hz) | A3 (220.00 Hz) | D4 (293.66 Hz).
+            </div>
+            <script>
+            (function(){
+              var MIDIS = [36, 43, 48, 53, 57, 62];
+              var LABELS = ['C2','G2','C3','F3','A3','D4'];
+              var RECS = {
+                '24.75_light':    { set: '.011–.054', lbs: '16.5 lbs', tip: 'Check nut slot width on 6th string' },
+                '24.75_balanced': { set: '.011–.056 / .012–.056', lbs: '18.2 lbs', tip: 'Ideal Les Paul/SG Drop C hybrid' },
+                '24.75_tight':    { set: '.012–.060', lbs: '20.8 lbs', tip: 'Zero pitch drift on heavy downpicking; widen 6th nut slot slightly' },
+                '25.0_light':     { set: '.011–.052', lbs: '16.1 lbs', tip: 'Easy vibrato on PRS scale' },
+                '25.0_balanced':  { set: '.011–.056', lbs: '18.3 lbs', tip: 'Balanced PRS Drop C setup' },
+                '25.0_tight':     { set: '.012–.058', lbs: '20.4 lbs', tip: 'Firm bridge saddle tracking for fast metalcore' },
+                '25.5_light':     { set: '.010–.052', lbs: '16.4 lbs', tip: 'Skinny Top Heavy Bottom — fast solo bends' },
+                '25.5_balanced':  { set: '.011–.056', lbs: '18.6 lbs', tip: 'Gold-standard Ibanez/ESP Drop C gauge' },
+                '25.5_tight':     { set: '.012–.060', lbs: '21.3 lbs', tip: 'Ultra-tight palm mutes with zero pick-attack sharpness' },
+                '26.5_light':     { set: '.010–.050', lbs: '16.7 lbs', tip: 'Long scale adds natural snap without thick gauges' },
+                '26.5_balanced':  { set: '.010–.052', lbs: '18.4 lbs', tip: 'Crisp overtones & laser-focused intonation' },
+                '26.5_tight':     { set: '.011–.056', lbs: '20.7 lbs', tip: 'Studio-tight rhythmic articulation' }
+              };
+              function initDc(){
+                var sEl = document.getElementById('dcScaleSelect');
+                var fEl = document.getElementById('dcFeelSelect');
+                var aEl = document.getElementById('dcA4Input');
+                var bEl = document.getElementById('dcCalcBtn');
+                var oEl = document.getElementById('dcCalcResult');
+                function calc(){
+                  if(!sEl || !fEl || !aEl || !oEl) return;
+                  var sc = sEl.value;
+                  var fl = fEl.value;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var r = RECS[sc + '_' + fl] || RECS['25.5_balanced'];
+                  var parts = MIDIS.map(function(m, i){
+                    var hz = a4 * Math.pow(2, (m - 69) / 12);
+                    return LABELS[i] + ' (' + hz.toFixed(2) + ' Hz)';
+                  });
+                  oEl.textContent = 'Drop C (' + sc + '" Scale · ' + fl + ' @ A4=' + a4 + ' Hz): Recommended Gauge ' + r.set + ' (Low C2 ~' + r.lbs + ' — ' + r.tip + ') — Targets: ' + parts.join(' | ') + '.';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(sEl) sEl.addEventListener('change', calc);
+                if(fEl) fEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDc); else initDc();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Drop C Setup Checklist: Intonation, Nut Slots &amp; Low-Frequency Tracking Tips
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Switching a guitar from Standard E down to Drop C shifts total neck tension and lowers the 6th string fundamental to <code>65.41 Hz</code>—nearly half an octave lower than normal guitar midrange. Keep your riffs razor-tight and in-tune across the entire neck with these four setup checks:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Switch to the Neck Pickup &amp; Roll Tone Slightly Back While Tuning:</strong> High-output bridge humbuckers emphasize upper harmonics that can make low C2 needles jitter. Switching to the neck pickup with volume at 100% feeds a strong 65.41 Hz fundamental into your microphone or audio interface.</li>
+              <li><strong>Check 12th-Fret Intonation After Upsizing to .056–.060:</strong> Thicker wound cores have higher flexural stiffness and typically require moving the 6th-string bridge saddle backward (away from the nut) by 1–2 mm so fretted chords at frets 5–12 stay in tune with open C2.</li>
+              <li><strong>Inspect the 6th-String Nut Slot &amp; Floating Tremolo Springs:</strong> If you hear a sharp "ping" while turning the 6th peg, the .056+ string is binding in a factory .046 nut slot. Lubricate the slot with graphite powder (pencil lead) or have a tech widen it cleanly. On Floyd Rose or Strat floating bridges, rebalance the rear spring claw before final tuning.</li>
+              <li><strong>Compare Drop C vs. C Standard vs. Drop D Before Recording:</strong> Drop C uses <code>C-G-C-F-A-D</code> (one-finger power chords on strings 6-5-4), whereas C Standard uses <code>C-F-A#-D#-G-C</code> (standard chord shapes shifted down two whole steps).</li>
+            </ol>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Want to model exact pound-by-pound tension across every single string gauge from .009 to .064? Open our <a href="/guitar-string-gauge-tension-calculator" class="text-emerald-400 underline">Guitar String Gauge &amp; Tension Calculator</a>, compare rock tunings on the <a href="/drop-d-alternate-guitar-tuning-chart" class="text-emerald-400 underline">Drop D &amp; Alternate Tuning Chart</a>, or dial in tempo-synced delay repeats with our <a href="/bpm-to-ms-delay-time-calculator" class="text-emerald-400 underline">BPM to ms Delay Calculator</a>.
+            </p>
+          </section>`,
+  },
 ];
 
 function countWords(text) {

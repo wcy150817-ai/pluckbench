@@ -549,6 +549,38 @@ export const SeoKnowledgeFooter: React.FC<{
               },
             },
             {
+              href: '/oud-tuner',
+              label: {
+                zh: '乌德琴在线调音器 (阿拉伯/土耳其/伊拉克)',
+                en: 'Online Oud Tuner (Arabic & Turkish Tunings)',
+                ja: 'ウード オンラインチューナー (アラブ・トルコ)',
+              },
+            },
+            {
+              href: '/shamisen-tuner',
+              label: {
+                zh: '三味线在线调音器 (本调子/二上/三下)',
+                en: 'Online Shamisen Tuner (Honchōshi/Niagari/Sansagari)',
+                ja: '三味線 オンラインチューナー (本調子・二上り・三下り)',
+              },
+            },
+            {
+              href: '/dadgad-tuner',
+              label: {
+                zh: 'DADGAD 凯尔特指弹吉他调音器',
+                en: 'DADGAD Guitar Tuner (Celtic Fingerstyle Dsus4)',
+                ja: 'DADGAD ギターチューナー (ケルト・フィンガー)',
+              },
+            },
+            {
+              href: '/drop-c-tuner',
+              label: {
+                zh: 'Drop C 金属摇滚降调吉他调音器',
+                en: 'Drop C Guitar Tuner (C2-G2-C3-F3-A3-D4 Metal)',
+                ja: 'ドロップC ギターチューナー (メタル・ロック)',
+              },
+            },
+            {
               href: '/online-metronome',
               label: {
                 zh: '在线专业节拍器 (BPM测速)',

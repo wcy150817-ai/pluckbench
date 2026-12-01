@@ -78,6 +78,14 @@ function getRouteSeoH1(pathname: string): string {
       return 'Online Pipa Tuner — Standard A2-D3-E3-A3 Chinese Lute Strings & Modal Reference';
     case '/facgce-tuner':
       return 'FACGCE Guitar Tuner — Midwest Emo Open C9 Tuning (F2-A2-C3-G3-C4-E4) via Microphone';
+    case '/oud-tuner':
+      return 'Online Oud Tuner — Arabic (C-F-A-D-G-C), Turkish (D-A-B-E-A-D) & Iraqi Maqam Tuning';
+    case '/shamisen-tuner':
+      return 'Online Shamisen Tuner — Honchōshi, Niagari & Sansagari Calibration by Hon Base Pitch';
+    case '/dadgad-tuner':
+      return 'DADGAD Guitar Tuner — Celtic & Fingerstyle Dsus4 Open Tuning (D2-A2-D3-G3-A3-D4)';
+    case '/drop-c-tuner':
+      return 'Drop C Guitar Tuner — Heavy Metal & Rock C2-G2-C3-F3-A3-D4 Tuning & String Gauge Guide';
     case '/online-metronome':
       return 'Online Metronome — Zero-Drift Web Audio Tempo Clock, Tap BPM & Time Signatures';
     case '/guitar-chords':
@@ -188,6 +196,24 @@ export const App: React.FC = () => {
       const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'guitar') || fallbackPreset;
       const tn = pr.tunings.find((v) => v.id === 'guitar-facgce') || pr.tunings[0];
       return { preset: pr, tuning: tn };
+    }
+    if (p.includes('dadgad')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'guitar') || fallbackPreset;
+      const tn = pr.tunings.find((v) => v.id === 'guitar-dadgad') || pr.tunings[0];
+      return { preset: pr, tuning: tn };
+    }
+    if (p.includes('drop-c')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'guitar') || fallbackPreset;
+      const tn = pr.tunings.find((v) => v.id === 'guitar-drop-c') || pr.tunings[0];
+      return { preset: pr, tuning: tn };
+    }
+    if (p.includes('oud')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'oud') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
+    }
+    if (p.includes('shamisen')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'shamisen') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
     }
     return { preset: fallbackPreset, tuning: fallbackPreset.tunings[0] };
   }, []);

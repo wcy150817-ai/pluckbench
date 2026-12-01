@@ -79,6 +79,30 @@
     <priority>0.88</priority>
   </url>
   <url>
+    <loc>https://www.pluckbench.com/oud-tuner</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.pluckbench.com/shamisen-tuner</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.pluckbench.com/dadgad-tuner</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.pluckbench.com/drop-c-tuner</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
     <loc>https://www.pluckbench.com/online-stimmgeraet-gitarre</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
