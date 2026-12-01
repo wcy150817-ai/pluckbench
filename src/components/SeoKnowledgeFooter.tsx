@@ -517,6 +517,38 @@ export const SeoKnowledgeFooter: React.FC<{
               },
             },
             {
+              href: '/erhu-tuner',
+              label: {
+                zh: '二胡在线调音器 (D4/A4 · 常用调指法)',
+                en: 'Online Erhu Tuner (D4-A4 Bowed Fiddle)',
+                ja: '二胡オンラインチューナー (D4-A4)',
+              },
+            },
+            {
+              href: '/kalimba-tuner',
+              label: {
+                zh: '17键卡林巴拇指琴调音器 (C/G调)',
+                en: 'Online 17-Key Kalimba Tuner (C & G Major)',
+                ja: '17キー カリンバチューナー (C/G調)',
+              },
+            },
+            {
+              href: '/pipa-tuner',
+              label: {
+                zh: '琵琶在线调音器 (A2-D3-E3-A3)',
+                en: 'Online Pipa Tuner (A2-D3-E3-A3 Chinese Lute)',
+                ja: '琵琶オンラインチューナー (A2-D3-E3-A3)',
+              },
+            },
+            {
+              href: '/facgce-tuner',
+              label: {
+                zh: 'FACGCE 吉他特殊定弦调音器 (Midwest Emo)',
+                en: 'FACGCE Guitar Tuner (Midwest Emo Open C9)',
+                ja: 'FACGCE ギターチューナー (変則チューニング)',
+              },
+            },
+            {
               href: '/online-metronome',
               label: {
                 zh: '在线专业节拍器 (BPM测速)',

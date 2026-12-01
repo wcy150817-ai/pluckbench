@@ -70,6 +70,14 @@ function getRouteSeoH1(pathname: string): string {
       return 'Online Guzheng Tuner — 21-String D Major, G Major & Pentatonic Bridge Calibration';
     case '/bass-tuner':
       return 'Online Bass Tuner — Precision 4-String (E1-G2) & 5-String (B0-G2) Sub-Bass Pitch Lock';
+    case '/erhu-tuner':
+      return 'Online Erhu Tuner — Precision Inner D4 & Outer A4 Bowed Calibration & Key Charts';
+    case '/kalimba-tuner':
+      return 'Online 17-Key Kalimba Tuner — C & G Major Alternating Tine Map & Tuning Hammer Guide';
+    case '/pipa-tuner':
+      return 'Online Pipa Tuner — Standard A2-D3-E3-A3 Chinese Lute Strings & Modal Reference';
+    case '/facgce-tuner':
+      return 'FACGCE Guitar Tuner — Midwest Emo Open C9 Tuning (F2-A2-C3-G3-C4-E4) via Microphone';
     case '/online-metronome':
       return 'Online Metronome — Zero-Drift Web Audio Tempo Clock, Tap BPM & Time Signatures';
     case '/guitar-chords':
@@ -139,23 +147,56 @@ export const App: React.FC = () => {
       lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : 'en';
   }, [lang]);
 
-  // Instrument & Tuning State (auto-matches dedicated SEO route path like /ukulele-tuner, /guzheng-tuner, etc.)
-  const initialPreset = useMemo(() => {
-    if (typeof window === 'undefined') return INSTRUMENT_PRESETS[0];
+  // Instrument & Tuning State (auto-matches dedicated SEO route path like /ukulele-tuner, /guzheng-tuner, /kalimba-tuner, etc.)
+  const initialSelection = useMemo(() => {
+    const fallbackPreset = INSTRUMENT_PRESETS[0];
+    if (typeof window === 'undefined') {
+      return { preset: fallbackPreset, tuning: fallbackPreset.tunings[0] };
+    }
     const p = window.location.pathname.toLowerCase();
-    if (p.includes('ukulele')) return INSTRUMENT_PRESETS.find((x) => x.id === 'ukulele') || INSTRUMENT_PRESETS[0];
-    if (p.includes('violin')) return INSTRUMENT_PRESETS.find((x) => x.id === 'violin') || INSTRUMENT_PRESETS[0];
-    if (p.includes('guzheng')) return INSTRUMENT_PRESETS.find((x) => x.id === 'guzheng') || INSTRUMENT_PRESETS[0];
-    if (p.includes('bass')) return INSTRUMENT_PRESETS.find((x) => x.id === 'bass') || INSTRUMENT_PRESETS[0];
-    if (p.includes('erhu') || p.includes('pipa')) return INSTRUMENT_PRESETS.find((x) => x.id === 'erhu-pipa') || INSTRUMENT_PRESETS[0];
-    return INSTRUMENT_PRESETS[0];
+    if (p.includes('ukulele')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'ukulele') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
+    }
+    if (p.includes('violin')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'violin') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
+    }
+    if (p.includes('guzheng')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'guzheng') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
+    }
+    if (p.includes('bass')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'bass') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
+    }
+    if (p.includes('kalimba')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'kalimba') || fallbackPreset;
+      return { preset: pr, tuning: pr.tunings[0] };
+    }
+    if (p.includes('pipa')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'erhu-pipa') || fallbackPreset;
+      const tn = pr.tunings.find((v) => v.id === 'pipa-standard') || pr.tunings[0];
+      return { preset: pr, tuning: tn };
+    }
+    if (p.includes('erhu')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'erhu-pipa') || fallbackPreset;
+      const tn = pr.tunings.find((v) => v.id === 'erhu-standard') || pr.tunings[0];
+      return { preset: pr, tuning: tn };
+    }
+    if (p.includes('facgce')) {
+      const pr = INSTRUMENT_PRESETS.find((x) => x.id === 'guitar') || fallbackPreset;
+      const tn = pr.tunings.find((v) => v.id === 'guitar-facgce') || pr.tunings[0];
+      return { preset: pr, tuning: tn };
+    }
+    return { preset: fallbackPreset, tuning: fallbackPreset.tunings[0] };
   }, []);
 
   const [selectedPreset, setSelectedPreset] = useState<InstrumentPreset>(
-    initialPreset
+    initialSelection.preset
   );
   const [selectedTuning, setSelectedTuning] = useState<TuningVariant>(
-    initialPreset.tunings[0]
+    initialSelection.tuning
   );
 
   // Default to 'tune-manual' (String-First Workflow: select which string to tune first!)
@@ -177,11 +218,11 @@ export const App: React.FC = () => {
 
   // Target & Stabilized Pitch State
   const [targetMidi, setTargetMidi] = useState<number>(
-    initialPreset.tunings[0]?.strings[0]?.midi ?? 40
+    initialSelection.tuning?.strings[0]?.midi ?? 40
   );
   const [measuredFreq, setMeasuredFreq] = useState<number | null>(null);
   const [currentFloatMidi, setCurrentFloatMidi] = useState<number>(
-    initialPreset.tunings[0]?.strings[0]?.midi ?? 40
+    initialSelection.tuning?.strings[0]?.midi ?? 40
   );
   const [centsOffset, setCentsOffset] = useState<number>(0);
   const [hasSignal, setHasSignal] = useState<boolean>(false);

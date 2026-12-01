@@ -8,7 +8,7 @@ const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
 
 const SITE_ORIGIN = 'https://www.pluckbench.com';
-const TODAY = '2026-11-18';
+const TODAY = '2026-12-01';
 
 /**
  * 8 Live Interactive Calculator / Reference Guide Pages
@@ -990,6 +990,614 @@ const SEO_PAGES = [
         a: 'Never. All audio level calculations happen 100% locally inside your browser memory using the Web Audio API; zero audio data ever leaves your device.',
       },
     ],
+  },
+  {
+    slug: 'erhu-tuner',
+    canonicalPath: '/erhu-tuner',
+    priority: '0.9',
+    keyword: 'online erhu tuner',
+    title: 'Online Erhu Tuner - D4 A4 Strings & Key Chart | PluckBench', // 58 chars
+    description:
+      'Need an accurate online erhu tuner? Calibrate D4 inner and A4 outer strings via mic with Pythagorean fifths and D/G/F/C/Bb key charts. Tune your erhu free!', // 155 chars
+    h1: 'Online Erhu Tuner — Precision Inner D4 & Outer A4 Bowed Calibration & Key Charts',
+    instrumentName: 'Chinese Erhu Two-Stringed Bowed Fiddle',
+    tuningSummary: 'Standard Erhu (Inner D4 = 293.66 Hz · Outer A4 = 440.00 Hz) + D/G/F/C/Bb Jianpu Key Fingering',
+    freqRange: '240 Hz – 1,400 Hz (D4 Inner String through High Harmonics)',
+    timbreDesc: 'bowed snakeskin-resonator erhu reference tone synthesis',
+    tuningRows: [
+      ['Inner String (内弦 / Li Xian)', 'D4 (Jianpu 1 in D Key)', '293.66 Hz (12-TET) / 293.33 Hz (3:2 Fifth)', 'Pythagorean Pure Fifth Recommended'],
+      ['Outer String (外弦 / Wai Xian)', 'A4 (Jianpu 5 in D Key)', '440.00 Hz (Concert Standard)', 'Fine Tuner Screw ±2 Cents'],
+      ['Alt Low Erhu (Erquan Tuning)', 'G3 – D4 (Down a Fifth)', '196.00 Hz – 293.66 Hz', 'Erquan Yingyue Solo Repertoire'],
+      ['Gaohu / Zhonghu Offset', 'G4 – D5 (Gaohu) / G3 – D4 (Zhonghu)', '392.00 – 587.33 Hz / 196.00 – 293.66 Hz', 'Ensemble Huqin Family Calibration'],
+    ],
+    faq: [
+      {
+        q: 'What notes are the two open strings of an erhu tuned to?',
+        a: 'A standard Chinese erhu is tuned a perfect fifth apart: the thicker inner string (closest to the player) is D4 at 293.66 Hz (293.33 Hz in pure 3:2 Pythagorean tuning), and the thinner outer string is A4 at 440.00 Hz.',
+      },
+      {
+        q: 'Should I tune my erhu to 12-Tone Equal Temperament or Pythagorean 3:2 fifths?',
+        a: 'When playing solo erhu or traditional Chinese silk-and-bamboo ensembles, a pure 3:2 fifth (D4 at 293.33 Hz against A4 at 440.00 Hz, about 2 cents flatter on D4) eliminates acoustic beats between open strings. When performing with piano or Western orchestra, tune D4 to 293.66 Hz (12-TET).',
+      },
+      {
+        q: 'Why does my erhu pitch jump sharply while I bow into an online erhu tuner?',
+        a: 'Because the erhu has no fingerboard, excess left-hand tension or heavy bow pressure near the bridge raises the pitch by 10 to 25 cents. Draw a relaxed, steady middle-bow stroke at moderate speed without touching the string with your left hand so the sustain tracker locks cleanly.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive Erhu Key-Shift (D / G / F / C / Bb) &amp; Pure Fifth Frequency Calculator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Unlike Western instruments that retune strings for different songs, standard erhu players keep the open strings fixed at <strong>D4 &ndash; A4</strong> and shift their <em>Jianpu</em> numbered-notation scale degree (1 = Do) across seven common keys. Select your piece's key and A4 concert pitch below to see the exact open-string Jianpu syllables, pure 3:2 Pythagorean vs. 12-TET Hertz targets, and first-position half-step placement:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="erhuKeySelect" class="block text-xs font-bold text-slate-300 mb-1.5">Piece Key (调性 / 1 = Do)</label>
+                <select id="erhuKeySelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="D" selected>D Major (1=D · Open Strings 1–5)</option>
+                  <option value="G">G Major (1=G · Open Strings 5–2)</option>
+                  <option value="F">F Major (1=F · Open Strings 6–3)</option>
+                  <option value="C">C Major (1=C · Open Strings 2–6)</option>
+                  <option value="Bb">Bb Major (1=Bb · Open Strings 3–7)</option>
+                  <option value="A">A Major (1=A · Open Strings 4–1)</option>
+                </select>
+              </div>
+              <div>
+                <label for="erhuTempSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Temperament System</label>
+                <select id="erhuTempSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="pyth" selected>Pythagorean Pure 3:2 Fifth (Traditional Solo)</option>
+                  <option value="equal">12-Tone Equal Temperament (Piano / Band)</option>
+                </select>
+              </div>
+              <div>
+                <label for="erhuA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Concert Pitch A4 (Hz)</label>
+                <input id="erhuA4Input" type="number" value="440" min="430" max="448" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="erhuCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate Erhu Frequencies &amp; Key Fingering &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Session Erhu &amp; Chinese Strings Players on Fiverr &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Music Theory &amp; Scale eBooks (CPS) &rarr;</a>
+              </div>
+            </div>
+            <div id="erhuCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Key of D (1=D) | Open Strings: Inner D4 = 293.33 Hz (Jianpu 1 / Do) | Outer A4 = 440.00 Hz (Jianpu 5 / Sol) | Pure 3:2 Fifth (-1.96 cents vs 12-TET) | Close Finger Semitone: 3rd–4th finger on Inner (F#4–G4) &amp; 3rd–4th on Outer (C#5–D5).
+            </div>
+            <script>
+            (function(){
+              var KEYS = {
+                D:  { jianpu: '1 (Do) – 5 (Sol)', semi: '3rd–4th finger close on Inner (F#4–G4) & 3rd–4th on Outer (C#5–D5)' },
+                G:  { jianpu: '5 (Low Sol) – 2 (Re)', semi: '2nd–3rd finger close on Inner (B4–C5) & 3rd–4th on Outer (F#5–G5)' },
+                F:  { jianpu: '6 (Low La) – 3 (Mi)', semi: '1st–2nd finger close on Outer (Bb4–C5 gap / A4–Bb4 close at nut)' },
+                C:  { jianpu: '2 (Re) – 6 (La)', semi: '1st–2nd finger close on Inner (E4–F4) & 1st–2nd on Outer (B4–C5)' },
+                Bb: { jianpu: '3 (Mi) – 7 (Si)', semi: 'Open–1st finger close on both strings (D4–Eb4 & A4–Bb4)' },
+                A:  { jianpu: '4 (Fa) – 1 (Do)', semi: '3rd–4th finger close on Inner (G#4–A4) & 2nd–3rd on Outer (C#5–D5)' }
+              };
+              function initErhu(){
+                var kEl = document.getElementById('erhuKeySelect');
+                var tEl = document.getElementById('erhuTempSelect');
+                var aEl = document.getElementById('erhuA4Input');
+                var bEl = document.getElementById('erhuCalcBtn');
+                var oEl = document.getElementById('erhuCalcResult');
+                function calc(){
+                  if(!kEl || !tEl || !aEl || !oEl) return;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var isPyth = tEl.value === 'pyth';
+                  var d4 = isPyth ? (a4 * 2 / 3) : (a4 * Math.pow(2, -7 / 12));
+                  var info = KEYS[kEl.value] || KEYS.D;
+                  var modeNote = isPyth ? 'Pure 3:2 Fifth (-1.96 cents on D4 vs 12-TET)' : '12-TET Equal Temperament (Piano/Ensemble Lock)';
+                  oEl.textContent = 'Key of ' + kEl.value + ' (1=' + kEl.value + ') | Open Strings: Inner D4 = ' + d4.toFixed(2) + ' Hz & Outer A4 = ' + a4.toFixed(2) + ' Hz | Jianpu Open Syllables: ' + info.jianpu + ' | ' + modeNote + ' | First-Position Semitones: ' + info.semi + '.';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(kEl) kEl.addEventListener('change', calc);
+                if(tEl) tEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initErhu); else initErhu();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              How to Tune an Erhu Without Slipping Wooden Pegs (Qianjin, Fine Tuners &amp; Bridge Placement)
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Tuning a traditional Chinese erhu with an <strong>online erhu tuner</strong> involves mechanical nuances that never arise on geared guitars. Traditional rosewood or ebony friction pegs rely on wood-to-wood wedge compression inside the neck stem. Always push the peg <em>gently inward</em> as you twist upward to pitch; if a peg slips backward overnight, apply a light coat of violin peg compound or dry chalk dust rather than forcing the shaft. For adjustments within &plusmn;30 cents, use metal fine tuners installed near the bottom of the strings just above the snakeskin resonator box.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Check Your Qianjin (千斤) and Sponge Damper First:</strong> Before chasing fine intonation on the tuner needle, verify that your <em>qianjin</em> (the silk or cotton string loop binding both strings to the neck) sits firmly at your standard hand height—typically 38 to 41 cm above the bridge—with a consistent 1.8 to 2.2 cm string-to-neck gap. If your inner D4 string sounds metallic or produces a wolf tone around F4–G4, reposition the felt or foam mute pad tucked under the strings below the maple bridge rather than over-tightening the peg.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Humidity &amp; Python-Skin Resonator Drift:</strong> Real snakeskin membranes expand in humid summer weather (causing open strings to drop 10–25 cents flat) and tighten in dry heated winter rooms (pushing pitch sharp and making the tone shrill). Keep your erhu inside a hard case with a 45%–55% two-way humidity pack, and retune both strings after 3 minutes of warm-up bowing. Performing traditional Chinese ensemble repertoire alongside plucked strings? Pair this page with our <a href="/guzheng-tuner" class="text-emerald-400 underline">21-String Guzheng Tuner</a> and <a href="/pipa-tuner" class="text-emerald-400 underline">Online Pipa Tuner (A2–D3–E3–A3)</a>.
+            </p>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">Complete Erhu Key-Shift &amp; Open-String Reference Chart (D4 &ndash; A4)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">Key (调性)</th>
+                    <th class="py-2 pr-3">Open Strings (Jianpu)</th>
+                    <th class="py-2 pr-3">1st-Position Inner Notes</th>
+                    <th class="py-2">Classic Repertoire Examples</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">D Major (1=D)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">1 – 5 (Do – Sol)</td><td class="py-1.5 pr-3">D4, E4, F#4, G4, A4</td><td class="py-1.5">Horse Racing (赛马), Liang Zhu, beginner etudes</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">G Major (1=G)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">5 – 2 (Sol – Re)</td><td class="py-1.5 pr-3">D4, E4, F#4, G4 (tonic), A4</td><td class="py-1.5">Erquan Yingyue (standard), Jiangnan silk-and-bamboo</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">F Major (1=F)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">6 – 3 (La – Mi)</td><td class="py-1.5 pr-3">D4, E4, F4, G4, A4</td><td class="py-1.5">Lyrical northern folk ballads and opera arias</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">C Major (1=C)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">2 – 6 (Re – La)</td><td class="py-1.5 pr-3">D4, E4, F4, G4, A4</td><td class="py-1.5">Modern pop arrangements and conservatory concertos</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Bb Major (1=Bb)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">3 – 7 (Mi – Si)</td><td class="py-1.5 pr-3">D4, Eb4, F4, G4, A4</td><td class="py-1.5">Wind-band transcriptions and ensemble accompaniment</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Rosin &amp; Bow Hair Consistency:</strong> Uneven rosin buildup makes the bow grab unpredictably, causing momentary pitch dips on a sensitive microphone tuner. Apply 3 to 5 light strokes of violin or erhu rosin evenly across both inner and outer bow-hair surfaces once every two practice sessions, and wipe excess white dust off the soundbox skin with a dry microfiber cloth after playing so the membrane vibrates freely.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'kalimba-tuner',
+    canonicalPath: '/kalimba-tuner',
+    priority: '0.9',
+    keyword: 'online kalimba tuner',
+    title: 'Online Kalimba Tuner - 17-Key C & G Tine Map | PluckBench', // 57 chars
+    description:
+      'Looking for a 17-key online kalimba tuner? Match alternating left-right tines in C, G, or B major with tuning hammer guides and mic lock. Tune free today!', // 154 chars
+    h1: 'Online 17-Key Kalimba Tuner — C & G Major Alternating Tine Map & Tuning Hammer Guide',
+    instrumentName: '17-Key & 21-Key Thumb Piano (Kalimba / Mbira)',
+    tuningSummary: '17-Key C Major Alternating Tines (L8 D6 – L1 D4 – Mid C4 – R1 E4 – R8 E6) + G Major & B Major',
+    freqRange: '261.63 Hz (C4 Center Tine) – 1,318.51 Hz (E6 Outer Right Tine)',
+    timbreDesc: 'clear bell-like metallic tine fundamental reference tones',
+    tuningRows: [
+      ['Center Tine (Middle 1)', 'C4 (1)', '261.63 Hz', 'Longest Central Steel Tine'],
+      ['Left Side Tines (L1 → L8)', 'D4, F4, A4, C5, E5, G5, B5, D6', '293.66 Hz → 1,174.66 Hz', 'Left Thumb Alternating Scale'],
+      ['Right Side Tines (R1 → R8)', 'E4, G4, B4, D5, F5, A5, C6, E6', '329.63 Hz → 1,318.51 Hz', 'Right Thumb Alternating Scale'],
+      ['17-Key G Major Alternative', 'G4 Center → A6 (L8) / B6 (R8)', '392.00 Hz → 1,975.53 Hz', 'F# Accidentals on 7th Degree'],
+    ],
+    faq: [
+      {
+        q: 'Which way do I tap a kalimba tine with a tuning hammer to raise or lower the pitch?',
+        a: 'To raise the pitch (make a flat tine sharper), gently tap the bottom tip of the tine UPWARD toward the bridge to shorten its vibrating length. To lower the pitch (make a sharp tine flatter), gently tap the top end of the tine DOWNWARD away from the bridge to lengthen it.',
+      },
+      {
+        q: 'Why are 17-key kalimba notes arranged alternating left and right instead of left-to-right?',
+        a: 'Alternating scale degrees left and right (C4 center, D4 left, E4 right, F4 left, G4 right) allows both thumbs to play ascending scales and adjacent thirds effortlessly. Standard chromatic tuners confuse beginners because they do not display which left or right tine corresponds to each note.',
+      },
+      {
+        q: 'Why do the highest outer tines (D6 and E6) on my kalimba sound stiff or decay quickly?',
+        a: 'Short high-pitched steel tines above 1,000 Hz have less vibrating mass and can develop metallic buzz if dirt sits under the saddle bar. Pluck firmly near the tip and hold your kalimba 15–25 cm from the microphone while using our online kalimba tuner.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive 17-Key Kalimba Alternating Tine Map &amp; Tuning Hammer Direction Helper
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Standard chromatic tuners never tell beginners which physical steel tine to tap or which direction to strike. Choose your kalimba's key (<strong>C Major</strong>, <strong>G Major</strong>, or <strong>B Major</strong>) and enter your current cents deviation from the microphone meter above to get the exact 17-tine left-to-right layout and hammer tap instruction:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="kalKeySelect" class="block text-xs font-bold text-slate-300 mb-1.5">Kalimba Key Layout</label>
+                <select id="kalKeySelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="C" selected>17-Key C Major Standard (C4 – E6)</option>
+                  <option value="G">17-Key G Major (G4 – B6, F#)</option>
+                  <option value="B">17-Key B Major (B3 – D#6, 5 Sharps)</option>
+                </select>
+              </div>
+              <div>
+                <label for="kalTineSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Tine You Are Tuning</label>
+                <select id="kalTineSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="0">L8 (Far Left — Shortest Left)</option>
+                  <option value="4">L4 (Left Middle Octave)</option>
+                  <option value="8" selected>Center Tine (Longest Middle Tine)</option>
+                  <option value="12">R4 (Right Middle Octave)</option>
+                  <option value="16">R8 (Far Right — Highest Tine)</option>
+                </select>
+              </div>
+              <div>
+                <label for="kalCentsInput" class="block text-xs font-bold text-slate-300 mb-1.5">Meter Reading (Cents: &minus; Flat / + Sharp)</label>
+                <input id="kalCentsInput" type="number" value="-18" min="-100" max="100" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="kalCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Update 17-Key Tine Map &amp; Hammer Guide &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#7c3aed !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Shop Acoustic &amp; Kalimba Practice Accessories &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Scale &amp; Melody Songbooks (CPS) &rarr;</a>
+              </div>
+            </div>
+            <div id="kalCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              17-Key C Major Layout (Left → Right): D6 | B5 | G5 | E5 | C5 | A4 | F4 | D4 | [C4 Center] | E4 | G4 | B4 | D5 | F5 | A5 | C6 | E6 — Selected Tine: Center C4 (261.63 Hz). Reading -18 cents (FLAT): Tap BOTTOM tip gently UPWARD ~0.4 mm to shorten tine and raise pitch.
+            </div>
+            <script>
+            (function(){
+              var MAPS = {
+                C: ['D6','B5','G5','E5','C5','A4','F4','D4','C4','E4','G4','B4','D5','F5','A5','C6','E6'],
+                G: ['A6','F#6','D6','B5','G5','E5','C5','A4','G4','B4','D5','F#5','A5','C6','E6','G6','B6'],
+                B: ['C#6','A#5','F#5','D#5','B4','G#4','E4','C#4','B3','D#4','F#4','A#4','C#5','E5','G#5','B5','D#6']
+              };
+              var MIDIS = {
+                C: [86,83,79,76,72,69,65,62,60,64,67,71,74,77,81,84,88],
+                G: [93,90,86,83,79,76,72,69,67,71,74,78,81,84,88,91,95],
+                B: [85,82,78,75,71,68,64,61,59,63,66,70,73,76,80,83,87]
+              };
+              function initKal(){
+                var kEl = document.getElementById('kalKeySelect');
+                var tEl = document.getElementById('kalTineSelect');
+                var cEl = document.getElementById('kalCentsInput');
+                var bEl = document.getElementById('kalCalcBtn');
+                var oEl = document.getElementById('kalCalcResult');
+                function calc(){
+                  if(!kEl || !tEl || !cEl || !oEl) return;
+                  var key = kEl.value || 'C';
+                  var idx = parseInt(tEl.value, 10);
+                  if(isNaN(idx)) idx = 8;
+                  var cents = parseFloat(cEl.value) || 0;
+                  var notes = MAPS[key] || MAPS.C;
+                  var midi = (MIDIS[key] || MIDIS.C)[idx];
+                  var hz = 440 * Math.pow(2, (midi - 69) / 12);
+                  var action = 'IN TUNE (within ±3 cents) — No hammer tap needed.';
+                  if(cents < -3){
+                    action = 'Reading ' + cents + ' cents (FLAT): Tap BOTTOM tip gently UPWARD (shorten tine) in tiny micro-taps to raise pitch.';
+                  } else if(cents > 3){
+                    action = 'Reading +' + cents + ' cents (SHARP): Tap TOP end gently DOWNWARD (lengthen tine) in tiny micro-taps to lower pitch.';
+                  }
+                  var strip = notes.map(function(n, i){ return i === idx ? '[' + n + '*]' : n; }).join(' | ');
+                  oEl.textContent = '17-Key ' + key + ' Major (L→R): ' + strip + ' — Target ' + notes[idx] + ' = ' + hz.toFixed(2) + ' Hz. ' + action;
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(kEl) kEl.addEventListener('change', calc);
+                if(tEl) tEl.addEventListener('change', calc);
+                if(cEl) cEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initKal); else initKal();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Step-by-Step 17-Key Kalimba Tuning Technique &amp; Dead-Tine Troubleshooting
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>1. Start From the Longest Center Tine (C4):</strong> Always calibrate your 17-key kalimba from the center outward (C4 &rarr; D4 &rarr; E4 &rarr; F4 &rarr; G4...). Neighboring tines share vibration across the wooden soundboard; locking the lower register first stabilizes resonance for the upper octave.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>2. Use Micro-Taps, Never Heavy Strikes:</strong> Moving a steel tine by just <strong>0.5 millimeters</strong> shifts pitch by roughly 15 to 30 cents depending on tine length. Rest the kalimba flat on a soft towel, brace the bridge with your non-dominant hand, and tap lightly with the flat face of your tuning hammer, checking the live needle on this <strong>online kalimba tuner</strong> after every single tap.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>3. Fixing Metallic Buzzing or Muted High Tines:</strong> If an outer tine (such as C6, D6, or E6) buzzes against the saddle rod, wiggle the tine microscopically left-to-right to re-seat it on the bridge or slip a thin strip of paper underneath to check for uneven contact. Remember that when you retune a C-Major kalimba to play a song in G Major, you only need to raise the three <strong>F</strong> tines (F4, F5) up by one semitone to <strong>F#4</strong> and <strong>F#5</strong>—no need to move all 17 keys!
+            </p>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">Full 17-Key C Major Kalimba Frequency &amp; Numbered Notation Table (Left to Right)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">Position</th>
+                    <th class="py-2 pr-3">Note &amp; Jianpu</th>
+                    <th class="py-2 pr-3">Target Hz (A4=440)</th>
+                    <th class="py-2 pr-3">Position</th>
+                    <th class="py-2 pr-3">Note &amp; Jianpu</th>
+                    <th class="py-2">Target Hz (A4=440)</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300 font-mono">
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L8 (Far Left)</td><td class="py-1 pr-3 text-emerald-400">D6 (2&middot;&middot;)</td><td class="py-1 pr-3">1,174.66 Hz</td><td class="py-1 pr-3">R1</td><td class="py-1 pr-3 text-emerald-400">E4 (3)</td><td class="py-1">329.63 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L7</td><td class="py-1 pr-3 text-emerald-400">B5 (7&middot;)</td><td class="py-1 pr-3">987.77 Hz</td><td class="py-1 pr-3">R2</td><td class="py-1 pr-3 text-emerald-400">G4 (5)</td><td class="py-1">392.00 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L6</td><td class="py-1 pr-3 text-emerald-400">G5 (5&middot;)</td><td class="py-1 pr-3">783.99 Hz</td><td class="py-1 pr-3">R3</td><td class="py-1 pr-3 text-emerald-400">B4 (7)</td><td class="py-1">493.88 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L5</td><td class="py-1 pr-3 text-emerald-400">E5 (3&middot;)</td><td class="py-1 pr-3">659.25 Hz</td><td class="py-1 pr-3">R4</td><td class="py-1 pr-3 text-emerald-400">D5 (2&middot;)</td><td class="py-1">587.33 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L4</td><td class="py-1 pr-3 text-emerald-400">C5 (1&middot;)</td><td class="py-1 pr-3">523.25 Hz</td><td class="py-1 pr-3">R5</td><td class="py-1 pr-3 text-emerald-400">F5 (4&middot;)</td><td class="py-1">698.46 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L3</td><td class="py-1 pr-3 text-emerald-400">A4 (6)</td><td class="py-1 pr-3">440.00 Hz</td><td class="py-1 pr-3">R6</td><td class="py-1 pr-3 text-emerald-400">A5 (6&middot;)</td><td class="py-1">880.00 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L2</td><td class="py-1 pr-3 text-emerald-400">F4 (4)</td><td class="py-1 pr-3">349.23 Hz</td><td class="py-1 pr-3">R7</td><td class="py-1 pr-3 text-emerald-400">C6 (1&middot;&middot;)</td><td class="py-1">1,046.50 Hz</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1 pr-3">L1</td><td class="py-1 pr-3 text-emerald-400">D4 (2)</td><td class="py-1 pr-3">293.66 Hz</td><td class="py-1 pr-3">R8 (Far Right)</td><td class="py-1 pr-3 text-emerald-400">E6 (3&middot;&middot;)</td><td class="py-1">1,318.51 Hz</td></tr>
+                  <tr><td class="py-1 pr-3 font-bold">Center</td><td class="py-1 pr-3 text-emerald-400 font-bold">C4 (1)</td><td class="py-1 pr-3 font-bold">261.63 Hz</td><td class="py-1 pr-3">21-Key Extra Low</td><td class="py-1 pr-3">F3, G3, A3, B3</td><td class="py-1">174.61–246.94 Hz</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Hollow Box vs. Flatboard Kalimba Microphone Placement:</strong> Hollow mahogany or koa soundbox kalimbas project strongly out of the front soundhole and rear vibrato ports; keep them 20–30 cm from your laptop mic so low C4 overtones do not clip. Flatboard (solid-body) acrylic or walnut kalimbas are quieter and benefit from placing the instrument 10–15 cm directly in front of your phone microphone with Noise Shield enabled.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'pipa-tuner',
+    canonicalPath: '/pipa-tuner',
+    priority: '0.88',
+    keyword: 'online pipa tuner',
+    title: 'Online Pipa Tuner - A2 D3 E3 A3 Lute Tuning | PluckBench', // 56 chars
+    description:
+      'Need a fast online pipa tuner? Tune standard A2-D3-E3-A3 Chinese lute strings via microphone with crisp pipa tones and modal charts. Start tuning free now!', // 155 chars
+    h1: 'Online Pipa Tuner — Standard A2-D3-E3-A3 Chinese Lute Strings & Modal Reference',
+    instrumentName: '4-String Chinese Pipa Lute',
+    tuningSummary: 'Standard Pipa (4th A2 = 110.00 Hz · 3rd D3 = 146.83 Hz · 2nd E3 = 164.81 Hz · 1st A3 = 220.00 Hz)',
+    freqRange: '98 Hz (G2 Low Alternate) – 880 Hz (Upper Frets & Harmonics)',
+    timbreDesc: 'crisp plucked pipa lute soundboard attack synthesis',
+    tuningRows: [
+      ['4th String (缠弦 / Chan Xian — Thickest)', 'A2 (Low 5 in D Key)', '110.00 Hz', 'Wound Bass Fundamental Lock'],
+      ['3rd String (老弦 / Lao Xian)', 'D3 (1 in D Key)', '146.83 Hz (12-TET) / 146.67 Hz (Just)', 'Fourth Above 4th String'],
+      ['2nd String (中弦 / Zhong Xian)', 'E3 (2 in D Key)', '164.81 Hz (12-TET) / 165.00 Hz (Pyth)', 'Fifth Above 4th String'],
+      ['1st String (子弦 / Zi Xian — Thinnest)', 'A3 (5 in D Key)', '220.00 Hz', 'Exact Octave Above 4th String'],
+    ],
+    faq: [
+      {
+        q: 'What are the standard tuning notes for a 4-string Chinese pipa?',
+        a: 'From the thickest bass string (4th string) to the thinnest treble string (1st string), standard modern pipa tuning is A2 (110.00 Hz), D3 (146.83 Hz), E3 (164.81 Hz), and A3 (220.00 Hz)—forming an octave frame with a fourth and fifth inside.',
+      },
+      {
+        q: 'Do traditional pipa solo pieces ever use alternate tunings?',
+        a: 'Yes. While modern conservatory repertoire overwhelmingly uses A2–D3–E3–A3, certain classical pieces (such as specific regional Pingtan or folk works) retune the 4th string down to G2 (98.00 Hz) or adjust to G2–D3–E3–A3 or A2–D3–F#3–A3 for open-string drone resonance.',
+      },
+      {
+        q: 'Why does the 4th bass string (A2) read sharp right when plucked with a pipa nail?',
+        a: 'Acrylic or tortoiseshell pipa picks (yijia) strike with high transient velocity, stretching the wound steel-nylon 4th string briefly by 15–30 cents. PluckBench ignores the first 90ms pluck spike and locks onto the steady decay tone.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive Pipa Standard &amp; Alternate Modal Frequency Calculator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Select standard <strong>A2&ndash;D3&ndash;E3&ndash;A3</strong> tuning or classical alternate pipa tunings alongside your ensemble's A4 reference pitch (440 Hz or 442 Hz for modern Chinese orchestras) to compute exact open-string frequencies and octave verification checks:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="pipaModeSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Pipa Tuning Preset</label>
+                <select id="pipaModeSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="std" selected>Standard Modern Pipa (A2 – D3 – E3 – A3)</option>
+                  <option value="lowg">Low-G Folk / Pingtan Variant (G2 – D3 – E3 – A3)</option>
+                  <option value="dmaj">Open D Major Drone (A2 – D3 – F#3 – A3)</option>
+                  <option value="gmin">Minor Modal Variant (G2 – C3 – D3 – G3)</option>
+                </select>
+              </div>
+              <div>
+                <label for="pipaA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Ensemble Concert Pitch A4 (Hz)</label>
+                <input id="pipaA4Input" type="number" value="440" min="430" max="448" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="pipaCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate Pipa String Frequencies &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Session Pipa &amp; World Lute Artists on Fiverr &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Plucked String Theory eBooks (CPS) &rarr;</a>
+              </div>
+            </div>
+            <div id="pipaCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Standard Modern Pipa @ A4=440 Hz: 4th String A2 = 110.00 Hz | 3rd String D3 = 146.83 Hz | 2nd String E3 = 164.81 Hz | 1st String A3 = 220.00 Hz | Outer Octave Check: 1st String / 4th String = exact 2.000:1 ratio.
+            </div>
+            <script>
+            (function(){
+              var PRESETS = {
+                std:  { name: 'Standard Modern Pipa', labels: ['4th A2','3rd D3','2nd E3','1st A3'], midis: [45,50,52,57] },
+                lowg: { name: 'Low-G Folk Variant',   labels: ['4th G2','3rd D3','2nd E3','1st A3'], midis: [43,50,52,57] },
+                dmaj: { name: 'Open D Major Drone',   labels: ['4th A2','3rd D3','2nd F#3','1st A3'], midis: [45,50,54,57] },
+                gmin: { name: 'Minor Modal Variant',  labels: ['4th G2','3rd C3','2nd D3','1st G3'], midis: [43,48,50,55] }
+              };
+              function initPipa(){
+                var mEl = document.getElementById('pipaModeSelect');
+                var aEl = document.getElementById('pipaA4Input');
+                var bEl = document.getElementById('pipaCalcBtn');
+                var oEl = document.getElementById('pipaCalcResult');
+                function calc(){
+                  if(!mEl || !aEl || !oEl) return;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var p = PRESETS[mEl.value] || PRESETS.std;
+                  var out = p.midis.map(function(m, i){
+                    var f = a4 * Math.pow(2, (m - 69) / 12);
+                    return p.labels[i] + ' = ' + f.toFixed(2) + ' Hz';
+                  });
+                  oEl.textContent = p.name + ' @ A4=' + a4 + ' Hz: ' + out.join(' | ');
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(mEl) mEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPipa); else initPipa();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Pipa Peg Stability, Fret Intonation &amp; Chinese Orchestra Calibration Guide
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Modern concert pipas feature 6 upper convex ledges (<em>xiang</em>) and 24 bamboo or bone body frets (<em>pin</em>) laid out in 12-tone equal temperament so players can perform chromatic passages and modulate freely across all 12 keys. Because the high-action frets allow deep left-hand bending (<em>tui</em> and <em>la</em>), always check your open strings with your left hand completely off the neck while using this <strong>online pipa tuner</strong>.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Order of Tuning (Protect Your Soundboard):</strong> Tune the outer octave pair first—<strong>1st string A3 (220.00 Hz)</strong> and <strong>4th string A2 (110.00 Hz)</strong>—then bring in the <strong>3rd string D3 (146.83 Hz)</strong> and <strong>2nd string E3 (164.81 Hz)</strong>. Because the Paulownia (<em>wutong</em>) top plate flexes slightly under string tension, always do a quick second pass on all four strings after restringing. Playing in a traditional Chinese chamber ensemble? Switch seamlessly between our <a href="/guzheng-tuner" class="text-emerald-400 underline">21-String Guzheng Tuner</a> and <a href="/erhu-tuner" class="text-emerald-400 underline">Online Erhu Tuner (D4–A4)</a>.
+            </p>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">Pipa String Material Comparison, Break-In &amp; First-Position Scale Verification</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">String Position</th>
+                    <th class="py-2 pr-3">Open Pitch (A4=440 / 442)</th>
+                    <th class="py-2 pr-3">Typical String Construction</th>
+                    <th class="py-2">Common Tuning &amp; Intonation Note</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">4th String (缠弦)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">A2 (110.00 / 110.50 Hz)</td><td class="py-1.5 pr-3">Nylon-wrapped steel core (thickest)</td><td class="py-1.5">High attack transient—wait 100ms for sustain lock on tuner</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">3rd String (老弦)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">D3 (146.83 / 147.50 Hz)</td><td class="py-1.5 pr-3">Medium wound steel-nylon</td><td class="py-1.5">Verify pure 4th against 4th string A2 and 5th against 1st string A3</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">2nd String (中弦)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">E3 (164.81 / 165.56 Hz)</td><td class="py-1.5 pr-3">Fine wound steel-nylon</td><td class="py-1.5">Forms whole-step dissonance (D3–E3) with 3rd string; check carefully</td></tr>
+                  <tr><td class="py-1.5 pr-3 font-semibold">1st String (子弦)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">A3 (220.00 / 221.00 Hz)</td><td class="py-1.5 pr-3">Plain steel or fine nylon-coated steel</td><td class="py-1.5">Carries primary melody &amp; lunzhi tremolo; stretches fastest when new</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Nylon-Wrapped Steel vs. Traditional Silk Strings:</strong> Nearly all conservatory and modern concert pipas use nylon-wound steel strings, which settle within 10–15 minutes of gentle upward stretching and hold pitch accurately at A4 = 440 Hz or 442 Hz. Traditional silk strings used in historical Jiangnan or Nanyin repertoire stretch significantly for the first 48 hours and are often tuned one whole step lower (G2–C3–D3–G3) to prevent breakage under dry humidity.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Preventing Buzzing at the Bridge (Fushou) &amp; Upper Xiang Ledges:</strong> If a newly tuned string rattles during fast <em>lunzhi</em> (five-finger tremolo) rolls, check that the string sits centered in its bridge notch and that your wooden friction pegs are seated firmly inward. Never oil wooden pipa pegs—apply dry chalk or luthier peg compound instead—and always tune upward into your final target pitch on this <strong>online pipa tuner</strong> so peg tension locks securely.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'facgce-tuner',
+    canonicalPath: '/facgce-tuner',
+    priority: '0.88',
+    keyword: 'facgce guitar tuner',
+    title: 'FACGCE Guitar Tuner - Midwest Emo Open Tuning | PluckBench', // 58 chars
+    description:
+      'Tune your guitar to FACGCE fast with our free FACGCE guitar tuner. Lock F2-A2-C3-G3-C4-E4 via microphone with Midwest Emo chord charts and tension tips!', // 152 chars
+    h1: 'FACGCE Guitar Tuner — Midwest Emo Open C9 Tuning (F2-A2-C3-G3-C4-E4) via Microphone',
+    instrumentName: '6-String Acoustic & Electric Guitar (FACGCE Open Tuning)',
+    tuningSummary: 'FACGCE Open Cmaj9 / Fmaj9 (6th F2 · 5th A2 · 4th C3 · 3rd G3 · 2nd C4 · 1st E4)',
+    freqRange: '87.31 Hz (F2 Low 6th) – 329.63 Hz (E4 High 1st)',
+    timbreDesc: 'bright acoustic steel-string and clean Telecaster-style reference tones',
+    tuningRows: [
+      ['6th String (Low E → F)', 'F2 (+1 Semitone UP from E2)', '87.31 Hz', 'Tighter Tension (+12%) — Watch Gauge'],
+      ['5th String (A → A)', 'A2 (Unchanged)', '110.00 Hz', 'Standard Root / 3rd of Fmaj9'],
+      ['4th String (D → C)', 'C3 (&minus;2 Semitones DOWN from D3)', '130.81 Hz', 'Looser Tension — Tune UP Into Pitch'],
+      ['3rd String (G → G)', 'G3 (Unchanged)', '196.00 Hz', 'Open 9th Sparkle Interval'],
+      ['2nd String (B → C)', 'C4 (+1 Semitone UP from B3)', '261.63 Hz', 'Tighter Tension (+12%) — Go Slowly'],
+      ['1st String (High E → E)', 'E4 (Unchanged)', '329.63 Hz', 'Major 7th of F / 3rd of C'],
+    ],
+    faq: [
+      {
+        q: 'Which strings change when moving from Standard E to FACGCE tuning?',
+        a: 'Only three strings move: raise the 6th string UP one half-step from E2 to F2 (87.31 Hz), lower the 4th string DOWN one whole step from D3 to C3 (130.81 Hz), and raise the 2nd string UP one half-step from B3 to C4 (261.63 Hz). The 5th (A2), 3rd (G3), and 1st (E4) strings stay unchanged.',
+      },
+      {
+        q: 'Is it safe to tune a guitar up to FACGCE on standard .010–.046 strings?',
+        a: 'Yes. Raising the 6th string by 1 semitone (+12.2% tension) and the 2nd string by 1 semitone (+12.2%) is almost completely offset by dropping the 4th string down 2 semitones (-20.6% tension), leaving total neck load nearly identical to Standard E on .009 or .010 electric sets and .011 or .012 acoustic sets.',
+      },
+      {
+        q: 'What capo positions are most popular for Midwest Emo in FACGCE?',
+        a: 'Capo 2 shifts FACGCE into G-B-D-A-D-F# (key of G/D), Capo 4 shifts into A-C#-E-B-E-G# (key of A/E), and Capo 5 shifts into Bb-D-F-C-F-A—all retaining effortless one-finger maj9 and twinkling hammer-on voicings.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-emerald-800/60 bg-slate-900/70 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive FACGCE Capo Key Shifter &amp; String Tension Delta Calculator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Made iconic by <em>American Football</em>, <em>TTNG</em>, <em>Tiny Moving Parts</em>, and modern Midwest Emo &amp; math-rock fingerstyle players, <strong>FACGCE</strong> turns your open strings into an instant lush <strong>Fmaj9 / Cmaj9</strong> chord. Select your capo fret and string gauge below to see the transposed open-string pitches, exact frequencies, and how FACGCE changes individual string tension compared to Standard E:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="facCapoSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Capo Fret Position</label>
+                <select id="facCapoSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="0" selected>No Capo (Open FACGCE — Key of C / F)</option>
+                  <option value="2">Capo 2 (GBDADF# — Key of D / G)</option>
+                  <option value="3">Capo 3 (G# C D# A# D# G — Key of Eb / Ab)</option>
+                  <option value="4">Capo 4 (AC#EBEG# — Key of E / A)</option>
+                  <option value="5">Capo 5 (BbDFCFA — Key of F / Bb)</option>
+                  <option value="7">Capo 7 (CEGDGB — Key of G / C)</option>
+                </select>
+              </div>
+              <div>
+                <label for="facGaugeSelect" class="block text-xs font-bold text-slate-300 mb-1.5">String Gauge Set</label>
+                <select id="facGaugeSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100">
+                  <option value="elec10" selected>Electric .010–.046 Regular Light</option>
+                  <option value="elec11">Electric .011–.049 Medium (Tele/Jazzmaster)</option>
+                  <option value="ac12">Acoustic .012–.053 Phosphor Bronze</option>
+                </select>
+              </div>
+              <div>
+                <label for="facA4Input" class="block text-xs font-bold text-slate-300 mb-1.5">Reference Pitch A4 (Hz)</label>
+                <input id="facA4Input" type="number" value="440" min="430" max="448" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="facCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                Calculate FACGCE Capo Notes &amp; Tension &rarr;
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Alternate Tuning Chord eBooks (CPS) &rarr;</a>
+                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Math-Rock &amp; Indie Guitarists on Fiverr &rarr;</a>
+              </div>
+            </div>
+            <div id="facCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
+              Open FACGCE (No Capo @ A4=440 Hz): F2 (87.31 Hz) | A2 (110.00 Hz) | C3 (130.81 Hz) | G3 (196.00 Hz) | C4 (261.63 Hz) | E4 (329.63 Hz) — Electric .010–.046 Est. Total Neck Load: 103.8 lbs (+0.6% vs Standard E; 6th +12.2%, 4th -20.6%, 2nd +12.2%).
+            </div>
+            <script>
+            (function(){
+              var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+              var BASE = [41, 45, 48, 55, 60, 64]; // F2 A2 C3 G3 C4 E4
+              var SETS = {
+                elec10: { label: 'Electric .010–.046', lbs: 103.8, note: 'Safe standard load (+0.6% vs E Standard)' },
+                elec11: { label: 'Electric .011–.049', lbs: 121.4, note: 'Tight feel; ideal for twinkly tapping & 4th string C3 clarity' },
+                ac12:   { label: 'Acoustic .012–.053', lbs: 162.8, note: 'Avoid tuning 2nd string past C4; consider .011 set for lighter bend feel' }
+              };
+              function initFac(){
+                var cEl = document.getElementById('facCapoSelect');
+                var gEl = document.getElementById('facGaugeSelect');
+                var aEl = document.getElementById('facA4Input');
+                var bEl = document.getElementById('facCalcBtn');
+                var oEl = document.getElementById('facCalcResult');
+                function calc(){
+                  if(!cEl || !gEl || !aEl || !oEl) return;
+                  var capo = parseInt(cEl.value, 10) || 0;
+                  var a4 = Math.max(415, Math.min(460, parseFloat(aEl.value) || 440));
+                  var gs = SETS[gEl.value] || SETS.elec10;
+                  var parts = BASE.map(function(m){
+                    var nm = m + capo;
+                    var name = NAMES[nm % 12] + (Math.floor(nm / 12) - 1);
+                    var hz = a4 * Math.pow(2, (nm - 69) / 12);
+                    return name + ' (' + hz.toFixed(2) + ' Hz)';
+                  });
+                  oEl.textContent = (capo === 0 ? 'Open FACGCE' : 'FACGCE + Capo ' + capo) + ' @ A4=' + a4 + ' Hz: ' + parts.join(' | ') + ' — ' + gs.label + ' Est. Neck Tension: ' + gs.lbs + ' lbs (' + gs.note + ').';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                if(cEl) cEl.addEventListener('change', calc);
+                if(gEl) gEl.addEventListener('change', calc);
+                if(aEl) aEl.addEventListener('input', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFac); else initFac();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Essential FACGCE Chord Shapes &amp; Two-Pass Tuning Tip for Floating Bridges
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Why has this <strong>FACGCE guitar tuner</strong> become a staple for indie, emo, and fingerstyle writers? Because moving just three strings transforms ordinary two-finger grips into shimmering extended harmonies: strum all six strings open (<code>0-0-0-0-0-0</code>) for <strong>Fmaj9</strong>, place a single finger on the 4th fret of the 6th string (<code>4-0-0-0-0-0</code>) for an airy <strong>Am7add11</strong>, fret <code>7-0-0-0-0-0</code> for <strong>Cmaj7</strong>, or tap harmonics effortlessly across frets 5, 7, and 12.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Prevent String Drift on Strat / Jazzmaster Bridges:</strong> Whenever you raise the 6th and 2nd strings up a semitone while dropping the 4th string a full step, bridge spring tension shifts slightly. Always tune the 4th string (D3 &rarr; C3) <em>slightly flat first and pull UP into C3</em> so the tuning gear teeth engage cleanly, then run a second pass across all six strings. Want exact per-string tension math by scale length? Pair this page with our <a href="/guitar-string-gauge-tension-calculator" class="text-emerald-400 underline">Guitar String Gauge &amp; Tension Calculator</a> and <a href="/drop-d-alternate-guitar-tuning-chart" class="text-emerald-400 underline">Alternate Guitar Tuning Chart</a>.
+            </p>
+            <h3 class="text-sm font-bold text-slate-100 pt-2">6 Essential Midwest Emo FACGCE Chord Voicings (6th String &rarr; 1st String)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-300">
+                    <th class="py-2 pr-3">Chord Name</th>
+                    <th class="py-2 pr-3">Fret Tab (F-A-C-G-C-E)</th>
+                    <th class="py-2 pr-3">Harmonic Role (Key of C / F)</th>
+                    <th class="py-2">Signature Playing Technique</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Fmaj9 (Open)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">0-0-0-0-0-0</td><td class="py-1.5 pr-3">IVmaj9 in C / Imaj9 in F</td><td class="py-1.5">Let all six open strings ring; tap 12th-fret natural harmonics</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Am7add11</td><td class="py-1.5 pr-3 font-mono text-emerald-400">4-0-0-0-0-0</td><td class="py-1.5 pr-3">vi7 in C (bittersweet lift)</td><td class="py-1.5">Hammer-on 2nd &amp; 4th fret on G3/C4 strings for twinkling arpeggios</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Cmaj7 / Cmaj9</td><td class="py-1.5 pr-3 font-mono text-emerald-400">7-0-0-0-0-0</td><td class="py-1.5 pr-3">Imaj7 Tonic in C</td><td class="py-1.5">Slide smoothly from fret 4 to fret 7 while keeping treble strings open</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">Dm9 / Dm11</td><td class="py-1.5 pr-3 font-mono text-emerald-400">9-0-0-0-0-0</td><td class="py-1.5 pr-3">ii9 Passing Chord</td><td class="py-1.5">Pair with fret 9 on 3rd string or open E4 for nostalgic resolution</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-1.5 pr-3 font-semibold">G6/9 (No 3rd)</td><td class="py-1.5 pr-3 font-mono text-emerald-400">2-0-0-0-0-0</td><td class="py-1.5 pr-3">V6/9 Dominant Pedal</td><td class="py-1.5">Use thumb or index on 2nd fret F#→G; alternate with open 0-0-0-0-0-0</td></tr>
+                  <tr><td class="py-1.5 pr-3 font-semibold">Cadd9 High Voicing</td><td class="py-1.5 pr-3 font-mono text-emerald-400">0-3-0-2-0-0</td><td class="py-1.5 pr-3">Clean Bridge / Chorus</td><td class="py-1.5">Classic clean Telecaster neck-pickup strum with light compression</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              <strong>Acoustic vs. Electric Setup Note for FACGCE:</strong> On 25.5-inch Fender-scale electrics (Telecaster, Stratocaster, Jazzmaster), a <code>.010–.046</code> or <code>.011–.049</code> set gives crisp pitch separation on the dropped 4th string (C3) without making the raised 2nd string (C4) feel stiff during tapping passages. On 24.75-inch Gibson-scale guitars, bump up one gauge to <code>.011–.049</code> so the C3 string never buzzes against the frets.
+            </p>
+          </section>`,
   },
 ];
 
