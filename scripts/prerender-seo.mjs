@@ -2209,6 +2209,102 @@ const SEO_PAGES = [
             </p>
           </section>`,
   },
+  {
+    slug: 'vocal-range-test',
+    canonicalPath: '/vocal-range-test',
+    priority: '0.92',
+    keyword: 'vocal range test',
+    title: 'Vocal Range Test - Free Mic Voice Type Finder | PluckBench',
+    description:
+      'Test your vocal range online free with your microphone or piano. Find your lowest & highest notes, exact voice type (Bass to Soprano), and singer matches!',
+    h1: 'Online Vocal Range Test — Free Microphone Singing Range, Voice Type & Live Pitch Monitor',
+    instrumentName: 'Human Singing Voice (Bass to Soprano)',
+    tuningSummary: '2-Step Microphone Vocal Range Test (C2–C6) + Live "What Note Am I Singing?" Pitch Detector',
+    freqRange: '65.41 Hz (C2) – 1396.91 Hz (F6)',
+    timbreDesc: 'Real-time Web Audio microphone pitch tracker with steady-hold filtering & 4-octave piano playback',
+    tuningRows: [
+      ['Bass (Male Low)', 'E2 – E4', '82.41 Hz – 329.63 Hz', '2.0 Octaves · Deep chest voice'],
+      ['Baritone (Male Mid)', 'A2 – A4', '110.00 Hz – 440.00 Hz', '2.0 Octaves · Most common male voice'],
+      ['Tenor (Male High)', 'C3 – C5', '130.81 Hz – 523.25 Hz', '2.0 Octaves · Bright lead pop & opera'],
+      ['Alto / Contralto (Female Low)', 'F3 – F5', '174.61 Hz – 698.46 Hz', '2.0 Octaves · Warm, soulful lower range'],
+      ['Mezzo-Soprano (Female Mid)', 'A3 – A5', '220.00 Hz – 880.00 Hz', '2.0 Octaves · Versatile belt & pop'],
+      ['Soprano (Female High)', 'C4 – C6', '261.63 Hz – 1046.50 Hz', '2.0 Octaves · Clear head voice & highs'],
+    ],
+    faq: [
+      {
+        q: 'How does this free online vocal range test work with my microphone?',
+        a: 'Our vocal range test runs 100% locally in your browser using Web Audio pitch detection calibrated to the human singing voice (65 Hz to 1400 Hz). Simply sing your lowest comfortable note for one second, then your highest comfortable note. Our steady-hold filter ignores coughs, breath noise, and vocal fry spikes, then highlights your exact span across a 4-octave interactive piano.',
+      },
+      {
+        q: 'Can I take the vocal range test without a microphone?',
+        a: 'Yes. Tap any key on the built-in 4-octave virtual piano (C2 to C6) to hear a concert-pitch reference tone, sing along to match your lowest and highest comfortable pitches, and lock both endpoints manually to get your voice type and famous singer comparison.',
+      },
+      {
+        q: 'What is a normal vocal range in octaves for an untrained singer?',
+        a: 'Most untrained singers comfortably span between 1.5 and 2.0 octaves (18 to 24 semitones) in full voice. With regular breath support and head-voice coordination, trained contemporary singers commonly reach 2.5 to 3.5 octaves.',
+      },
+      {
+        q: 'How can I check what note I am singing right now?',
+        a: 'Switch the top toggle to "What Note Am I Singing? (Live)" mode inside the vocal range test workbench. As you sing or hum, the detector displays your real-time musical note name, octave number, exact frequency in Hertz (Hz), cents sharp/flat deviation, and a scrolling pitch stability trace.',
+      },
+      {
+        q: 'Should I include vocal fry or falsetto during a vocal range test?',
+        a: 'For an accurate classical or choir voice type classification (Bass, Baritone, Tenor, Alto, Mezzo-Soprano, Soprano), sing only notes you can sustain clearly and comfortably without squeezing your throat or dropping into creaky vocal fry. Contemporary pop vocalists often test both modal chest/mix range and extended falsetto/head-voice range separately.',
+      },
+      {
+        q: 'Is my singing audio recorded or uploaded during the vocal range test?',
+        a: 'Never. All microphone signal processing happens locally in your device memory through the browser Web Audio API. Zero audio files leave your phone or computer.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              How to Get an Accurate Vocal Range Test Result in 60 Seconds
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Many online pitch meters produce wildly misleading results during a <strong>vocal range test</strong> because sudden consonant bursts, room echo, or unstable falsetto squeaks register as fake extreme notes. PluckBench eliminates those artifacts by requiring a clean 0.5-second sustained pitch lock before recording your lowest or highest boundary. Follow this three-step vocal coach protocol before testing:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Warm Up Gently for 2 Minutes:</strong> Never take a <strong>vocal range test</strong> first thing in the morning on a cold voice. Do gentle lip trills or light humming across comfortable middle notes (C3–C4 for lower voices, G3–G4 for higher voices) so your vocal folds adduct smoothly.</li>
+              <li><strong>Sing Open Vowels ("Ahhh" or "Ohhh") at Conversational Volume:</strong> Keep your phone or laptop microphone 15–25 cm away in a quiet room. Avoid whispering (too weak to track fundamental Hz) or shouting (pushes pitch sharp and strains your upper passaggio).</li>
+              <li><strong>Separate Comfortable Tessitura from Extreme Notes:</strong> Your true voice type (Fach) depends just as much on where your voice feels effortless and resonant (tessitura) as on your absolute top and bottom notes. Use our 4-octave piano keys after testing to audition your mid-range sweet spot.</li>
+            </ol>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Famous Singers Vocal Range Benchmarks (C2 to G6)
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              After completing your <strong>vocal range test</strong> above, compare your octave span against real-world studio and live benchmarks across classic pop, rock, soul, and country singers. Remember that iconic songwriting is driven by tone, phrasing, and pitch accuracy—not just total octaves:
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-400">
+                    <th class="py-2 pr-3">Artist</th>
+                    <th class="py-2 pr-3">Typical Recorded Range</th>
+                    <th class="py-2 pr-3">Octave Span</th>
+                    <th class="py-2">Primary Voice Type</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-300">
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Johnny Cash</td><td class="py-2 pr-3 font-mono text-emerald-400">E2 – E4</td><td class="py-2 pr-3 font-mono">2.0 Oct</td><td class="py-2">Bass-Baritone</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Ed Sheeran</td><td class="py-2 pr-3 font-mono text-emerald-400">G2 – B4</td><td class="py-2 pr-3 font-mono">2.3 Oct</td><td class="py-2">Baritone-Tenor</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Bruno Mars</td><td class="py-2 pr-3 font-mono text-emerald-400">C3 – D5</td><td class="py-2 pr-3 font-mono">2.2 Oct</td><td class="py-2">Lyric Tenor</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Billie Eilish</td><td class="py-2 pr-3 font-mono text-emerald-400">D3 – E5</td><td class="py-2 pr-3 font-mono">2.2 Oct</td><td class="py-2">Alto / Mezzo</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Taylor Swift</td><td class="py-2 pr-3 font-mono text-emerald-400">D3 – F#5</td><td class="py-2 pr-3 font-mono">2.3 Oct</td><td class="py-2">Mezzo-Soprano</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Adele</td><td class="py-2 pr-3 font-mono text-emerald-400">C3 – B5</td><td class="py-2 pr-3 font-mono">2.9 Oct</td><td class="py-2">Mezzo-Soprano</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Whitney Houston</td><td class="py-2 pr-3 font-mono text-emerald-400">C3 – C6</td><td class="py-2 pr-3 font-mono">3.0 Oct</td><td class="py-2">Spinto Soprano / Mezzo</td></tr>
+                  <tr class="border-b border-slate-800/70"><td class="py-2 pr-3 font-semibold">Freddie Mercury</td><td class="py-2 pr-3 font-mono text-emerald-400">F2 – F6</td><td class="py-2 pr-3 font-mono">4.0 Oct</td><td class="py-2">4-Octave Baritone</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Want to train pitch accuracy and singing intervals right after your <strong>vocal range test</strong>? Practice hearing exact musical intervals with our <a href="/interval-ear-trainer-frequency-ratio-calculator" class="text-emerald-400 underline">Interval Ear Trainer &amp; Frequency Ratio Guide</a>, lock your practice tempo with the <a href="/online-metronome" class="text-emerald-400 underline">Online Metronome</a>, or measure rehearsal room loudness in our <a href="/decibel-meter" class="text-emerald-400 underline">Online Decibel Meter</a>.
+            </p>
+          </section>`,
+  },
 ];
 
 function countWords(text) {

@@ -581,6 +581,14 @@ export const SeoKnowledgeFooter: React.FC<{
               },
             },
             {
+              href: '/vocal-range-test',
+              label: {
+                zh: '在线音域测试与人声测音 (Vocal Range Test)',
+                en: 'Free Online Vocal Range Test & Singing Pitch Detector',
+                ja: 'オンライン音域テスト・声域診断 (Vocal Range)',
+              },
+            },
+            {
               href: '/online-metronome',
               label: {
                 zh: '在线专业节拍器 (BPM测速)',
