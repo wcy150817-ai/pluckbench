@@ -515,26 +515,6 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
     maxFreqHz: 1350,
     tunings: [
       {
-        id: 'guzheng-d-core',
-        name: {
-          zh: '古筝D调中音与绿弦核心组',
-          en: 'Guzheng D-Major Core & Green Strings',
-          ja: '古筝 D調（緑弦・中音域コア）',
-        },
-        defaultTimbre: 'chinese-guzheng',
-        strings: [
-          makeStr(18, 'A2', 45, '18弦 A2(绿)', '18th A2(Grn)', '18弦 A2(緑)'),
-          makeStr(16, 'D3', 50, '16弦 D3', '16th D3', '16弦 D3'),
-          makeStr(13, 'A3', 57, '13弦 A3(绿)', '13th A3(Grn)', '13弦 A3(緑)'),
-          makeStr(11, 'D4', 62, '11弦 D4', '11th D4', '11弦 D4'),
-          makeStr(10, 'E4', 64, '10弦 E4', '10th E4', '10弦 E4'),
-          makeStr(9, 'F#4', 66, '9弦 F#4', '9th F#4', '9弦 F#4'),
-          makeStr(8, 'A4', 69, '8弦 A4(绿)', '8th A4(Grn)', '8弦 A4(緑)'),
-          makeStr(6, 'D5', 74, '6弦 D5', '6th D5', '6弦 D5'),
-          makeStr(3, 'A5', 81, '3弦 A5(绿)', '3rd A5(Grn)', '3弦 A5(緑)'),
-        ],
-      },
-      {
         id: 'guzheng-d-21',
         name: {
           zh: '古筝D调 21弦完整定弦 (21弦~1弦)',
@@ -564,6 +544,26 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
           makeStr(3, 'A5', 81, '3弦 A5(绿)', '3rd A5(Grn)', '3弦 A5(緑)'),
           makeStr(2, 'B5', 83, '2弦 B5', '2nd B5', '2弦 B5'),
           makeStr(1, 'D6', 86, '1弦 D6', '1st D6', '1弦 D6'),
+        ],
+      },
+      {
+        id: 'guzheng-d-core',
+        name: {
+          zh: '古筝D调中音与绿弦核心组 (9弦速调)',
+          en: 'Guzheng D-Major Core & Green Strings (9-String Quick)',
+          ja: '古筝 D調（緑弦・中音域コア）',
+        },
+        defaultTimbre: 'chinese-guzheng',
+        strings: [
+          makeStr(18, 'A2', 45, '18弦 A2(绿)', '18th A2(Grn)', '18弦 A2(緑)'),
+          makeStr(16, 'D3', 50, '16弦 D3', '16th D3', '16弦 D3'),
+          makeStr(13, 'A3', 57, '13弦 A3(绿)', '13th A3(Grn)', '13弦 A3(緑)'),
+          makeStr(11, 'D4', 62, '11弦 D4', '11th D4', '11弦 D4'),
+          makeStr(10, 'E4', 64, '10弦 E4', '10th E4', '10弦 E4'),
+          makeStr(9, 'F#4', 66, '9弦 F#4', '9th F#4', '9弦 F#4'),
+          makeStr(8, 'A4', 69, '8弦 A4(绿)', '8th A4(Grn)', '8弦 A4(緑)'),
+          makeStr(6, 'D5', 74, '6弦 D5', '6th D5', '6弦 D5'),
+          makeStr(3, 'A5', 81, '3弦 A5(绿)', '3rd A5(Grn)', '3弦 A5(緑)'),
         ],
       },
     ],

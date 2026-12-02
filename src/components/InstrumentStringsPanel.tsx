@@ -379,40 +379,54 @@ export const InstrumentStringsPanel: React.FC<InstrumentStringsPanelProps> = ({
             </div>
           );
         })()
-      ) : selectedPreset.id === 'guzheng' && selectedTuning.strings.length === 21 ? (
+      ) : selectedPreset.id === 'guzheng' ? (
         (() => {
-          const registers = [
-            {
-              id: 'bass',
-              title:
-                lang === 'zh'
-                  ? '低音区 (21–15弦)'
-                  : lang === 'ja'
-                  ? '低音域 (21–15弦)'
-                  : 'Bass Register (21st–15th)',
-              strings: selectedTuning.strings.slice(0, 7),
-            },
-            {
-              id: 'mid',
-              title:
-                lang === 'zh'
-                  ? '中音区 (14–8弦)'
-                  : lang === 'ja'
-                  ? '中音域 (14–8弦)'
-                  : 'Mid Register (14th–8th)',
-              strings: selectedTuning.strings.slice(7, 14),
-            },
-            {
-              id: 'treble',
-              title:
-                lang === 'zh'
-                  ? '高音区 (7–1弦)'
-                  : lang === 'ja'
-                  ? '高音域 (7–1弦)'
-                  : 'Treble Register (7th–1st)',
-              strings: selectedTuning.strings.slice(14, 21),
-            },
-          ];
+          const registers =
+            selectedTuning.strings.length === 21
+              ? [
+                  {
+                    id: 'bass',
+                    title:
+                      lang === 'zh'
+                        ? '低音区 (21–15弦)'
+                        : lang === 'ja'
+                        ? '低音域 (21–15弦)'
+                        : 'Bass Register (21st–15th)',
+                    strings: selectedTuning.strings.slice(0, 7),
+                  },
+                  {
+                    id: 'mid',
+                    title:
+                      lang === 'zh'
+                        ? '中音区 (14–8弦)'
+                        : lang === 'ja'
+                        ? '中音域 (14–8弦)'
+                        : 'Mid Register (14th–8th)',
+                    strings: selectedTuning.strings.slice(7, 14),
+                  },
+                  {
+                    id: 'treble',
+                    title:
+                      lang === 'zh'
+                        ? '高音区 (7–1弦)'
+                        : lang === 'ja'
+                        ? '高音域 (7–1弦)'
+                        : 'Treble Register (7th–1st)',
+                    strings: selectedTuning.strings.slice(14, 21),
+                  },
+                ]
+              : [
+                  {
+                    id: 'core',
+                    title:
+                      lang === 'zh'
+                        ? '中音与绿弦核心基准组'
+                        : lang === 'ja'
+                        ? '中音・緑弦コアセット'
+                        : 'Core & Green Anchor Strings',
+                    strings: selectedTuning.strings,
+                  },
+                ];
 
           return (
             <div id="guzheng-register-panel" className="space-y-2">
