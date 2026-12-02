@@ -2305,6 +2305,66 @@ const SEO_PAGES = [
             </p>
           </section>`,
   },
+  {
+    slug: 'classroom-noise-meter',
+    canonicalPath: '/classroom-noise-meter',
+    priority: '0.92',
+    keyword: 'classroom noise meter',
+    title: 'Classroom Noise Meter - Free Decibel Monitor | PluckBench',
+    description:
+      'Free online classroom noise meter with bouncy balls, live dB monitor, quiet streak stars & fullscreen smartboard mode. 100% browser-local & FERPA safe!',
+    h1: 'Free Classroom Noise Meter — Visual Bouncy Balls Decibel Monitor & Quiet Streak Smartboard',
+    instrumentName: 'K-12 Classrooms, Libraries & Music Rooms',
+    tuningSummary: 'Visual Bouncy Balls · Traffic-Light dB Status · Quiet Streak Stars · Fullscreen Projector Mode',
+    freqRange: '30 dB SPL (Quiet Library) – 100 dB SPL (Gym / Band Room)',
+    timbreDesc: 'Real-time Web Audio microphone loudness analyzer with optional gentle two-note warning chime',
+    tuningRows: [
+      ['Silent Reading / Independent Testing', '40 – 52 dB', 'Green Focus Zone', 'Bouncy balls stay calm near floor'],
+      ['Partner Whisper / Quiet Study', '52 – 60 dB', 'Green–Amber Border', 'Gentle bouncing without crossing limit'],
+      ['Small Group Discussion / Centers', '60 – 68 dB', 'Yellow Inside Voices', 'Recommended default limit: 65 dB'],
+      ['Art, STEM Labs & Indoor Recess', '68 – 76 dB', 'High Activity Preset', 'Set limit slider to 75–78 dB'],
+      ['Too Loud / Voice-Strain Zone', '78+ dB', 'Red Alert + Bell Chime', 'Instant visual cue to quiet down'],
+    ],
+    faq: [
+      {
+        q: 'How does this free online classroom noise meter work on a projector or smartboard?',
+        a: 'Click "Start Classroom Mic" and press the Smartboard Fullscreen button to display colorful bouncing balls, a live decibel (dB) meter, a traffic-light volume banner, and a Quiet Streak star reward timer. Students see instantly when classroom chatter gets too loud without the teacher having to shout.',
+      },
+      {
+        q: 'Is this classroom noise meter FERPA and COPPA safe for schools?',
+        a: 'Yes. All microphone loudness analysis runs 100% locally inside your classroom computer or Chromebook browser via the Web Audio API. Zero student voices or audio files are ever recorded, stored, or transmitted to any server, and no account or student login is required.',
+      },
+      {
+        q: 'What decibel limit should teachers set for silent reading vs. group work?',
+        a: 'Use the one-click presets: 52 dB for Silent Reading or quizzes, 65 dB for Small Group Work and collaborative stations, and 76 dB for hands-on art or STEM lab activities. You can also fine-tune the Mic Sensitivity slider to match Chromebook or laptop microphones.',
+      },
+      {
+        q: 'How do Quiet Streak Stars motivate students to manage classroom volume?',
+        a: 'Whenever the classroom stays below the teacher-selected dB limit for 30 consecutive seconds, the classroom noise meter automatically awards a Quiet Star. Many teachers set a goal of 5 or 10 stars during work time to earn extra reading minutes or class points.',
+      },
+      {
+        q: 'Can I turn off the alert chime so it only uses visual feedback?',
+        a: 'Yes. Click the "Chime On / Silent" toggle at the top of the classroom noise meter to mute the gentle two-note bell while keeping the bouncing balls, red border highlight, and live traffic-light status banner active.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              Why Visual Bouncy Balls Outperform Verbal Reminders in Real Classrooms
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Research in classroom acoustics shows that elementary and middle-school teachers experience severe vocal fatigue when competing against background chatter above 65 dB. A visual <strong>classroom noise meter</strong> transfers self-monitoring directly to students: instead of interrupting instruction to shush the room, students glance at the smartboard, see the colorful bubbles or emojis leaping toward the red threshold line, and lower their voices naturally to protect their Quiet Streak star counter.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Pick Your Activity Preset First:</strong> Select <em>Silent Reading (52 dB)</em>, <em>Group Work (65 dB)</em>, or <em>Activity Time (76 dB)</em> before students begin working.</li>
+              <li><strong>Calibrate Mic Sensitivity for Your Room:</strong> Laptops placed near an HVAC vent or projector fan read slightly higher baseline dB. Dial Mic Sensitivity down to 0.8×–1.0× until an empty quiet room rests comfortably in the green zone.</li>
+              <li><strong>Switch Visual Themes for Different Grade Levels:</strong> Elementary students love <em>Happy Emojis</em> and <em>Space Stars</em>, while middle-school, high-school, and library study halls prefer the clean <em>Color Bubbles</em> mode alongside our precision <a href="/decibel-meter" class="text-emerald-400 underline">Online Decibel Meter</a>.</li>
+            </ol>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Teaching choir, band, or general music class? Switch straight to our <a href="/vocal-range-test" class="text-emerald-400 underline">Free Online Vocal Range Test</a>, <a href="/online-metronome" class="text-emerald-400 underline">Zero-Drift Online Metronome</a>, or <a href="/kalimba-tuner" class="text-emerald-400 underline">17-Key Kalimba &amp; Classroom Instrument Tuners</a>.
+            </p>
+          </section>`,
+  },
 ];
 
 function countWords(text) {

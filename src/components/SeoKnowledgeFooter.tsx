@@ -589,6 +589,14 @@ export const SeoKnowledgeFooter: React.FC<{
               },
             },
             {
+              href: '/classroom-noise-meter',
+              label: {
+                zh: '教室噪音监测大屏 (弹跳球分贝仪)',
+                en: 'Free Classroom Noise Meter (Bouncy Balls dB Monitor)',
+                ja: '教室用ノイズメーター (バウンシーボール音量計)',
+              },
+            },
+            {
               href: '/online-metronome',
               label: {
                 zh: '在线专业节拍器 (BPM测速)',

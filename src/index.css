@@ -30,10 +30,66 @@
   animation: fadeIn 0.16s ease-out forwards;
 }
 
-/* Guarantee crisp dark-mode contrast inside prerendered SEO guide calculators */
-#seo-static-guide select,
-#seo-static-guide input[type="number"],
-#seo-static-guide input[type="text"] {
+/* Bright Studio Daylight Default for prerendered SEO guide (syncs automatically when user toggles Dark Mode) */
+html:not(.dark) #seo-static-guide {
+  background-color: #f0f5fc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) #seo-static-guide section,
+html:not(.dark) #seo-static-guide .bg-slate-900\/60,
+html:not(.dark) #seo-static-guide .bg-slate-900\/50,
+html:not(.dark) #seo-static-guide .bg-slate-900\/40,
+html:not(.dark) #seo-static-guide .bg-slate-950\/60 {
+  background-color: #ffffff !important;
+  border-color: #dbe4f0 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+html:not(.dark) #seo-static-guide .text-slate-100,
+html:not(.dark) #seo-static-guide .text-slate-200 {
+  color: #0f172a !important;
+}
+html:not(.dark) #seo-static-guide .text-slate-300,
+html:not(.dark) #seo-static-guide .text-slate-400 {
+  color: #334155 !important;
+}
+html:not(.dark) #seo-static-guide .text-emerald-400,
+html:not(.dark) #seo-static-guide .text-emerald-300 {
+  color: #0284c7 !important;
+}
+html:not(.dark) #seo-static-guide .border-slate-800,
+html:not(.dark) #seo-static-guide .border-slate-700,
+html:not(.dark) #seo-static-guide .border-slate-800\/70,
+html:not(.dark) #seo-static-guide .border-slate-700\/70 {
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) #seo-static-guide .bg-emerald-950\/20 {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+html:not(.dark) #seo-static-guide code {
+  background-color: #f1f5f9;
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+html:not(.dark) #seo-static-guide select,
+html:not(.dark) #seo-static-guide input[type="number"],
+html:not(.dark) #seo-static-guide input[type="text"] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 0.5rem;
+}
+html:not(.dark) #seo-static-guide option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Dark mode contrast when user explicitly toggles Night Mode */
+html.dark #seo-static-guide select,
+html.dark #seo-static-guide input[type="number"],
+html.dark #seo-static-guide input[type="text"] {
   background-color: #0f172a !important;
   color: #f8fafc !important;
   border: 1px solid #334155 !important;
@@ -42,10 +98,10 @@
 #seo-static-guide select:focus,
 #seo-static-guide input:focus {
   outline: none;
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.22);
 }
-#seo-static-guide option {
+html.dark #seo-static-guide option {
   background-color: #0f172a;
   color: #f8fafc;
 }

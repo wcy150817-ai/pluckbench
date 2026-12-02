@@ -33,6 +33,7 @@ import { ChordLibraryTool } from './components/ChordLibraryTool';
 import { EarTrainerTool } from './components/EarTrainerTool';
 import { DecibelMeterTool } from './components/DecibelMeterTool';
 import { VocalRangeTestTool } from './components/VocalRangeTestTool';
+import { ClassroomNoiseMeterTool } from './components/ClassroomNoiseMeterTool';
 import { SeoKnowledgeFooter } from './components/SeoKnowledgeFooter';
 import {
   Mic,
@@ -57,7 +58,7 @@ import {
   Music2,
 } from 'lucide-react';
 
-type ActiveToolTab = 'tuner' | 'vocal-range' | 'metronome' | 'chords' | 'ear-trainer' | 'decibel';
+type ActiveToolTab = 'tuner' | 'vocal-range' | 'classroom-noise' | 'metronome' | 'chords' | 'ear-trainer' | 'decibel';
 
 function getRouteSeoH1(pathname: string): string {
   const p = pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -96,6 +97,8 @@ function getRouteSeoH1(pathname: string): string {
       return 'Online Decibel Meter — Real-Time Acoustic dB SPL Monitor & Practice Room Noise Analyzer';
     case '/vocal-range-test':
       return 'Online Vocal Range Test — Free Microphone Singing Range, Voice Type & Live Pitch Monitor';
+    case '/classroom-noise-meter':
+      return 'Free Classroom Noise Meter — Visual Bouncy Balls Decibel Monitor & Quiet Streak Smartboard';
     default:
       return 'Online Instrument Tuner, Metronome & Chord Workbench — PluckBench Pro';
   }
@@ -308,6 +311,7 @@ export const App: React.FC = () => {
     if (typeof window === 'undefined') return 'tuner';
     const p = window.location.pathname.toLowerCase();
     if (p.includes('vocal-range') || p.includes('what-note')) return 'vocal-range';
+    if (p.includes('classroom-noise')) return 'classroom-noise';
     if (p.includes('metronome')) return 'metronome';
     if (p.includes('chord')) return 'chords';
     if (p.includes('ear-trainer')) return 'ear-trainer';
@@ -324,8 +328,12 @@ export const App: React.FC = () => {
     }
     return 'US';
   });
-  const [colorMode, setColorMode] = useState<ColorMode>('dark');
+  const [colorMode, setColorMode] = useState<ColorMode>('light');
   const [showRegionMenu, setShowRegionMenu] = useState<boolean>(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', colorMode === 'dark');
+  }, [colorMode]);
 
   const lang = REGION_TO_LANG[region];
   const theme = REGIONAL_THEMES[region][colorMode];
@@ -1329,6 +1337,11 @@ export const App: React.FC = () => {
                 label: lang === 'zh' ? '音域测试' : lang === 'ja' ? '音域測定' : 'Vocal Range',
                 icon: Music2,
               },
+              {
+                id: 'classroom-noise',
+                label: lang === 'zh' ? '教室音量屏' : lang === 'ja' ? '教室音量計' : 'Classroom dB',
+                icon: Sparkles,
+              },
               { id: 'metronome', label: t.tabMetronome, icon: Timer },
               { id: 'chords', label: t.tabChords, icon: Guitar },
               { id: 'ear-trainer', label: t.tabEar, icon: Headphones },
@@ -1696,6 +1709,9 @@ export const App: React.FC = () => {
 
         {activeTool === 'vocal-range' && (
           <VocalRangeTestTool a4Hz={a4Hz} theme={theme} lang={lang} />
+        )}
+        {activeTool === 'classroom-noise' && (
+          <ClassroomNoiseMeterTool theme={theme} lang={lang} />
         )}
         {activeTool === 'metronome' && (
           <MetronomeTool theme={theme} lang={lang} />

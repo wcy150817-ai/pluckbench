@@ -28,6 +28,7 @@
 - [Drop C Guitar Tuner (Metal & Rock)](https://www.pluckbench.com/drop-c-tuner): Low-end Drop C (C2-G2-C3-F3-A3-D4, 65.41–293.66 Hz) tuner with scale-length (24.75"–26.5") string gauge tension advisor.
 
 ## Practice Workbench & Acoustic Math Calculators
+- [Free Classroom Noise Meter (Bouncy Balls dB Monitor)](https://www.pluckbench.com/classroom-noise-meter): Bright K-12 smartboard classroom decibel monitor with real-time physics bouncing bubbles/emojis, traffic-light volume zones, Quiet Streak star rewards, fullscreen mode, and 100% browser-local FERPA-safe audio analysis.
 - [Free Online Vocal Range Test & Singing Pitch Detector](https://www.pluckbench.com/vocal-range-test): 2-step microphone vocal range test (C2–C6) with live "What Note Am I Singing?" pitch monitor, 4-octave clickable piano, voice type classification (Bass to Soprano), and famous singer range matches.
 - [Online Metronome](https://www.pluckbench.com/online-metronome): Sample-accurate Web Audio tempo clock with Tap BPM, accents, and subdivisions.
 - [Interactive Guitar & Ukulele Chord Library](https://www.pluckbench.com/guitar-chords): Fretboard diagrams, fingerings, and acoustic strum preview.
