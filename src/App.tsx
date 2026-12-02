@@ -97,6 +97,207 @@ function getRouteSeoH1(pathname: string): string {
   }
 }
 
+function getPhysicalTuningGuidance(
+  presetId: string,
+  tuningId: string,
+  hasSignal: boolean,
+  centsOffset: number,
+  lang: 'zh' | 'en' | 'ja'
+): { badge: string; text: string; tone: 'flat' | 'sharp' | 'locked' | 'idle' } {
+  const tone: 'flat' | 'sharp' | 'locked' | 'idle' = !hasSignal
+    ? 'idle'
+    : centsOffset < -4
+    ? 'flat'
+    : centsOffset > 4
+    ? 'sharp'
+    : 'locked';
+
+  if (presetId === 'kalimba') {
+    if (tone === 'flat') {
+      return {
+        tone,
+        badge: lang === 'zh' ? '调音锤 · 向上敲' : lang === 'ja' ? 'ハンマー · 上へ叩く' : 'Hammer · Tap UP',
+        text:
+          lang === 'zh'
+            ? '偏低：用调音锤从琴键底部由下往上轻敲，缩短振长升高音高（每次轻敲约 1mm）。'
+            : lang === 'ja'
+            ? '低い：チューニングハンマーでキーの下端から上向きに軽く叩き、音を上げます。'
+            : 'Flat: Tap the bottom tip of the tine UPWARD with your tuning hammer (shortens tine → raises pitch).',
+      };
+    }
+    if (tone === 'sharp') {
+      return {
+        tone,
+        badge: lang === 'zh' ? '调音锤 · 向下敲' : lang === 'ja' ? 'ハンマー · 下へ叩く' : 'Hammer · Tap DOWN',
+        text:
+          lang === 'zh'
+            ? '偏高：用调音锤从琴键顶部由上往下轻敲，加长振长降低音高。'
+            : lang === 'ja'
+            ? '高い：チューニングハンマーでキーの上端から下向きに軽く叩き、音を下げます。'
+            : 'Sharp: Tap the top of the tine DOWNWARD toward you with your tuning hammer (lengthens tine → lowers pitch).',
+      };
+    }
+    if (tone === 'locked') {
+      return {
+        tone,
+        badge: lang === 'zh' ? '琴键音准已锁定' : lang === 'ja' ? 'ピッチ一致' : 'Tine In Tune',
+        text:
+          lang === 'zh'
+            ? '当前琴键音准已达标，停止敲击并轻拨复核一次即可切换下一键。'
+            : lang === 'ja'
+            ? '正確なピッチです。ハンマーを離し、軽く弾いて確認してから次のキーへ進みましょう。'
+            : 'In tune — stop tapping, pluck once lightly to confirm, then move to the next tine.',
+      };
+    }
+    return {
+      tone,
+      badge: lang === 'zh' ? '卡林巴物理调音指引' : lang === 'ja' ? 'カリンバ調律ガイド' : 'Kalimba Hammer Guide',
+      text:
+        lang === 'zh'
+          ? '偏低：用调音锤从下往上轻敲；偏高：从上往下轻敲（微移 1mm ≈ 10–15 音分）。'
+          : lang === 'ja'
+          ? '低い時は下から上へ、高い時は上から下へハンマーで軽く叩きます（1mm ≈ 10–15¢）。'
+          : 'Flat: tap tine UP from bottom · Sharp: tap tine DOWN from top with your hammer (1 mm ≈ 10–15¢).',
+    };
+  }
+
+  if (presetId === 'guzheng') {
+    if (tone === 'flat') {
+      return {
+        tone,
+        badge: lang === 'zh' ? '雁柱 · 向右移' : lang === 'ja' ? '柱 · 右へ移動' : 'Bridge · Move RIGHT',
+        text:
+          lang === 'zh'
+            ? '偏低：将对应雁柱向右（靠近琴头岳山）微移，或用扳手顺时针微紧琴轴。'
+            : lang === 'ja'
+            ? '低い：琴柱をわずかに右（調弦側）へ動かすか、ペグを軽く締めて音を高くします。'
+            : 'Flat: Slide the yanzhu bridge slightly RIGHT (toward the tuning pegs) or tighten the peg gently.',
+      };
+    }
+    if (tone === 'sharp') {
+      return {
+        tone,
+        badge: lang === 'zh' ? '雁柱 · 向左移' : lang === 'ja' ? '柱 · 左へ移動' : 'Bridge · Move LEFT',
+        text:
+          lang === 'zh'
+            ? '偏高：将对应雁柱向左（远离琴头）微移，避免硬压导致面板刮伤。'
+            : lang === 'ja'
+            ? '高い：琴柱をわずかに左へ動かして張力を緩め、音を下げます。'
+            : 'Sharp: Slide the yanzhu bridge slightly LEFT (away from the pegs) while lifting string tension slightly.',
+      };
+    }
+    return {
+      tone,
+      badge: lang === 'zh' ? '古筝调音指引' : lang === 'ja' ? '古筝調弦ガイド' : 'Guzheng Bridge Guide',
+      text:
+        lang === 'zh'
+          ? '先校准 18/13/8/3 号绿弦基准音；偏低将雁柱右移，偏高将雁柱左移。'
+          : lang === 'ja'
+          ? 'まず緑弦（18・13・8・3弦）を合わせ、低い時は柱を右へ、高い時は左へ調整します。'
+          : 'Calibrate green A anchor strings (18/13/8/3) first · Flat: shift yanzhu bridge RIGHT · Sharp: shift LEFT.',
+    };
+  }
+
+  if (presetId === 'oud') {
+    return {
+      tone,
+      badge: lang === 'zh' ? '乌德琴复弦指引' : lang === 'ja' ? 'ウード複弦ガイド' : 'Oud Doubled-Course Guide',
+      text:
+        lang === 'zh'
+          ? '复弦调音技巧：先轻按消音一根副弦，调准主弦后再对齐副弦，直到两弦同响的拍频完全消失；拧木轴时向内轻压防滑丝。'
+          : lang === 'ja'
+          ? '複弦は片方をミュートして主弦を合わせてから、もう一方をうなりが消えるまで一致させます。木製ペグは内側に押しながら回してください。'
+          : 'Mute one twin string to lock the main string first, then match its pair until acoustic beating stops; press wooden pegs inward while turning.',
+    };
+  }
+
+  if (presetId === 'shamisen') {
+    return {
+      tone,
+      badge: lang === 'zh' ? '三味线调弦指引' : lang === 'ja' ? '三味線調弦ガイド' : 'Shamisen Itomaki Guide',
+      text:
+        lang === 'zh'
+          ? '调一之丝时先略微松开东触（Sawari）螺丝避免杂音干扰拾音，拧木轴（Itomaki）时向内轻压锁紧，调准后再回旋调出余韵。'
+          : lang === 'ja'
+          ? '一の糸を合わせる際は東さわりを少し緩めてから、糸巻きを内側に押しながら調弦し、最後にさわりを戻します。'
+          : 'Back off the azuma-sawari screw while tuning the 1st string (Ichi-no-ito), press wooden itomaki pegs firmly inward, then dial sawari buzz back in.',
+    };
+  }
+
+  if (presetId === 'erhu-pipa') {
+    if (tuningId === 'pipa-standard') {
+      return {
+        tone,
+        badge: lang === 'zh' ? '琵琶调弦指引' : lang === 'ja' ? '琵琶調弦ガイド' : 'Pipa Tuning Guide',
+        text:
+          lang === 'zh'
+            ? '在覆手上方适中力度单弹空弦，偏低微紧弦轴、偏高先略松再由低往高调准，保持弦张力稳定。'
+            : lang === 'ja'
+            ? '開放弦を明瞭に弾き、やや低めから締め上げて合わせるとペグの滑りを防げます。'
+            : 'Pluck open strings cleanly near the soundboard and always approach target pitch from slightly flat to stabilize peg tension.',
+      };
+    }
+    return {
+      tone,
+      badge: lang === 'zh' ? '二胡拉弓调音指引' : lang === 'ja' ? '二胡調弦ガイド' : 'Erhu Bowing Guide',
+      text:
+        lang === 'zh'
+          ? '中弓匀速平稳拉空弦、切勿揉弦；大跨度拧木轴并向内轻压，±10 音分以内请使用琴码上方微调器。'
+          : lang === 'ja'
+          ? 'ビブラートをかけずに中弓で一定に引き、大きな調整は軸で、±10¢以内の微調整はアジャスターを使用します。'
+          : 'Draw a steady middle-bow stroke with zero vibrato; press wooden pegs inward for coarse turns and use fine tuners for ±10¢ precision.',
+    };
+  }
+
+  if (presetId === 'violin-family') {
+    return {
+      tone,
+      badge: lang === 'zh' ? '提琴弓弦指引' : lang === 'ja' ? '弦楽器調弦ガイド' : 'Bowed String Guide',
+      text:
+        lang === 'zh'
+          ? '无揉弦平稳运弓测音；±15 音分以内优先使用拉弦板微调螺丝，大跨度拧弦轴时务必向内轻推固定。'
+          : lang === 'ja'
+          ? 'ビブラートなしで一定に弓を引き、±15¢以内はアジャスターで、大きく動かす時はペグを内側に押しながら調整します。'
+          : 'Bow steadily without vibrato; use tailpiece fine tuners for small ±15¢ adjustments and press wooden pegs gently inward on large turns.',
+    };
+  }
+
+  if (tone === 'flat') {
+    return {
+      tone,
+      badge: lang === 'zh' ? '拧紧弦钮 ↑' : lang === 'ja' ? 'ペグを締める ↑' : 'Tighten Peg ↑',
+      text:
+        lang === 'zh'
+          ? '当前偏低：缓慢拧紧弦钮，平稳拉升至 0¢ 绿色锁定区即可。'
+          : lang === 'ja'
+          ? '低めです：ペグをゆっくり締めて 0¢ の緑ゾーンまで引き上げてください。'
+          : 'Flat: Slowly tighten the tuning peg upward until the needle locks inside the green 0¢ zone.',
+    };
+  }
+  if (tone === 'sharp') {
+    return {
+      tone,
+      badge: lang === 'zh' ? '先松后紧 ↓↑' : lang === 'ja' ? '緩めてから締める ↓↑' : 'Loosen & Tune Up ↓↑',
+      text:
+        lang === 'zh'
+          ? '当前偏高：先稍微拧松至略低于目标音，再由低往高拧紧到 0¢，防止齿轮虚位跑音。'
+          : lang === 'ja'
+          ? '高めです：一度目標音より少し低く緩めてから、再び締め上げて合わせると狂いにくくなります。'
+          : 'Sharp: Detune slightly below target pitch first, then tighten UPWARD to 0¢ so gear slack never slips.',
+    };
+  }
+  return {
+    tone,
+    badge: lang === 'zh' ? '专业防跑音提示' : lang === 'ja' ? 'チューニングのコツ' : 'Tuning Stability Tip',
+    text:
+      lang === 'zh'
+        ? '永远从略低于目标音的位置「由低往高拧紧」至 0¢，可消除弦钮齿轮虚位并保持持久音准。'
+        : lang === 'ja'
+        ? '常に少し低い状態から締め上げて 0¢ に合わせることで、ペグの遊びをなくし安定させます。'
+        : 'Always approach target pitch from slightly flat and tighten UPWARD to eliminate tuning-gear slack.',
+  };
+}
+
 export const App: React.FC = () => {
   // Multi-Tool Navigation State (auto-detects dedicated SEO route path)
   const [activeTool, setActiveTool] = useState<ActiveToolTab>(() => {
@@ -1319,6 +1520,44 @@ export const App: React.FC = () => {
                   theme={theme}
                   lang={lang}
                 />
+
+                {/* Dynamic Instrument-Specific Physical Tuning Guidance */}
+                {(() => {
+                  const guide = getPhysicalTuningGuidance(
+                    selectedPreset.id,
+                    selectedTuning.id,
+                    hasSignal,
+                    centsOffset,
+                    lang
+                  );
+                  const badgeColor =
+                    guide.tone === 'flat'
+                      ? theme.warnHex
+                      : guide.tone === 'sharp'
+                      ? theme.dangerHex
+                      : theme.accentHex;
+                  return (
+                    <div
+                      id="instrument-tuning-guide"
+                      className="rounded-xl border px-3 py-2 text-xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 transition-colors duration-200"
+                      style={{
+                        backgroundColor: `${badgeColor}14`,
+                        borderColor: `${badgeColor}55`,
+                        color: theme.textPrimary,
+                      }}
+                    >
+                      <span
+                        className="inline-flex items-center self-start sm:self-center shrink-0 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold tracking-tight text-white"
+                        style={{ backgroundColor: badgeColor }}
+                      >
+                        {guide.badge}
+                      </span>
+                      <span className="leading-snug opacity-95">
+                        {guide.text}
+                      </span>
+                    </div>
+                  );
+                })()}
 
                 <ScrollingNoteTape
                   currentFloatMidi={currentFloatMidi}

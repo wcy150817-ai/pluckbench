@@ -10,6 +10,8 @@ export type ToneWaveform =
   | 'chinese-guzheng'
   | 'chinese-erhu'
   | 'chinese-pipa'
+  | 'kalimba-tine'
+  | 'oud-lute'
   | 'bowed-violin'
   | 'deep-bass'
   | 'grand-piano'
@@ -46,7 +48,7 @@ export interface TuningVariant {
 export interface InstrumentPreset {
   id: string;
   name: LocalizedText;
-  category: 'chromatic' | 'plucked' | 'bowed' | 'chinese';
+  category: 'chromatic' | 'plucked' | 'bowed' | 'chinese' | 'world';
   defaultTimbre: Exclude<ToneWaveform, 'auto-instrument'>;
   minFreqHz: number;
   maxFreqHz: number;
@@ -86,6 +88,16 @@ export const TIMBRE_OPTIONS: {
     id: 'chinese-pipa',
     name: { zh: '琵琶与中阮弹拨', en: 'Pipa & Ruan Lute', ja: '琵琶・中阮' },
     badge: { zh: '珠玉清脆面板', en: 'Crisp Lute Attack', ja: '粒立ちの良い撥弦' },
+  },
+  {
+    id: 'kalimba-tine',
+    name: { zh: '卡林巴金属琴键', en: 'Kalimba Metal Tine', ja: 'カリンバ金属キー' },
+    badge: { zh: '清脆金属短泛音', en: 'Bright Tine Chime', ja: '澄んだ金属音' },
+  },
+  {
+    id: 'oud-lute',
+    name: { zh: '乌德琴梨木共鸣', en: 'Oud Bowl Lute', ja: 'ウード（共鳴胴）' },
+    badge: { zh: '深沉无品箱体', en: 'Warm Cedar Bowl', ja: '深みのある撥弦' },
   },
   {
     id: 'bowed-violin',
@@ -597,8 +609,8 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
   {
     id: 'kalimba',
     name: { zh: '17键卡林巴', en: '17-Key Kalimba', ja: '17キー カリンバ' },
-    category: 'plucked',
-    defaultTimbre: 'grand-piano',
+    category: 'world',
+    defaultTimbre: 'kalimba-tine',
     minFreqHz: 240,
     maxFreqHz: 1550,
     tunings: [
@@ -609,7 +621,7 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
           en: '17-Key C Major Alternating Tines (L8 D6 – C4 – R8 E6)',
           ja: '17キー Cメジャー標準配列 (D6〜C4〜E6)',
         },
-        defaultTimbre: 'grand-piano',
+        defaultTimbre: 'kalimba-tine',
         strings: [
           makeStr(1, 'D6', 86, '左8 D6(2··)', 'L8 D6', '左8 D6'),
           makeStr(2, 'B5', 83, '左7 B5(7·)', 'L7 B5', '左7 B5'),
@@ -637,7 +649,7 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
           en: '17-Key G Major Alternating Tines (G4 – B6)',
           ja: '17キー Gメジャー配列 (G4〜B6)',
         },
-        defaultTimbre: 'grand-piano',
+        defaultTimbre: 'kalimba-tine',
         strings: [
           makeStr(1, 'A6', 93, '左8 A6', 'L8 A6', '左8 A6'),
           makeStr(2, 'F#6', 90, '左7 F#6', 'L7 F#6', '左7 F#6'),
@@ -663,8 +675,8 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
   {
     id: 'oud',
     name: { zh: '乌德琴 Oud', en: 'Oud (Arabic & Turkish)', ja: 'ウード (アラブ・トルコ)' },
-    category: 'plucked',
-    defaultTimbre: 'ukulele-nylon',
+    category: 'world',
+    defaultTimbre: 'oud-lute',
     minFreqHz: 58,
     maxFreqHz: 420,
     tunings: [
@@ -675,7 +687,7 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
           en: 'Arabic Oud Standard (C2-F2-A2-D3-G3-C4)',
           ja: 'アラブ・ウード標準 (C2-F2-A2-D3-G3-C4)',
         },
-        defaultTimbre: 'ukulele-nylon',
+        defaultTimbre: 'oud-lute',
         strings: [
           makeStr(6, 'C2', 36, '6弦 C2', '6th C2', '6弦 C2'),
           makeStr(5, 'F2', 41, '5弦 F2', '5th F2', '5弦 F2'),
@@ -692,7 +704,7 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
           en: 'Turkish Oud Standard (D2-A2-B2-E3-A3-D4)',
           ja: 'トルコ・ウード標準 (D2-A2-B2-E3-A3-D4)',
         },
-        defaultTimbre: 'ukulele-nylon',
+        defaultTimbre: 'oud-lute',
         strings: [
           makeStr(6, 'D2', 38, '6弦 D2', '6th D2', '6弦 D2'),
           makeStr(5, 'A2', 45, '5弦 A2', '5th A2', '5弦 A2'),
@@ -709,7 +721,7 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
           en: 'Iraqi Oud Tuning (F2-C3-D3-G3-C4-F4)',
           ja: 'イラク・ウード調弦 (F2-C3-D3-G3-C4-F4)',
         },
-        defaultTimbre: 'ukulele-nylon',
+        defaultTimbre: 'oud-lute',
         strings: [
           makeStr(6, 'F2', 41, '6弦 F2', '6th F2', '6弦 F2'),
           makeStr(5, 'C3', 48, '5弦 C3', '5th C3', '5弦 C3'),
@@ -724,7 +736,7 @@ export const INSTRUMENT_PRESETS: InstrumentPreset[] = [
   {
     id: 'shamisen',
     name: { zh: '日本三味线', en: 'Shamisen', ja: '三味線' },
-    category: 'chinese',
+    category: 'world',
     defaultTimbre: 'chinese-pipa',
     minFreqHz: 105,
     maxFreqHz: 520,

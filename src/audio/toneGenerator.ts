@@ -83,6 +83,13 @@ export class ReferenceToneGenerator {
         attackClickLevel = 0.55;
         bodyWarmth = 0.25;
         break;
+      case 'oud-lute':
+        damping = 0.9956; // Warm resonant fretless nylon/gut bowl-back lute
+        brightness = 0.43;
+        pickPosRatio = 0.21;
+        attackClickLevel = 0.24; // Risha plectrum transient
+        bodyWarmth = 0.58;
+        break;
       case 'deep-bass':
         damping = 0.9972;
         brightness = 0.44;
@@ -228,6 +235,21 @@ export class ReferenceToneGenerator {
           { freq: 2450, q: 3.8, gainDb: 5.5 }  // Crisp fret-board metallic clarity
         );
         break;
+      case 'oud-lute':
+        formants.push(
+          { freq: 118, q: 3.2, gainDb: 6.0 },  // Deep cedar bowl Helmholtz cavity
+          { freq: 315, q: 2.8, gainDb: 4.5 },  // Warm Middle Eastern rosewood rib body
+          { freq: 1280, q: 2.4, gainDb: 2.5 }, // Fretless nasal presence
+          { freq: 3400, q: 1.8, gainDb: -2.5 } // Roll off nylon harshness
+        );
+        break;
+      case 'kalimba-tine':
+        formants.push(
+          { freq: 320, q: 2.6, gainDb: 4.5 },  // Mahogany soundbox air resonance
+          { freq: 860, q: 2.2, gainDb: 3.0 },  // Hollow wooden chamber warmth
+          { freq: 3100, q: 2.5, gainDb: 3.5 }  // Spring-steel tine shimmer
+        );
+        break;
       case 'chinese-erhu':
         formants.push(
           { freq: 680, q: 4.8, gainDb: 8.5 },  // Python-skin barrel primary resonance
@@ -313,6 +335,86 @@ export class ReferenceToneGenerator {
       oscClang.start(now);
       osc1.stop(now + 2.85);
       oscClang.stop(now + 0.24);
+      return;
+    }
+
+    if (timbre === 'kalimba-tine') {
+      // Crisp cantilevered spring-steel tine synthesis:
+      // Fundamental + gentle 2x warmth + short inharmonic metallic bar overtones (2.76x, 6.24x) + thumbnail pluck transient
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0008, now);
+      master.gain.linearRampToValueAtTime(Math.max(0.06, volume * 0.68), now + 0.004);
+      master.gain.exponentialRampToValueAtTime(0.0005, now + 2.05);
+
+      const oscFund = ctx.createOscillator();
+      oscFund.type = 'sine';
+      oscFund.frequency.setValueAtTime(frequency, now);
+
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(Math.min(14000, frequency * 2.0), now);
+      const gain2 = ctx.createGain();
+      gain2.gain.setValueAtTime(0.16, now);
+      gain2.gain.exponentialRampToValueAtTime(0.0002, now + 0.45);
+
+      // Authentic cantilevered metal tine bar overtones (short bell ping)
+      const oscBar1 = ctx.createOscillator();
+      oscBar1.type = 'sine';
+      oscBar1.frequency.setValueAtTime(Math.min(15000, frequency * 2.756), now);
+      const gainBar1 = ctx.createGain();
+      gainBar1.gain.setValueAtTime(0.24, now);
+      gainBar1.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+      const oscBar2 = ctx.createOscillator();
+      oscBar2.type = 'sine';
+      oscBar2.frequency.setValueAtTime(Math.min(16000, frequency * 6.24), now);
+      const gainBar2 = ctx.createGain();
+      gainBar2.gain.setValueAtTime(0.11, now);
+      gainBar2.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+      // Brief thumbnail pluck click noise burst (9ms)
+      const clickLen = Math.max(64, Math.floor(ctx.sampleRate * 0.009));
+      const clickBuf = ctx.createBuffer(1, clickLen, ctx.sampleRate);
+      const clickData = clickBuf.getChannelData(0);
+      for (let i = 0; i < clickLen; i++) {
+        const env = 1 - i / clickLen;
+        clickData[i] = (Math.random() * 2 - 1) * env * env * 0.45;
+      }
+      const clickSrc = ctx.createBufferSource();
+      clickSrc.buffer = clickBuf;
+      const clickBp = ctx.createBiquadFilter();
+      clickBp.type = 'bandpass';
+      clickBp.frequency.value = Math.min(9000, Math.max(1800, frequency * 4.2));
+      clickBp.Q.value = 1.6;
+      const clickGain = ctx.createGain();
+      clickGain.gain.value = 0.35;
+
+      const formantChain = this.createBodyFormantChain(ctx, 'kalimba-tine');
+
+      oscFund.connect(formantChain.input);
+      osc2.connect(gain2);
+      gain2.connect(formantChain.input);
+      oscBar1.connect(gainBar1);
+      gainBar1.connect(formantChain.input);
+      oscBar2.connect(gainBar2);
+      gainBar2.connect(formantChain.input);
+      clickSrc.connect(clickBp);
+      clickBp.connect(clickGain);
+      clickGain.connect(formantChain.input);
+
+      formantChain.output.connect(master);
+      master.connect(ctx.destination);
+
+      oscFund.start(now);
+      osc2.start(now);
+      oscBar1.start(now);
+      oscBar2.start(now);
+      clickSrc.start(now);
+
+      oscFund.stop(now + 2.1);
+      osc2.stop(now + 0.48);
+      oscBar1.stop(now + 0.16);
+      oscBar2.stop(now + 0.07);
       return;
     }
 
@@ -429,6 +531,8 @@ export class ReferenceToneGenerator {
       timbre === 'ukulele-nylon' ||
       timbre === 'chinese-guzheng' ||
       timbre === 'chinese-pipa' ||
+      timbre === 'kalimba-tine' ||
+      timbre === 'oud-lute' ||
       timbre === 'deep-bass' ||
       timbre === 'grand-piano'
     ) {

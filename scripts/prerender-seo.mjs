@@ -233,9 +233,8 @@ const SEO_PAGES = [
                 Calculate Ukulele String Hz &amp; Scale Tension &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Ukulele &amp; Guitar Chord eBooks (CPS) &rarr;</a>
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Session Ukulele Players on Fiverr &rarr;</a>
-                <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#7c3aed !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Shop Musician Practice Gifts &rarr;</a>
+                <a href="/capo-transposition-chord-chart-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Open Ukulele Capo Transposer &rarr;</a>
+                <a href="/guitar-chords" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Interactive Chord Library &rarr;</a>
               </div>
             </div>
             <div id="ukeCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -511,8 +510,8 @@ const SEO_PAGES = [
             <div class="flex flex-wrap items-center justify-between gap-3">
               <button type="button" id="vioCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">Calculate Violin String Frequencies &rarr;</button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Music Learning eBooks &rarr;</a>
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Session Musicians on Fiverr &rarr;</a>
+                <a href="/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">440 Hz vs 442 Hz Orchestra Pitch Tool &rarr;</a>
+                <a href="/interval-ear-trainer-frequency-ratio-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Pure Fifth Beat Frequency Guide &rarr;</a>
               </div>
             </div>
             <div id="vioCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1061,8 +1060,8 @@ const SEO_PAGES = [
                 Calculate Erhu Frequencies &amp; Key Fingering &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Session Erhu &amp; Chinese Strings Players on Fiverr &rarr;</a>
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Music Theory &amp; Scale eBooks (CPS) &rarr;</a>
+                <a href="/guzheng-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">21-String Guzheng Tuner &rarr;</a>
+                <a href="/pipa-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Online Pipa Tuner (A2-D3-E3-A3) &rarr;</a>
               </div>
             </div>
             <div id="erhuCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1211,8 +1210,8 @@ const SEO_PAGES = [
                 Update 17-Key Tine Map &amp; Hammer Guide &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#7c3aed !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Shop Acoustic &amp; Kalimba Practice Accessories &rarr;</a>
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Scale &amp; Melody Songbooks (CPS) &rarr;</a>
+                <a href="/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">432 Hz vs 440 Hz Reference Pitch Calc &rarr;</a>
+                <a href="/online-metronome" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Practice with Free Online Metronome &rarr;</a>
               </div>
             </div>
             <div id="kalCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1369,8 +1368,8 @@ const SEO_PAGES = [
                 Calculate Pipa String Frequencies &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Session Pipa &amp; World Lute Artists on Fiverr &rarr;</a>
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Plucked String Theory eBooks (CPS) &rarr;</a>
+                <a href="/erhu-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Online Erhu Tuner (D4-A4) &rarr;</a>
+                <a href="/guzheng-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">21-String Guzheng Tuner &rarr;</a>
               </div>
             </div>
             <div id="pipaCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1518,8 +1517,8 @@ const SEO_PAGES = [
                 Calculate FACGCE Capo Notes &amp; Tension &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Alternate Tuning Chord eBooks (CPS) &rarr;</a>
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Math-Rock &amp; Indie Guitarists on Fiverr &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Alternate Tuning &amp; Chord eBooks &rarr;</a>
+                <a href="/guitar-string-gauge-tension-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">String Gauge Tension Calculator &rarr;</a>
               </div>
             </div>
             <div id="facCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1670,8 +1669,8 @@ const SEO_PAGES = [
                 Calculate Oud Course Frequencies &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Modal Scales &amp; Theory eBooks &rarr;</a>
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Book Live Oud Session Players on Fiverr &rarr;</a>
+                <a href="/interval-ear-trainer-frequency-ratio-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Interval Ratio &amp; Beat Frequency Tool &rarr;</a>
+                <a href="/shamisen-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Online Shamisen Tuner &rarr;</a>
               </div>
             </div>
             <div id="oudCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1829,8 +1828,8 @@ const SEO_PAGES = [
                 Calculate Shamisen 3-String Hz &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Music Theory &amp; Scale eBooks &rarr;</a>
-                <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#ea580c !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Shop Musician Practice Accessories &rarr;</a>
+                <a href="/pipa-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Online Pipa Tuner &rarr;</a>
+                <a href="/oud-tuner" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Online Oud Tuner &rarr;</a>
               </div>
             </div>
             <div id="shamiCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -1983,8 +1982,8 @@ const SEO_PAGES = [
                 Calculate DADGAD Capo Notes &amp; Tension &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Celtic &amp; Alternate Tuning eBooks &rarr;</a>
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Acoustic Fingerstyle Guitarists on Fiverr &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Guitar Alternate Tuning &amp; Chord eBooks &rarr;</a>
+                <a href="/drop-d-alternate-guitar-tuning-chart" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Alternate Guitar Tuning Chart &rarr;</a>
               </div>
             </div>
             <div id="dadCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
@@ -2138,8 +2137,8 @@ const SEO_PAGES = [
                 Calculate Drop C Gauge &amp; Target Hz &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Download Metal Riff &amp; Scale eBooks &rarr;</a>
-                <a href="https://bbux.me/r9xBvo61g" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#2563eb !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Hire Metal Session Guitarists on Fiverr &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Scale &amp; Riff eBooks &rarr;</a>
+                <a href="/guitar-string-gauge-tension-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Drop C String Gauge Tension Calc &rarr;</a>
               </div>
             </div>
             <div id="dcCalcResult" class="p-4 rounded-xl bg-slate-950 border border-emerald-700/60 text-xs text-slate-200 leading-relaxed font-mono">
