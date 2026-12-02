@@ -495,7 +495,7 @@ export const GStringsDialMeter: React.FC<DialMeterProps> = ({
           </text>
           <text
             x="250"
-            y="168"
+            y="194"
             textAnchor="middle"
             fill={theme.secondaryHex}
             fontSize="8.5"

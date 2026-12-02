@@ -134,7 +134,7 @@ export const InstrumentStringsPanel: React.FC<InstrumentStringsPanelProps> = ({
               className="text-[11px] font-semibold shrink-0"
               style={{ color: theme.textMuted }}
             >
-              {t.tuningVariantLabel}:
+              {t.tuningVariantLabel}
             </span>
             <select
               value={selectedTuning.id}
