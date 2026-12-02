@@ -1,0 +1,40 @@
+# PluckBench Pro — Free Online Instrument Tuners, Metronome & Acoustic Calculators
+
+> PluckBench Pro (`https://www.pluckbench.com`) is a free, zero-install browser music workbench offering high-precision microphone instrument tuners (3-stage sustain-lock DSP with Karplus-Strong physical-modeling reference tones), a zero-drift Web Audio metronome, chord library, ambient dB SPL meter, and music-physics calculators. All audio analysis runs 100% locally in the user's browser via Web Audio API with zero server upload.
+
+## Core Identity & Technical Specs
+- Primary URL: https://www.pluckbench.com/
+- Sitemap: https://www.pluckbench.com/sitemap.xml
+- Pricing: 100% free online tools (no account, no app download required).
+- DSP Highlights: Real-time microphone pitch tracking with ±0.5–1¢ precision, A4 calibration (415–460 Hz, including 432 Hz / 440 Hz / 442 Hz), 4 temperaments (12-TET Equal, Pythagorean, Just Intonation, Meantone), narrow-band hardware noise filtering, and realistic plucked/bowed reference playback.
+
+## Core Instrument Tuners
+- [Chromatic & All-Instrument Online Tuner](https://www.pluckbench.com/): Universal microphone tuner supporting guitar, ukulele, bass, violin, cello, guzheng, erhu, pipa, kalimba, oud, shamisen, and chromatic tuning.
+- [Online Guitar Tuner](https://www.pluckbench.com/guitar-tuner): Standard E (E2-A2-D3-G3-B3-E4), Drop D, Half-Step Down Eb, FACGCE, DADGAD, and Drop C presets.
+- [Online Ukulele Tuner](https://www.pluckbench.com/ukulele-tuner): Standard High-G (G4-C4-E4-A4) and Low-G (G3-C4-E4-A4) fingerstyle presets.
+- [Online Violin & Cello Tuner](https://www.pluckbench.com/violin-tuner): Bowed reference presets for Violin (G3-D4-A4-E5) and Cello (C2-G2-D3-A3) with 442 Hz orchestra calibration and Pythagorean fifths option.
+- [Online Bass Tuner](https://www.pluckbench.com/bass-tuner): Sub-bass locked 4-string (E1-A1-D2-G2, 41.20–98.00 Hz) and 5-string (B0-E1-A1-D2-G2, 30.87–98.00 Hz) presets.
+- [Online Stimmgerät Gitarre (Deutsch)](https://www.pluckbench.com/online-stimmgeraet-gitarre): German-language online guitar tuner and frequency guide.
+
+## World, Folk & Alternate-Tuning Niche Tuners
+- [Online 21-String Guzheng Tuner](https://www.pluckbench.com/guzheng-tuner): Full 21-string D major (D2–D6) and green marker string anchor calibration.
+- [Online Erhu Tuner](https://www.pluckbench.com/erhu-tuner): Bowed Chinese fiddle inner D4 (293.66 Hz) & outer A4 (440.00 Hz) tuner plus interactive 7-key (D/G/F/C/Bb/A/Eb) fingering position converter.
+- [Online 17-Key Kalimba Tuner](https://www.pluckbench.com/kalimba-tuner): Alternating left/right tine layout for 17-key C major (D6–C4–E6) and G major thumb pianos with tuning-hammer millimeter tap guide.
+- [Online Pipa Tuner](https://www.pluckbench.com/pipa-tuner): Chinese lute A2-D3-E3-A3 (110.00–220.00 Hz) preset plus modal key frequency calculator.
+- [Online Oud Tuner (Arabic, Turkish & Iraqi)](https://www.pluckbench.com/oud-tuner): Dual Arabic (C2-F2-A2-D3-G3-C4), Turkish Bolahenk (D2-A2-B2-E3-A3-D4), and Iraqi (F2-C3-D3-G3-C4-F4) presets plus 5/6-course frequency calculator.
+- [Online Shamisen Tuner (Honchōshi / Niagari / Sansagari)](https://www.pluckbench.com/shamisen-tuner): Japanese shamisen tuning presets plus interactive 1-hon through 9-hon base-pitch Hz calculator and sawari setup guide.
+- [FACGCE Guitar Tuner (Midwest Emo)](https://www.pluckbench.com/facgce-tuner): Open C9 / Fmaj9 tuning (F2-A2-C3-G3-C4-E4) with capo shifter, chord voicings, and string tension delta estimator.
+- [DADGAD Guitar Tuner (Celtic Fingerstyle)](https://www.pluckbench.com/dadgad-tuner): Modal Dsus4 tuning (D2-A2-D3-G3-A3-D4) with capo key transposer, 6 Celtic chord voicings, and acoustic gauge guide.
+- [Drop C Guitar Tuner (Metal & Rock)](https://www.pluckbench.com/drop-c-tuner): Low-end Drop C (C2-G2-C3-F3-A3-D4, 65.41–293.66 Hz) tuner with scale-length (24.75"–26.5") string gauge tension advisor.
+
+## Practice Workbench & Acoustic Math Calculators
+- [Online Metronome](https://www.pluckbench.com/online-metronome): Sample-accurate Web Audio tempo clock with Tap BPM, accents, and subdivisions.
+- [Interactive Guitar & Ukulele Chord Library](https://www.pluckbench.com/guitar-chords): Fretboard diagrams, fingerings, and acoustic strum preview.
+- [Online Decibel Meter (dB SPL)](https://www.pluckbench.com/decibel-meter): Real-time room ambient noise and rehearsal loudness monitor.
+- [Drop D & Alternate Guitar Tuning Chart](https://www.pluckbench.com/drop-d-alternate-guitar-tuning-chart): Frequencies and tension comparisons for Drop D, Open G, Open D, DADGAD, and C Standard.
+- [BPM to Milliseconds (ms) Delay & Pre-Delay Calculator](https://www.pluckbench.com/bpm-to-ms-delay-time-calculator): Exact quarter, dotted-eighth, triplet, and reverb pre-delay times in milliseconds.
+- [Capo Transposition & Chord Chart Calculator](https://www.pluckbench.com/capo-transposition-chord-chart-calculator): Converts chord progressions across capo frets 1–11 for guitar and ukulele.
+- [21-String Guzheng Modulation & Bridge Position Chart](https://www.pluckbench.com/guzheng-21-string-modulation-chart): Exact yanzhu bridge shift directions for modulating between D, G, C, F, and A keys.
+- [432 Hz vs 440 Hz vs 442 Hz Pitch Frequency Calculator](https://www.pluckbench.com/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator): Compares concert pitch references and cent offsets across 12-TET and Just Intonation.
+- [Guitar & Bass String Gauge Tension Calculator](https://www.pluckbench.com/guitar-string-gauge-tension-calculator): Computes per-string tension in lbs and kg by gauge, scale length, and target note.
+- [Musical Interval Frequency Ratio & Beat Hz Calculator](https://www.pluckbench.com/interval-ear-trainer-frequency-ratio-calculator): Calculates harmonic ratios, acoustic beat frequencies, and safe rehearsal dB exposure limits.
