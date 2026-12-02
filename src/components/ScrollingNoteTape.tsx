@@ -255,18 +255,12 @@ export const ScrollingNoteTape: React.FC<ScrollingNoteTapeProps> = ({
         <ChevronLeft className="w-4 h-4" />
       </button>
 
-      <div className="relative flex-1 h-12 cursor-pointer">
+      <div className="relative flex-1 h-12 cursor-pointer" title={t.tapeHint}>
         <canvas
           ref={canvasRef}
           onClick={handleCanvasClick}
           className="w-full h-full block"
         />
-        <span
-          className="pointer-events-none absolute right-2 top-1 text-[9px] hidden sm:inline"
-          style={{ color: theme.textMuted }}
-        >
-          {t.tapeHint}
-        </span>
       </div>
 
       <button

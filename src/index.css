@@ -29,3 +29,23 @@
 .animate-fadeIn {
   animation: fadeIn 0.16s ease-out forwards;
 }
+
+/* Guarantee crisp dark-mode contrast inside prerendered SEO guide calculators */
+#seo-static-guide select,
+#seo-static-guide input[type="number"],
+#seo-static-guide input[type="text"] {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 0.5rem;
+}
+#seo-static-guide select:focus,
+#seo-static-guide input:focus {
+  outline: none;
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+#seo-static-guide option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}

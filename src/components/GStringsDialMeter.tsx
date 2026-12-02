@@ -495,13 +495,13 @@ export const GStringsDialMeter: React.FC<DialMeterProps> = ({
           </text>
           <text
             x="250"
-            y="142"
+            y="168"
             textAnchor="middle"
             fill={theme.secondaryHex}
             fontSize="8.5"
             fontWeight="600"
             letterSpacing="0.06em"
-            opacity="0.85"
+            opacity="0.8"
           >
             {t.dialInnerScaleLabel}
           </text>

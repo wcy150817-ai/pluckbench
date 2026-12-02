@@ -103,9 +103,9 @@ export const InstrumentStringsPanel: React.FC<InstrumentStringsPanelProps> = ({
         </div>
       </div>
 
-      {/* Row 1: Instrument Preset Tabs + Tuning Variant Dropdown */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar flex-1">
+      {/* Row 1: All Instrument Presets Visible (No Hidden Horizontal Clipping) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {INSTRUMENT_PRESETS.map((preset) => {
             const active = preset.id === selectedPreset.id;
             return (
@@ -113,10 +113,10 @@ export const InstrumentStringsPanel: React.FC<InstrumentStringsPanelProps> = ({
                 key={preset.id}
                 type="button"
                 onClick={() => onSelectPreset(preset)}
-                className="shrink-0 px-2.5 py-1 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1 cursor-pointer"
                 style={{
                   backgroundColor: active
-                    ? `${theme.accentHex}22`
+                    ? `${theme.accentHex}24`
                     : theme.bgSubtle,
                   borderColor: active ? theme.accentHex : theme.borderPrimary,
                   color: active ? theme.accentHex : theme.textSecondary,
@@ -129,28 +129,36 @@ export const InstrumentStringsPanel: React.FC<InstrumentStringsPanelProps> = ({
         </div>
 
         {selectedPreset.tunings.length > 1 && (
-          <select
-            value={selectedTuning.id}
-            onChange={(e) => {
-              const found = selectedPreset.tunings.find(
-                (tv) => tv.id === e.target.value
-              );
-              if (found) onSelectTuning(found);
-            }}
-            aria-label={t.tuningVariantLabel}
-            className="shrink-0 max-w-[130px] sm:max-w-[180px] text-[11px] sm:text-xs rounded-lg px-2 py-1 border focus:outline-none truncate"
-            style={{
-              backgroundColor: theme.bgSubtle,
-              color: theme.textPrimary,
-              borderColor: theme.borderPrimary,
-            }}
-          >
-            {selectedPreset.tunings.map((tv) => (
-              <option key={tv.id} value={tv.id}>
-                {tv.name[lang]}
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-2">
+            <span
+              className="text-[11px] font-semibold shrink-0"
+              style={{ color: theme.textMuted }}
+            >
+              {t.tuningVariantLabel}:
+            </span>
+            <select
+              value={selectedTuning.id}
+              onChange={(e) => {
+                const found = selectedPreset.tunings.find(
+                  (tv) => tv.id === e.target.value
+                );
+                if (found) onSelectTuning(found);
+              }}
+              aria-label={t.tuningVariantLabel}
+              className="flex-1 min-w-0 text-xs rounded-lg px-2.5 py-1.5 border focus:outline-none"
+              style={{
+                backgroundColor: theme.bgSubtle,
+                color: theme.textPrimary,
+                borderColor: theme.borderPrimary,
+              }}
+            >
+              {selectedPreset.tunings.map((tv) => (
+                <option key={tv.id} value={tv.id}>
+                  {tv.name[lang]}
+                </option>
+              ))}
+            </select>
+          </div>
         )}
       </div>
 
