@@ -232,7 +232,32 @@
       table { font-size: 0.76rem; }
     }
   </style>
-</head>
+    <meta property="og:image" content="https://www.pluckbench.com/og-pluckbench.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.pluckbench.com/og-pluckbench.png" />
+      <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YL9N835VP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3YL9N835VP');
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('bbux.me') !== -1) {
+          gtag('event', 'affiliate_click', {
+            link_url: href,
+            link_text: (a.textContent || '').trim().slice(0, 80),
+            page_path: window.location.pathname
+          });
+        }
+      });
+    </script>
+  </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
