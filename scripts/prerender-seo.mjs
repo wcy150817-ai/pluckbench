@@ -655,6 +655,72 @@ const SEO_PAGES = [
     extraSectionsHtml: `
           <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
             <h2 class="text-lg font-bold text-slate-100">
+              Interactive 21-String Guzheng Key-Change Calculator (D Major &rarr; G, C, F, A &amp; Bb)
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Starting from standard <strong>1=D Major</strong> pentatonic tuning, select your target performance key below to see the exact <strong>Yanzhu (雁柱) bridge shift direction</strong> for every affected string across all four octaves—without touching your tuning wrench:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label for="gz-target-key" class="block text-[11px] font-bold text-slate-400 mb-1">Target Key (From 1=D Major)</label>
+                <select id="gz-target-key" class="w-full px-3 py-2 text-xs font-semibold rounded-lg">
+                  <option value="G" selected>1=G Major (Raise F# &rarr; G)</option>
+                  <option value="C">1=C Major (Raise F#&rarr;G &amp; B&rarr;C)</option>
+                  <option value="F">1=F Major (Raise F#&rarr;G, B&rarr;C &amp; E&rarr;F)</option>
+                  <option value="A">1=A Major (Lower D &rarr; C#)</option>
+                  <option value="Bb">1=Bb Major (Raise F#&rarr;G, B&rarr;C, E&rarr;F, A&rarr;Bb)</option>
+                </select>
+              </div>
+              <div>
+                <label for="gz-a4-ref" class="block text-[11px] font-bold text-slate-400 mb-1">Concert Pitch Reference</label>
+                <select id="gz-a4-ref" class="w-full px-3 py-2 text-xs font-semibold rounded-lg">
+                  <option value="440" selected>A4 = 440 Hz (Standard)</option>
+                  <option value="442">A4 = 442 Hz (Concert Ensemble)</option>
+                </select>
+              </div>
+              <button id="gz-calc-btn" type="button" class="px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-bold cursor-pointer">
+                Calculate Bridge Shifts
+              </button>
+            </div>
+            <div id="gz-shift-output" class="p-3.5 rounded-xl border border-slate-700 bg-slate-950/60 text-xs leading-relaxed text-slate-200 font-mono">
+              1=G Major (from 1=D @ A4=440Hz): Slide 4 bridges RIGHT (+100¢, ~1.8–2.5 cm) &rarr; Strings #4 (F#5&rarr;G5 783.99 Hz), #9 (F#4&rarr;G4 392.00 Hz), #14 (F#3&rarr;G3 196.00 Hz), #19 (F#2&rarr;G2 98.00 Hz). Press left of each bridge once to equalize string tension.
+            </div>
+            <script>
+            (function(){
+              function initGz(){
+                var kEl = document.getElementById('gz-target-key');
+                var aEl = document.getElementById('gz-a4-ref');
+                var oEl = document.getElementById('gz-shift-output');
+                var bEl = document.getElementById('gz-calc-btn');
+                if(!kEl || !oEl) return;
+                var MAP = {
+                  G:  { dir: 'RIGHT (+100¢, ~1.8–2.5 cm)', moves: [['#4','F#5','G5',79],['#9','F#4','G4',67],['#14','F#3','G3',55],['#19','F#2','G2',43]] },
+                  C:  { dir: 'RIGHT (+100¢, ~1.8–2.5 cm)', moves: [['#2','B5','C6',84],['#4','F#5','G5',79],['#7','B4','C5',72],['#9','F#4','G4',67],['#12','B3','C4',60],['#14','F#3','G3',55],['#17','B2','C3',48],['#19','F#2','G2',43]] },
+                  F:  { dir: 'RIGHT (+100¢, ~1.8–2.5 cm)', moves: [['#2','B5','C6',84],['#4','F#5','G5',79],['#5','E5','F5',77],['#7','B4','C5',72],['#9','F#4','G4',67],['#10','E4','F4',65],['#12','B3','C4',60],['#14','F#3','G3',55],['#15','E3','F3',53],['#17','B2','C3',48],['#19','F#2','G2',43],['#20','E2','F2',41]] },
+                  A:  { dir: 'LEFT (-100¢, ~1.8–2.5 cm)',  moves: [['#1','D6','C#6',85],['#6','D5','C#5',73],['#11','D4','C#4',61],['#16','D3','C#3',49],['#21','D2','C#2',37]] },
+                  Bb: { dir: 'RIGHT (+100¢, ~1.8–2.5 cm)', moves: [['#2','B5','C6',84],['#3(Grn)','A5','Bb5',82],['#4','F#5','G5',79],['#5','E5','F5',77],['#7','B4','C5',72],['#8(Grn)','A4','Bb4',70],['#9','F#4','G4',67],['#10','E4','F4',65],['#12','B3','C4',60],['#13(Grn)','A3','Bb3',58],['#14','F#3','G3',55],['#15','E3','F3',53],['#17','B2','C3',48],['#18(Grn)','A2','Bb2',46],['#19','F#2','G2',43],['#20','E2','F2',41]] }
+                };
+                function calc(){
+                  var key = kEl.value;
+                  var a4 = parseFloat(aEl.value) || 440;
+                  var cfg = MAP[key];
+                  var list = cfg.moves.map(function(m){
+                    var hz = a4 * Math.pow(2, (m[3] - 69) / 12);
+                    return m[0] + ' (' + m[1] + '->' + m[2] + ' ' + hz.toFixed(2) + ' Hz)';
+                  });
+                  oEl.textContent = '1=' + key + ' Major (from 1=D @ A4=' + a4 + 'Hz): Slide ' + cfg.moves.length + ' bridges ' + cfg.dir + ' -> ' + list.join(' | ') + '. Press left of each bridge once to equalize tension.';
+                }
+                if(bEl) bEl.addEventListener('click', calc);
+                kEl.addEventListener('change', calc);
+                aEl.addEventListener('change', calc);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGz); else initGz();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
               Complete 21-String Guzheng Frequency Reference &amp; Yanzhu Bridge Modulation Guide
             </h2>
             <p class="text-xs leading-relaxed text-slate-300">
