@@ -34,6 +34,7 @@ import { EarTrainerTool } from './components/EarTrainerTool';
 import { DecibelMeterTool } from './components/DecibelMeterTool';
 import { VocalRangeTestTool } from './components/VocalRangeTestTool';
 import { ClassroomNoiseMeterTool } from './components/ClassroomNoiseMeterTool';
+import { ToneGeneratorTool } from './components/ToneGeneratorTool';
 import { SeoKnowledgeFooter } from './components/SeoKnowledgeFooter';
 import {
   Mic,
@@ -58,7 +59,7 @@ import {
   Music2,
 } from 'lucide-react';
 
-type ActiveToolTab = 'tuner' | 'vocal-range' | 'classroom-noise' | 'metronome' | 'chords' | 'ear-trainer' | 'decibel';
+type ActiveToolTab = 'tuner' | 'tone-generator' | 'vocal-range' | 'classroom-noise' | 'metronome' | 'chords' | 'ear-trainer' | 'decibel';
 
 function getRouteSeoH1(pathname: string): string {
   const p = pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -99,6 +100,8 @@ function getRouteSeoH1(pathname: string): string {
       return 'Online Vocal Range Test — Free Microphone Singing Range, Voice Type & Live Pitch Monitor';
     case '/classroom-noise-meter':
       return 'Free Classroom Noise Meter — Visual Bouncy Balls Decibel Monitor & Quiet Streak Smartboard';
+    case '/online-tone-generator':
+      return 'Online Tone Generator (20 Hz – 20 kHz) — Free Frequency, Speaker L/R & Hearing Test';
     default:
       return 'Online Instrument Tuner, Metronome & Chord Workbench — PluckBench Pro';
   }
@@ -312,6 +315,7 @@ export const App: React.FC = () => {
     const p = window.location.pathname.toLowerCase();
     if (p.includes('vocal-range') || p.includes('what-note')) return 'vocal-range';
     if (p.includes('classroom-noise')) return 'classroom-noise';
+    if (p.includes('tone-generator') || p.includes('frequency-generator')) return 'tone-generator';
     if (p.includes('metronome')) return 'metronome';
     if (p.includes('chord')) return 'chords';
     if (p.includes('ear-trainer')) return 'ear-trainer';
@@ -1333,6 +1337,11 @@ export const App: React.FC = () => {
             {[
               { id: 'tuner', label: t.tabTuner, icon: Gauge },
               {
+                id: 'tone-generator',
+                label: lang === 'zh' ? '频率发生器' : lang === 'ja' ? '周波数発振器' : 'Tone Gen',
+                icon: Radio,
+              },
+              {
                 id: 'vocal-range',
                 label: lang === 'zh' ? '音域测试' : lang === 'ja' ? '音域測定' : 'Vocal Range',
                 icon: Music2,
@@ -1707,6 +1716,9 @@ export const App: React.FC = () => {
           </>
         )}
 
+        {activeTool === 'tone-generator' && (
+          <ToneGeneratorTool theme={theme} lang={lang} />
+        )}
         {activeTool === 'vocal-range' && (
           <VocalRangeTestTool a4Hz={a4Hz} theme={theme} lang={lang} />
         )}

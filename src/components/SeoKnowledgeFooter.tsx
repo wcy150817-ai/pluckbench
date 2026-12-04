@@ -581,6 +581,14 @@ export const SeoKnowledgeFooter: React.FC<{
               },
             },
             {
+              href: '/online-tone-generator',
+              label: {
+                zh: '在线频率发生器与音箱/听力测试 (20Hz-20kHz)',
+                en: 'Online Tone Generator (20 Hz–20 kHz Speaker & Hearing Test)',
+                ja: 'オンライン周波数ジェネレーター (スピーカー＆聴力テスト)',
+              },
+            },
+            {
               href: '/vocal-range-test',
               label: {
                 zh: '在线音域测试与人声测音 (Vocal Range Test)',

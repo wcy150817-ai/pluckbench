@@ -2427,7 +2427,68 @@ const SEO_PAGES = [
               <li><strong>Switch Visual Themes for Different Grade Levels:</strong> Elementary students love <em>Happy Emojis</em> and <em>Space Stars</em>, while middle-school, high-school, and library study halls prefer the clean <em>Color Bubbles</em> mode alongside our precision <a href="/decibel-meter" class="text-emerald-400 underline">Online Decibel Meter</a>.</li>
             </ol>
             <p class="text-xs leading-relaxed text-slate-300">
-              Teaching choir, band, or general music class? Switch straight to our <a href="/vocal-range-test" class="text-emerald-400 underline">Free Online Vocal Range Test</a>, <a href="/online-metronome" class="text-emerald-400 underline">Zero-Drift Online Metronome</a>, or <a href="/kalimba-tuner" class="text-emerald-400 underline">17-Key Kalimba &amp; Classroom Instrument Tuners</a>.
+              Teaching choir, band, or general music class? Switch straight to our <a href="/vocal-range-test" class="text-emerald-400 underline">Free Online Vocal Range Test</a>, <a href="/online-tone-generator" class="text-emerald-400 underline">Online Tone &amp; Frequency Generator</a>, <a href="/online-metronome" class="text-emerald-400 underline">Zero-Drift Online Metronome</a>, or <a href="/kalimba-tuner" class="text-emerald-400 underline">17-Key Kalimba &amp; Classroom Instrument Tuners</a>.
+            </p>
+          </section>`,
+  },
+  {
+    slug: 'online-tone-generator',
+    canonicalPath: '/online-tone-generator',
+    priority: '0.93',
+    keyword: 'online tone generator',
+    title: 'Online Tone Generator - Free Frequency & Speaker Test',
+    description:
+      'Free online tone generator (20 Hz–20 kHz) with sine, square, triangle & sawtooth waves, L/R speaker test, bass sweep & hearing frequency check. No install!',
+    h1: 'Online Tone Generator (20 Hz – 20 kHz) — Free Frequency, Speaker L/R & Hearing Test',
+    instrumentName: 'Speakers, Headphones, Audio Calibration & Hearing Checks',
+    tuningSummary: '20 Hz – 20,000 Hz · Sine / Triangle / Square / Sawtooth · L/R Stereo Balance · Auto Sweep · Age Hearing Check',
+    freqRange: '20 Hz (Deep Sub-Bass) – 20,000 Hz (Upper Human Hearing Limit)',
+    timbreDesc: 'Sample-accurate Web Audio API oscillator with zero-click gain envelope and automatic high-frequency hearing protection',
+    tuningRows: [
+      ['20 – 60 Hz (Sub-Bass)', '20 Hz – 60 Hz', '17.1 m – 5.7 m', 'Subwoofer extension, port chuffing & desk rattle check'],
+      ['100 – 165 Hz (Upper Bass / Eject)', '100 Hz – 165 Hz', '3.4 m – 2.1 m', 'Woofer warmth & phone speaker diaphragm vibration check'],
+      ['256 Hz – 440 Hz (Reference Pitch)', '432 Hz / 440 Hz', '79 cm – 78 cm', 'Concert A4 pitch calibration & vocal/instrument tuning'],
+      ['1,000 Hz (1 kHz Studio Reference)', '1,000 Hz', '34.3 cm', 'Mixer gain staging, broadcast tone & L/R balance check'],
+      ['4,000 – 8,000 Hz (Presence / Clarity)', '4 kHz – 8 kHz', '8.6 cm – 4.3 cm', 'Tweeter crossover test & speech intelligibility band'],
+      ['12,000 – 17,400 Hz (High Treble)', '12 kHz – 17.4 kHz', '2.9 cm – 2.0 cm', 'Informational upper-frequency hearing check by age'],
+    ],
+    faq: [
+      {
+        q: 'How do I use this online tone generator to test left and right speakers or headphones?',
+        a: 'Select a clean 440 Hz or 1,000 Hz sine wave, set Volume to a comfortable 25–35%, click Play Tone, and toggle between Left (L), Both, and Right (R) in the Speaker L/R Check panel. If audio comes from the opposite earcup or disappears completely on one channel, you have identified reversed stereo wiring, a balance setting offset, or a failing driver.',
+      },
+      {
+        q: 'What is the difference between Sine, Triangle, Square, and Sawtooth waveforms?',
+        a: 'A Sine wave contains only the pure fundamental frequency with zero overtones—making it the gold standard for speaker sweeps, room-mode checks, and hearing tests. Triangle adds soft odd harmonics for a gentle flute-like tone, Square produces strong odd harmonics useful for testing audio clipping or retro synth sound, and Sawtooth generates both odd and even harmonics for bright acoustic resonance tests.',
+      },
+      {
+        q: 'How does the 20 Hz to 200 Hz bass sweep diagnose subwoofer or speaker rattle?',
+        a: 'Press "20 → 200 Hz Bass Sweep" at moderate volume to glide smoothly across sub-bass and low-mid frequencies over 8 seconds. Whenever the tone excites a loose screw, vibrating desk shelf, or blown speaker surround, you will hear an audible buzz at one exact Hertz readout—allowing you to pause, dial in that exact Hz manually, and fix the physical rattle.',
+      },
+      {
+        q: 'Is the hearing frequency test (8 kHz to 17.4 kHz) a medical audiogram?',
+        a: 'No. The Hearing Frequency Test by Age is an informational audio self-check only. High-frequency audibility depends heavily on your headphone or laptop speaker roll-off, ambient room noise, and playback volume—many smartphone speakers drop sharply above 14–16 kHz. For clinical hearing concerns or tinnitus, always consult a licensed audiologist.',
+      },
+      {
+        q: 'How does the built-in volume limiter protect my ears and speakers?',
+        a: 'The online tone generator starts at a safe 30% level, applies a smooth 25-millisecond fade-in and fade-out to eliminate harsh audio pops, scales down loud Square/Sawtooth energy automatically, and gently attenuates output above 3.5 kHz where human ears are most sensitive.',
+      },
+    ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              How Audio Engineers, Musicians &amp; Everyday Listeners Use a Browser Frequency Generator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              A reliable <strong>online tone generator</strong> is one of the fastest diagnostic tools in audio work. Instead of installing desktop test suites or hunting for compressed YouTube frequency videos that introduce MP3/AAC encoding artifacts, our Web Audio oscillator synthesizes mathematically pure 32-bit floating-point waves directly in your browser from <strong>20 Hz to 20,000 Hz</strong>. Because the frequency slider uses a logarithmic scale matching human pitch perception, you get fine 0.1 Hz control in the sub-bass (20–100 Hz) while still sweeping smoothly up to 20 kHz treble.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li><strong>Subwoofer &amp; Room Mode Mapping:</strong> Run the <em>20 → 200 Hz Bass Sweep</em> while walking around your studio or living room. Notice where the loudness suddenly booms (standing-wave peak) or drops (acoustic null) so you can reposition speakers or bass traps accurately.</li>
+              <li><strong>Headphone L/R Channel &amp; Driver Matching:</strong> Switch the <em>Speaker L/R Check</em> between Left, Both, and Right at 440 Hz and 4,000 Hz. Matched drivers should sound centered in Both mode with identical perceived brightness on each ear.</li>
+              <li><strong>Musical Reference Pitch &amp; Ear Training:</strong> Click the <em>432 Hz</em>, <em>440 Hz</em>, or <em>528 Hz</em> quick presets—or compare exact cent offsets against our <a href="/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator" class="text-emerald-400 underline">432 Hz vs 440 Hz Pitch Calculator</a>, <a href="/bass-tuner" class="text-emerald-400 underline">Online 4 &amp; 5-String Bass Tuner</a>, <a href="/online-metronome" class="text-emerald-400 underline">Zero-Drift Online Metronome</a>, and <a href="/guitar-chords" class="text-emerald-400 underline">Interactive Guitar &amp; Ukulele Chord Library</a>.</li>
+            </ol>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Need to check room noise floor while running speaker tests? Open our <a href="/decibel-meter" class="text-emerald-400 underline">Online Decibel Meter</a>, or explore your singing voice limits in the <a href="/vocal-range-test" class="text-emerald-400 underline">Free Online Vocal Range Test</a>.
             </p>
           </section>`,
   },
