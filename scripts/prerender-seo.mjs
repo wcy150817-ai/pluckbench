@@ -8,7 +8,7 @@ const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
 
 const SITE_ORIGIN = 'https://www.pluckbench.com';
-const TODAY = '2026-12-01';
+const TODAY = '2026-12-05';
 
 /**
  * 8 Live Interactive Calculator / Reference Guide Pages
@@ -83,25 +83,190 @@ const SEO_PAGES = [
     timbreDesc: 'Karplus-Strong physical modeling plucked string and bowed resonator synthesis',
     tuningRows: [
       ['Acoustic / Electric Guitar (6-String)', 'E2 – A2 – D3 – G3 – B3 – E4', '82.41 Hz – 329.63 Hz', '±1.5 cents Sustain Lock'],
-      ['Soprano / Concert / Tenor Ukulele', 'G4 – C4 – E4 – A4', '392.00 Hz – 440.00 Hz', '±1.5 cents Re-entrant'],
-      ['Violin / Viola / Cello (Bowed)', 'G3 – D4 – A4 – E5', '196.00 Hz – 659.25 Hz', '440 / 442 Hz Orchestral'],
+      ['Soprano / Concert / Tenor Ukulele', 'G4 – C4 – E4 – A4', '261.63 Hz – 440.00 Hz', '±1.5 cents Re-entrant'],
+      ['Violin / Bowed Strings (4-String)', 'G3 – D4 – A4 – E5', '196.00 Hz – 659.26 Hz', '440 / 442 Hz Orchestral'],
       ['Guzheng (21-String D Major Pentatonic)', 'D2 – E2 – F#2 – A2 – B2 ... D6', '73.42 Hz – 1174.66 Hz', 'Equal & Just Intonation'],
       ['4-String & 5-String Bass Guitar', 'B0 – E1 – A1 – D2 – G2', '30.87 Hz – 98.00 Hz', 'Sub-Bass Harmonic Lock'],
+      ['Erhu (2-String Bowed) & Pipa (4-String)', 'D4 – A4 / A2 – D3 – E3 – A3', '110.00 Hz – 440.00 Hz', 'Formant Bowed & Lute'],
+      ['17-Key Kalimba & Mountain Dulcimer (DAd)', 'C4 – E6 / D3 – A3 – D4', '146.83 Hz – 1318.51 Hz', 'Tine & Drone Lock'],
+      ['Alternate Guitar (DADGAD / FACGCE / Drop C)', 'D2–D4 / F2–E4 / C2–D4', '65.41 Hz – 329.63 Hz', 'Open & Heavy Presets'],
     ],
     faq: [
       {
         q: 'Why does a plucked string read sharp right after plucking on an online instrument tuner?',
-        a: 'When you pluck a string on a guitar, ukulele, or guzheng, finger displacement momentarily increases tension, producing a 15 to 40 cent sharp transient during the first 100 milliseconds. Our 3-stage sustain-phase pitch tracker skips the initial attack peak and locks onto the true harmonic fundamental.',
+        a: 'When you pluck a string on a guitar, ukulele, pipa, or guzheng, finger displacement momentarily increases tension, producing a 15 to 40 cent sharp transient during the first 100 milliseconds. Our 3-stage sustain-phase pitch tracker skips the initial attack peak and locks onto the true harmonic fundamental.',
       },
       {
         q: 'How can I tune my instrument accurately in a noisy rehearsal room or classroom?',
         a: 'Enable the Noise Shield button in the top bar and select Manual String Lock. This online instrument tuner applies a narrow high-Q bandpass filter around your target string frequency and rejects ambient speech, air conditioning hum, and room echo.',
       },
       {
-        q: 'Does PluckBench require installing a mobile app or browser extension?',
-        a: 'No installation is required. PluckBench runs directly in Chrome, Safari, Edge, and mobile browsers using the Web Audio API with sub-millisecond pitch analysis and authentic physical modeling reference tones.',
+        q: 'Does PluckBench require installing a mobile app or uploading microphone audio?',
+        a: 'No installation or account is required, and zero audio ever leaves your device. PluckBench runs 100% locally in Chrome, Safari, Edge, and mobile browsers via the Web Audio API with sub-millisecond pitch analysis and physical modeling reference tones.',
+      },
+      {
+        q: 'Which world, folk, and alternate-tuning instruments are supported on PluckBench?',
+        a: 'Beyond standard 6-string guitar, bass, ukulele, and violin, PluckBench offers dedicated tuners for 21-string Guzheng, 2-string Erhu, 4-string Pipa, 17-key Kalimba, Arabic/Turkish Oud, Honchoshi/Niagari/Sansagari Shamisen, DADGAD, Midwest Emo FACGCE, and Drop C—plus a Vocal Range Test, Online Tone Generator, and Classroom Noise Meter.',
       },
     ],
+    extraSectionsHtml: `
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <p class="text-[11px] leading-relaxed text-slate-400 border-b border-slate-800 pb-3">
+              <strong>Editorial &amp; Affiliate Disclosure:</strong> All browser tuners, acoustic meters, and frequency calculators on PluckBench are 100% free with local-only Web Audio processing. Clicking clearly marked sponsored links to music learning resources or instrument makers may earn us a small commission at no extra cost to you.
+            </p>
+            <h2 class="text-lg font-bold text-slate-100">
+              Interactive Concert Pitch (432 / 440 / 442 Hz) &amp; Multi-Instrument String Frequency Calculator
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Switching from standard concert pitch (<strong>A4 = 440.00 Hz</strong>) to European orchestral pitch (<strong>442 Hz</strong>), chamber baroque/ambient <strong>432 Hz</strong>, or checking folk tunings like <strong>Mountain Dulcimer (D3&ndash;A3&ndash;D4)</strong>? Select an instrument preset and reference A4 Hertz value below to compute exact 12-tone equal-temperament (12-TET) target frequencies via <code>f = A4 &times; 2^((MIDI &minus; 69) / 12)</code>:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label for="pb-home-inst" class="block text-[11px] font-bold text-slate-400 mb-1">Instrument / Tuning Preset</label>
+                <select id="pb-home-inst" class="w-full px-3 py-2 text-xs font-semibold rounded-lg bg-slate-950 border border-slate-700 text-slate-100">
+                  <option value="guitar" selected>6-String Guitar (E2 A2 D3 G3 B3 E4)</option>
+                  <option value="uke">Ukulele High-G (G4 C4 E4 A4)</option>
+                  <option value="violin">Violin (G3 D4 A4 E5)</option>
+                  <option value="erhu">Erhu Inner/Outer (D4 A4)</option>
+                  <option value="pipa">Pipa 4-String (A2 D3 E3 A3)</option>
+                  <option value="dulcimer">Mountain Dulcimer DAd (D3 A3 D4)</option>
+                  <option value="dadgad">Celtic DADGAD Guitar (D2 A2 D3 G3 A3 D4)</option>
+                  <option value="dropc">Drop C Guitar (C2 G2 C3 F3 A3 D4)</option>
+                </select>
+              </div>
+              <div>
+                <label for="pb-home-a4" class="block text-[11px] font-bold text-slate-400 mb-1">Concert A4 Reference (Hz)</label>
+                <input id="pb-home-a4" type="number" min="415" max="466" step="0.5" value="440" class="w-full px-3 py-2 text-xs font-semibold rounded-lg bg-slate-950 border border-slate-700 text-slate-100" />
+              </div>
+              <button id="pb-home-calc-btn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+                Recalculate String Hz
+              </button>
+            </div>
+            <div id="pb-home-freq-out" class="p-3.5 rounded-xl border border-slate-700 bg-slate-950/70 text-xs leading-relaxed text-emerald-300 font-mono">
+              6-String Guitar @ A4 = 440.0 Hz (+0.0 cents vs 440 Hz): E2 82.41 Hz | A2 110.00 Hz | D3 146.83 Hz | G3 196.00 Hz | B3 246.94 Hz | E4 329.63 Hz
+            </div>
+            <script>
+            (function(){
+              function initHomeCalc(){
+                var instEl = document.getElementById('pb-home-inst');
+                var a4El = document.getElementById('pb-home-a4');
+                var btnEl = document.getElementById('pb-home-calc-btn');
+                var outEl = document.getElementById('pb-home-freq-out');
+                if(!instEl || !a4El || !outEl) return;
+                var PRESETS = {
+                  guitar: { label: '6-String Guitar', notes: [['E2',40],['A2',45],['D3',50],['G3',55],['B3',59],['E4',64]] },
+                  uke: { label: 'Ukulele High-G', notes: [['G4',67],['C4',60],['E4',64],['A4',69]] },
+                  violin: { label: 'Violin', notes: [['G3',55],['D4',62],['A4',69],['E5',76]] },
+                  erhu: { label: 'Erhu (Inner/Outer)', notes: [['D4',62],['A4',69]] },
+                  pipa: { label: 'Pipa 4-String', notes: [['A2',45],['D3',50],['E3',52],['A3',57]] },
+                  dulcimer: { label: 'Mountain Dulcimer (DAd)', notes: [['D3',50],['A3',57],['D4',62]] },
+                  dadgad: { label: 'DADGAD Guitar', notes: [['D2',38],['A2',45],['D3',50],['G3',55],['A3',57],['D4',62]] },
+                  dropc: { label: 'Drop C Guitar', notes: [['C2',36],['G2',43],['C3',48],['F3',53],['A3',57],['D4',62]] }
+                };
+                function updateFreqs(){
+                  var key = instEl.value || 'guitar';
+                  var rawA4 = parseFloat(a4El.value);
+                  var a4 = (isNaN(rawA4) || rawA4 < 400 || rawA4 > 480) ? 440 : rawA4;
+                  var cents = 1200 * (Math.log(a4 / 440) / Math.LN2);
+                  var sign = cents >= 0 ? '+' : '';
+                  var p = PRESETS[key] || PRESETS.guitar;
+                  var parts = p.notes.map(function(n){
+                    var hz = a4 * Math.pow(2, (n[1] - 69) / 12);
+                    return n[0] + ' ' + hz.toFixed(2) + ' Hz';
+                  });
+                  outEl.textContent = p.label + ' @ A4 = ' + a4.toFixed(1) + ' Hz (' + sign + cents.toFixed(1) + ' cents vs 440 Hz): ' + parts.join(' | ');
+                }
+                instEl.addEventListener('change', updateFreqs);
+                a4El.addEventListener('input', updateFreqs);
+                if(btnEl) btnEl.addEventListener('click', updateFreqs);
+              }
+              if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomeCalc); else initHomeCalc();
+            })();
+            </script>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-5">
+            <h2 class="text-lg font-bold text-slate-100">
+              Complete PluckBench Directory: 28 Dedicated Instrument Tuners, Audio Analyzers &amp; Studio Calculators
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Every tool below runs directly in your browser with specialized string presets, octave-locked pitch tracking, and acoustic reference charts. Jump straight to the dedicated workbench for your instrument or audio engineering task:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl border border-slate-800 bg-slate-950/50 space-y-2">
+                <h3 class="text-sm font-bold text-emerald-400">1. Western String &amp; Alternate Guitar Tuners</h3>
+                <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                  <li><a href="/guitar-tuner" class="text-emerald-400 font-semibold underline">Online 6-String Guitar Tuner</a> &mdash; Standard E (82.41&ndash;329.63 Hz), Drop D &amp; Half-Step Down presets.</li>
+                  <li><a href="/ukulele-tuner" class="text-emerald-400 font-semibold underline">Online Ukulele Tuner</a> &mdash; High-G re-entrant (G4&ndash;C4&ndash;E4&ndash;A4), Low-G, and Baritone D&ndash;G&ndash;B&ndash;E modes.</li>
+                  <li><a href="/violin-tuner" class="text-emerald-400 font-semibold underline">Online Violin Tuner</a> &mdash; Orchestral 440 / 442 Hz with pure Pythagorean fifth (3:2) intonation option.</li>
+                  <li><a href="/bass-tuner" class="text-emerald-400 font-semibold underline">4 &amp; 5-String Sub-Bass Tuner</a> &mdash; Low B0 (30.87 Hz) and E1 (41.20 Hz) overtone-assisted pitch lock.</li>
+                  <li><a href="/dadgad-tuner" class="text-emerald-400 font-semibold underline">DADGAD Celtic &amp; Fingerstyle Guitar Tuner</a> &mdash; Modal Dsus4 drone calibration (D2&ndash;A2&ndash;D3&ndash;G3&ndash;A3&ndash;D4).</li>
+                  <li><a href="/facgce-tuner" class="text-emerald-400 font-semibold underline">FACGCE Midwest Emo &amp; Math-Rock Tuner</a> &mdash; Open Fmaj9 voicing with string-tension guidance.</li>
+                  <li><a href="/drop-c-tuner" class="text-emerald-400 font-semibold underline">Drop C Heavy Guitar Tuner</a> &mdash; Low C2 (65.41 Hz) tracking with heavy-gauge setup chart.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-800 bg-slate-950/50 space-y-2">
+                <h3 class="text-sm font-bold text-emerald-400">2. World, Traditional &amp; Folk Instrument Tuners</h3>
+                <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                  <li><a href="/guzheng-tuner" class="text-emerald-400 font-semibold underline">21-String Guzheng Tuner</a> &mdash; Full D/G/C/F/A/Bb pentatonic registers with green A-string anchors and Yanzhu bridge calculator.</li>
+                  <li><a href="/erhu-tuner" class="text-emerald-400 font-semibold underline">Online Erhu Tuner (D4&ndash;A4)</a> &mdash; Bowed sustain tracking for inner D4 (293.66 Hz) and outer A4 (440.00 Hz) strings.</li>
+                  <li><a href="/pipa-tuner" class="text-emerald-400 font-semibold underline">4-String Pipa Tuner (A2&ndash;D3&ndash;E3&ndash;A3)</a> &mdash; Fast lute transient filtering for steel-wound nylon strings.</li>
+                  <li><a href="/kalimba-tuner" class="text-emerald-400 font-semibold underline">17-Key &amp; 21-Key Kalimba Thumb Piano Tuner</a> &mdash; Alternating left/right C-major tine layout (C4&ndash;E6) with tuning-hammer guide.</li>
+                  <li><a href="/oud-tuner" class="text-emerald-400 font-semibold underline">Arabic &amp; Turkish Oud Tuner</a> &mdash; C&ndash;F&ndash;A&ndash;D&ndash;G&ndash;C and Boleslavsky/Turkish double-course ud presets.</li>
+                  <li><a href="/shamisen-tuner" class="text-emerald-400 font-semibold underline">Japanese Shamisen Tuner</a> &mdash; Honchoshi (1-4-8), Niagari (1-5-8), and Sansagari (1-4-7) relative interval modes.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-800 bg-slate-950/50 space-y-2">
+                <h3 class="text-sm font-bold text-emerald-400">3. Vocal, Practice, Rhythm &amp; Acoustic Meters</h3>
+                <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                  <li><a href="/vocal-range-test" class="text-emerald-400 font-semibold underline">Online Vocal Range Test &amp; Voice Type Finder</a> &mdash; Detect your lowest and highest sung notes (Bass to Soprano) in real time.</li>
+                  <li><a href="/online-tone-generator" class="text-emerald-400 font-semibold underline">Online Tone Generator (20 Hz &ndash; 20,000 Hz)</a> &mdash; Pure sine/square/sawtooth oscillator, L/R speaker check, and subwoofer bass sweep.</li>
+                  <li><a href="/online-metronome" class="text-emerald-400 font-semibold underline">Zero-Drift Web Audio Online Metronome</a> &mdash; Hardware-clocked 20&ndash;300 BPM click, tap tempo, and odd meters (5/4, 7/8).</li>
+                  <li><a href="/guitar-chords" class="text-emerald-400 font-semibold underline">Interactive Guitar &amp; Ukulele Chord Library</a> &mdash; Voicing diagrams with strummed Karplus-Strong audio playback.</li>
+                  <li><a href="/decibel-meter" class="text-emerald-400 font-semibold underline">Online Decibel Meter &amp; Spectrum Analyzer</a> &mdash; Real-time room dB monitoring and NIOSH safe-listening reference chart.</li>
+                  <li><a href="/classroom-noise-meter" class="text-emerald-400 font-semibold underline">Classroom Noise Level Meter for Teachers</a> &mdash; Visual quiet/group-work traffic-light monitor running locally without recording students.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-800 bg-slate-950/50 space-y-2">
+                <h3 class="text-sm font-bold text-emerald-400">4. Luthier, Studio Mixing &amp; Pitch Engineering Calculators</h3>
+                <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                  <li><a href="/bpm-to-ms-delay-time-calculator" class="text-emerald-400 font-semibold underline">BPM to Milliseconds (ms) Delay &amp; Reverb Pre-Delay Calculator</a> &mdash; Quarter, dotted-eighth, triplet, and LFO Hz sync tables.</li>
+                  <li><a href="/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator" class="text-emerald-400 font-semibold underline">432 Hz vs 440 Hz vs 442 Hz Pitch Converter</a> &mdash; Exact cent offsets (-31.77&cent; at 432 Hz; +7.85&cent; at 442 Hz) across all octaves.</li>
+                  <li><a href="/guitar-string-gauge-tension-calculator" class="text-emerald-400 font-semibold underline">Guitar &amp; Bass String Gauge Tension Calculator</a> &mdash; Match scale length (24.75&Prime;&ndash;35&Prime;) and wound/plain gauges to balanced lbs tension.</li>
+                  <li><a href="/capo-transposition-chord-chart-calculator" class="text-emerald-400 font-semibold underline">Guitar &amp; Ukulele Capo Key Transposition Calculator</a> &mdash; Instant concert-pitch chord converter for Capo frets 1 through 11.</li>
+                  <li><a href="/drop-d-alternate-guitar-tuning-chart" class="text-emerald-400 font-semibold underline">Drop D, Open G &amp; Eb Alternate Tuning Frequency Chart</a> &mdash; Complete Hertz &amp; fret-offset reference.</li>
+                  <li><a href="/guzheng-21-string-modulation-chart" class="text-emerald-400 font-semibold underline">21-String Guzheng Modulation &amp; Bridge Chart</a> &mdash; Printable 1=D/G/C/F/A/Bb string map.</li>
+                  <li><a href="/interval-ear-trainer-frequency-ratio-calculator" class="text-emerald-400 font-semibold underline">Just Intonation vs 12-TET Interval &amp; Beat Frequency Calculator</a> &mdash; Acoustic beating Hz math for piano/string tuning.</li>
+                  <li><a href="/online-stimmgeraet-gitarre" class="text-emerald-400 font-semibold underline">Online Stimmger&auml;t f&uuml;r Gitarre (E-A-D-G-H-e)</a> &mdash; German H/B notation &amp; Kammerton 440/442/443 Hz guide.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+            <h2 class="text-lg font-bold text-slate-100">
+              How Browser Pitch Detection Works: McLeod Autocorrelation vs Standard FFT Spectrum Bins
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Why do many generic microphone tuners jump erratically on low E2 guitar strings (82.41 Hz) or 5-string bass B0 strings (30.87 Hz)? A standard Fast Fourier Transform (FFT) running at a 48,000 Hz browser sample rate with a 2,048-sample buffer has a raw frequency bin spacing of <code>48,000 / 2,048 = 23.44 Hz</code>—wider than an entire musical third in the bass register, where a single semitone between E1 (41.20 Hz) and F1 (43.65 Hz) spans only 2.45 Hz.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Instead of relying on coarse FFT bins, PluckBench computes time-domain normalized square difference autocorrelation (the McLeod Pitch Method) with parabolic peak interpolation across a 4,096-sample sliding window. Combined with harmonic overtone verification (confirming <code>2f</code> and <code>3f</code> integer multiples when small laptop microphones roll off sub-60 Hz fundamentals) and a 90-millisecond post-pluck transient gate, this architecture resolves pitch deviations down to fractions of a cent without sluggish multi-second lag.
+            </p>
+            <div class="p-4 rounded-xl border border-emerald-800/60 bg-emerald-950/30 space-y-3">
+              <p class="text-xs font-bold text-emerald-300">
+                Recommended Music Study Guides, Headless/Fretwork Guitars &amp; Musician Practice Gear
+              </p>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Pairing accurate daily tuning with structured chord voicings, well-intonated stainless-steel fretwork, or practice accessories? Explore our vetted partner resources below:
+              </p>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Chord, Scale &amp; Alternate Tuning eBooks &rarr;</a>
+                <a href="https://bbux.me/BarMtMwIw" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#0f766e !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Compare Roasted-Maple &amp; Stainless-Fret Electric Guitars (EART) &rarr;</a>
+                <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#1e293b !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Musician Studio Accessories &amp; Gifts &rarr;</a>
+              </div>
+            </div>
+          </section>`,
   },
   {
     slug: 'guitar-tuner',
