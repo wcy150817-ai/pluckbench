@@ -295,7 +295,7 @@ const SEO_PAGES = [
                 Pairing accurate daily tuning with structured chord voicings, well-intonated stainless-steel fretwork, or practice accessories? Explore our vetted partner resources below:
               </p>
               <div class="flex flex-wrap gap-2.5 pt-1">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Chord, Scale &amp; Alternate Tuning eBooks &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#047857 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Chord, Scale &amp; Alternate Tuning eBooks &rarr;</a>
                 <a href="https://bbux.me/BarMtMwIw" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#0f766e !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Compare Roasted-Maple &amp; Stainless-Fret Electric Guitars (EART) &rarr;</a>
                 <a href="https://bbux.me/T9xC6WZH9" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#1e293b !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Musician Studio Accessories &amp; Gifts &rarr;</a>
               </div>
@@ -428,7 +428,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="ukeCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="ukeCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate Ukulele String Hz &amp; Scale Tension &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
@@ -707,7 +707,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="vioCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">Calculate Violin String Frequencies &rarr;</button>
+              <button type="button" id="vioCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">Calculate Violin String Frequencies &rarr;</button>
               <div class="flex flex-wrap gap-2">
                 <a href="/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">440 Hz vs 442 Hz Orchestra Pitch Tool &rarr;</a>
                 <a href="/interval-ear-trainer-frequency-ratio-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Pure Fifth Beat Frequency Guide &rarr;</a>
@@ -1321,7 +1321,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="erhuCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="erhuCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate Erhu Frequencies &amp; Key Fingering &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
@@ -1471,7 +1471,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="kalCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="kalCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Update 17-Key Tine Map &amp; Hammer Guide &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
@@ -1629,7 +1629,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="pipaCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="pipaCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate Pipa String Frequencies &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
@@ -1778,11 +1778,11 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="facCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="facCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate FACGCE Capo Notes &amp; Tension &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Alternate Tuning &amp; Chord eBooks &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#047857 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Alternate Tuning &amp; Chord eBooks &rarr;</a>
                 <a href="/guitar-string-gauge-tension-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">String Gauge Tension Calculator &rarr;</a>
               </div>
             </div>
@@ -1930,7 +1930,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="oudCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="oudCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate Oud Course Frequencies &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
@@ -2089,7 +2089,7 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="shamiCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="shamiCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate Shamisen 3-String Hz &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
@@ -2243,11 +2243,11 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="dadCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="dadCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate DADGAD Capo Notes &amp; Tension &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Guitar Alternate Tuning &amp; Chord eBooks &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#047857 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Browse Guitar Alternate Tuning &amp; Chord eBooks &rarr;</a>
                 <a href="/drop-d-alternate-guitar-tuning-chart" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Alternate Guitar Tuning Chart &rarr;</a>
               </div>
             </div>
@@ -2398,11 +2398,11 @@ const SEO_PAGES = [
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" id="dcCalcBtn" style="background:#059669 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              <button type="button" id="dcCalcBtn" style="background:#047857 !important; color:#ffffff !important;" class="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
                 Calculate Drop C Gauge &amp; Target Hz &rarr;
               </button>
               <div class="flex flex-wrap gap-2">
-                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#059669 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Scale &amp; Riff eBooks &rarr;</a>
+                <a href="https://bbux.me/b9xCEBDSZ" target="_blank" rel="sponsored noopener" style="display:inline-block; background:#047857 !important; color:#ffffff !important; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Explore Guitar Scale &amp; Riff eBooks &rarr;</a>
                 <a href="/guitar-string-gauge-tension-calculator" style="display:inline-block; background:#1e293b; color:#e2e8f0 !important; border:1px solid #334155; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.75rem; text-decoration:none !important;">Drop C String Gauge Tension Calc &rarr;</a>
               </div>
             </div>
@@ -2854,7 +2854,7 @@ function buildPreRenderedBodyHtml(page) {
           html.dark #seo-static-guide .bg-emerald-50,
           html.dark #seo-static-guide [class*="bg-emerald-950"] {
             background-color: #064e3b !important;
-            border-color: #059669 !important;
+            border-color: #047857 !important;
             color: #ecfdf5 !important;
           }
           html.dark #seo-static-guide [class*="text-slate-900"],
@@ -2894,8 +2894,8 @@ function buildPreRenderedBodyHtml(page) {
 
           /* High-contrast CTA buttons in both themes (>= 5.4:1 white text) */
           #seo-static-guide .bg-emerald-600,
-          #seo-static-guide a[style*="#059669"],
-          #seo-static-guide button[style*="#059669"] {
+          #seo-static-guide a[style*="#047857"],
+          #seo-static-guide button[style*="#047857"] {
             background-color: #047857 !important;
             color: #ffffff !important;
           }
