@@ -2782,34 +2782,132 @@ function buildPreRenderedBodyHtml(page) {
       </div>`;
 
   const guideHtml = `
-    <div id="seo-static-guide" class="lp-shell bg-slate-50 text-slate-900 font-sans border-t border-slate-200">
+    <div id="seo-static-guide" class="lp-shell bg-[#f0f5fc] text-slate-900 font-sans border-t border-slate-200 transition-colors duration-300">
         <style>
-          #seo-static-guide section[class*="bg-slate-900"],
-          #seo-static-guide div[class*="bg-slate-900"],
-          #seo-static-guide div[class*="bg-slate-950"] {
+          /* Light Mode (default): strict >= 4.5:1 WCAG AA contrast across all legacy and daylight blocks */
+          html:not(.dark) #seo-static-guide {
+            background-color: #f0f5fc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="bg-slate-900"],
+          html:not(.dark) #seo-static-guide [class*="bg-slate-950"] {
             background-color: #ffffff !important;
-            border-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
             color: #0f172a !important;
           }
-          #seo-static-guide [class*="text-slate-100"],
-          #seo-static-guide [class*="text-slate-200"] { color: #0f172a !important; }
-          #seo-static-guide [class*="text-slate-300"],
-          #seo-static-guide [class*="text-slate-400"] { color: #475569 !important; }
-          #seo-static-guide [class*="border-slate-800"],
-          #seo-static-guide [class*="border-slate-700"] { border-color: #e2e8f0 !important; }
-          #seo-static-guide a[class*="text-emerald-400"],
-          #seo-static-guide a[class*="text-emerald-300"] { color: #047857 !important; }
-          #seo-static-guide td[class*="text-emerald-400"],
-          #seo-static-guide span[class*="text-emerald-400"] { color: #047857 !important; }
+          html:not(.dark) #seo-static-guide [class*="bg-emerald-950"] {
+            background-color: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #064e3b !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="text-slate-100"],
+          html:not(.dark) #seo-static-guide [class*="text-slate-200"],
+          html:not(.dark) #seo-static-guide [class*="text-slate-900"] {
+            color: #0f172a !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="text-slate-300"],
+          html:not(.dark) #seo-static-guide [class*="text-slate-400"],
+          html:not(.dark) #seo-static-guide [class*="text-slate-500"],
+          html:not(.dark) #seo-static-guide [class*="text-slate-600"],
+          html:not(.dark) #seo-static-guide [class*="text-slate-700"] {
+            color: #334155 !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="border-slate-800"],
+          html:not(.dark) #seo-static-guide [class*="border-slate-700"] {
+            border-color: #cbd5e1 !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="border-emerald-800"],
+          html:not(.dark) #seo-static-guide [class*="border-emerald-700"] {
+            border-color: #6ee7b7 !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="text-emerald-300"],
+          html:not(.dark) #seo-static-guide [class*="text-emerald-400"],
+          html:not(.dark) #seo-static-guide [class*="text-emerald-800"],
+          html:not(.dark) #seo-static-guide [class*="text-emerald-900"] {
+            color: #065f46 !important;
+          }
+          html:not(.dark) #seo-static-guide [class*="text-blue-700"] {
+            color: #1d4ed8 !important;
+          }
+          html:not(.dark) #seo-static-guide input,
+          html:not(.dark) #seo-static-guide select {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #94a3b8 !important;
+          }
+
+          /* Dark Mode (html.dark): seamless full-page dark theme >= 4.5:1 WCAG AA contrast */
+          html.dark #seo-static-guide {
+            background-color: #070a0f !important;
+            color: #f1f5f9 !important;
+            border-color: #1e293b !important;
+          }
+          html.dark #seo-static-guide .bg-white,
+          html.dark #seo-static-guide .bg-slate-50,
+          html.dark #seo-static-guide [class*="bg-slate-900"],
+          html.dark #seo-static-guide [class*="bg-slate-950"] {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+          }
+          html.dark #seo-static-guide .bg-emerald-50,
+          html.dark #seo-static-guide [class*="bg-emerald-950"] {
+            background-color: #064e3b !important;
+            border-color: #059669 !important;
+            color: #ecfdf5 !important;
+          }
+          html.dark #seo-static-guide [class*="text-slate-900"],
+          html.dark #seo-static-guide [class*="text-slate-800"],
+          html.dark #seo-static-guide [class*="text-slate-700"],
+          html.dark #seo-static-guide [class*="text-slate-100"],
+          html.dark #seo-static-guide [class*="text-slate-200"] {
+            color: #f1f5f9 !important;
+          }
+          html.dark #seo-static-guide [class*="text-slate-600"],
+          html.dark #seo-static-guide [class*="text-slate-500"],
+          html.dark #seo-static-guide [class*="text-slate-400"],
+          html.dark #seo-static-guide [class*="text-slate-300"] {
+            color: #cbd5e1 !important;
+          }
+          html.dark #seo-static-guide [class*="border-slate-200"],
+          html.dark #seo-static-guide [class*="border-slate-300"],
+          html.dark #seo-static-guide [class*="border-slate-800"],
+          html.dark #seo-static-guide [class*="border-slate-700"] {
+            border-color: #334155 !important;
+          }
+          html.dark #seo-static-guide [class*="text-blue-700"] {
+            color: #7dd3fc !important;
+          }
+          html.dark #seo-static-guide [class*="text-emerald-300"],
+          html.dark #seo-static-guide [class*="text-emerald-400"],
+          html.dark #seo-static-guide [class*="text-emerald-800"],
+          html.dark #seo-static-guide [class*="text-emerald-900"] {
+            color: #6ee7b7 !important;
+          }
+          html.dark #seo-static-guide input,
+          html.dark #seo-static-guide select {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+          }
+
+          /* High-contrast CTA buttons in both themes (>= 5.4:1 white text) */
+          #seo-static-guide .bg-emerald-600,
+          #seo-static-guide a[style*="#059669"],
+          #seo-static-guide button[style*="#059669"] {
+            background-color: #047857 !important;
+            color: #ffffff !important;
+          }
+          #seo-static-guide .bg-sky-600 {
+            background-color: #0369a1 !important;
+            color: #ffffff !important;
+          }
           #seo-static-guide a[style*="color:#ffffff"],
           #seo-static-guide a[style*="color: #ffffff"],
           #seo-static-guide button[style*="color:#ffffff"],
-          #seo-static-guide button[style*="color: #ffffff"] { color: #ffffff !important; }
-          #seo-static-guide input,
-          #seo-static-guide select {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
+          #seo-static-guide button[style*="color: #ffffff"] {
+            color: #ffffff !important;
           }
         </style>
         <section aria-label="${page.instrumentName} Reference Guide" class="max-w-7xl mx-auto px-4 py-8 space-y-6">
@@ -2931,43 +3029,43 @@ function injectPageSeo(templateHtml, page) {
 
   let html = templateHtml;
 
-  // Replace <title>
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title}</title>`);
+  // Replace <title> (callback-safe against $ backreferences)
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${page.title}</title>`);
 
   // Replace meta description
   html = html.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
-    `<meta name="description" content="${page.description}" />`
+    () => `<meta name="description" content="${page.description}" />`
   );
 
   // Replace canonical
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
-    `<link rel="canonical" href="${fullUrl}" />`
+    () => `<link rel="canonical" href="${fullUrl}" />`
   );
 
   // Replace OpenGraph title, description, url
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:title" content="${page.title}" />`
+    () => `<meta property="og:title" content="${page.title}" />`
   );
   html = html.replace(
     /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:description" content="${page.description}" />`
+    () => `<meta property="og:description" content="${page.description}" />`
   );
   html = html.replace(
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:url" content="${fullUrl}" />`
+    () => `<meta property="og:url" content="${fullUrl}" />`
   );
 
   // Replace JSON-LD script
   html = html.replace(
     /<script id="seo-json-ld" type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script id="seo-json-ld" type="application/ld+json">\n${jsonLd}\n    </script>`
+    () => `<script id="seo-json-ld" type="application/ld+json">\n${jsonLd}\n    </script>`
   );
 
   // Inject pre-rendered shell inside <div id="root">...</div> and persistent SEO guide outside #root
-  html = html.replace('<div id="root"></div>', `<div id="root">${rootHtml}\n    </div>\n${guideHtml}`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${rootHtml}\n    </div>\n${guideHtml}`);
 
   return { html, bodyHtml };
 }
