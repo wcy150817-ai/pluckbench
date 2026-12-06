@@ -3,10 +3,15 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 
-// Register PWA Service Worker for offline & home-screen installation
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// Clean up any legacy Service Workers from earlier builds so crawlers and browsers always receive fresh HTML
+if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => {
+        regs.forEach((reg) => reg.unregister().catch(() => {}));
+      })
+      .catch(() => {});
   });
 }
 

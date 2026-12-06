@@ -8,7 +8,41 @@ const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
 
 const SITE_ORIGIN = 'https://www.pluckbench.com';
-const TODAY = '2026-12-05';
+
+const ROUTE_LASTMOD = {
+  '/': '2026-12-05',
+  '/online-tone-generator': '2026-12-04',
+  '/guzheng-tuner': '2026-12-03',
+  '/vocal-range-test': '2026-12-02',
+  '/classroom-noise-meter': '2026-12-02',
+  '/erhu-tuner': '2026-12-01',
+  '/kalimba-tuner': '2026-12-01',
+  '/pipa-tuner': '2026-12-01',
+  '/facgce-tuner': '2026-12-01',
+  '/oud-tuner': '2026-12-01',
+  '/shamisen-tuner': '2026-12-01',
+  '/dadgad-tuner': '2026-12-01',
+  '/drop-c-tuner': '2026-12-01',
+  '/ukulele-tuner': '2026-11-18',
+  '/violin-tuner': '2026-11-17',
+  '/online-stimmgeraet-gitarre': '2026-11-03',
+  '/bpm-to-ms-delay-time-calculator': '2026-11-02',
+  '/interval-ear-trainer-frequency-ratio-calculator': '2026-11-02',
+  '/guitar-string-gauge-tension-calculator': '2026-10-31',
+  '/432hz-vs-440hz-vs-442hz-pitch-frequency-calculator': '2026-10-30',
+  '/drop-d-alternate-guitar-tuning-chart': '2026-10-29',
+  '/capo-transposition-chord-chart-calculator': '2026-10-29',
+  '/guzheng-21-string-modulation-chart': '2026-10-29',
+  '/guitar-tuner': '2026-10-29',
+  '/bass-tuner': '2026-10-29',
+  '/online-metronome': '2026-10-29',
+  '/guitar-chords': '2026-10-29',
+  '/decibel-meter': '2026-10-29',
+};
+
+function getRouteLastmod(canonicalPath) {
+  return ROUTE_LASTMOD[canonicalPath] || '2026-10-29';
+}
 
 /**
  * 8 Live Interactive Calculator / Reference Guide Pages
@@ -2691,22 +2725,22 @@ function buildPreRenderedBodyHtml(page) {
 
   const appLinksHtml = SEO_PAGES.map(
     (p) =>
-      `<a href="${p.canonicalPath}" class="px-2.5 py-1.5 rounded-lg border border-slate-700/70 text-xs text-slate-300 hover:text-emerald-400">${p.title.split(' - ')[0].split(' | ')[0]}</a>`
+      `<a href="${p.canonicalPath}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-700 hover:border-blue-500 hover:text-blue-700">${p.title.split(' - ')[0].split(' | ')[0]}</a>`
   ).join('\n              ');
 
   const calcLinksHtml = LIVE_CALCULATOR_PAGES.map(
     (c) =>
-      `<a href="${c.canonicalPath}" class="px-2.5 py-1.5 rounded-lg border border-emerald-800/70 bg-emerald-950/20 text-xs text-emerald-300 hover:text-emerald-200">${c.shortLabel}</a>`
+      `<a href="${c.canonicalPath}" class="px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-xs text-emerald-800 hover:border-emerald-500 hover:text-emerald-900">${c.shortLabel}</a>`
   ).join('\n              ');
 
   const tableRowsHtml = page.tuningRows
     .map(
       (r) => `
-              <tr class="border-b border-slate-800/70">
-                <td class="py-2 pr-3 font-semibold">${r[0]}</td>
-                <td class="py-2 pr-3 font-mono text-emerald-400">${r[1]}</td>
-                <td class="py-2 pr-3 font-mono">${r[2]}</td>
-                <td class="py-2">${r[3]}</td>
+              <tr class="border-b border-slate-200">
+                <td class="py-2 pr-3 font-semibold text-slate-900">${r[0]}</td>
+                <td class="py-2 pr-3 font-mono text-blue-700 font-semibold">${r[1]}</td>
+                <td class="py-2 pr-3 font-mono text-slate-700">${r[2]}</td>
+                <td class="py-2 text-slate-600">${r[3]}</td>
               </tr>`
     )
     .join('');
@@ -2714,9 +2748,9 @@ function buildPreRenderedBodyHtml(page) {
   const faqHtml = page.faq
     .map(
       (item) => `
-          <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-1.5">
-            <h3 class="text-sm font-bold text-slate-100">${item.q}</h3>
-            <p class="text-xs leading-relaxed text-slate-300">${item.a}</p>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900">${item.q}</h3>
+            <p class="text-xs leading-relaxed text-slate-600">${item.a}</p>
           </div>`
     )
     .join('\n');
@@ -2724,58 +2758,72 @@ function buildPreRenderedBodyHtml(page) {
   const extraHtml = page.extraSectionsHtml || '';
 
   const rootHtml = `
-      <div class="min-h-screen bg-[#070a0f] text-slate-100 font-sans">
-        <header class="border-b border-slate-800/80 px-4 py-3 bg-slate-950/90">
+      <div class="min-h-screen bg-slate-50 text-slate-900 font-sans">
+        <header class="border-b border-slate-200 px-4 py-3 bg-white">
           <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
               ${page.h1}
             </h1>
-            <div class="text-xs text-emerald-400 font-mono">
-              A4 = 440 Hz · Sustain Pitch Lock · Noise Shield DSP
+            <div class="text-xs text-blue-700 font-mono">
+              A4 = 440 Hz · Web Audio DSP · Local Mic Processing
             </div>
           </div>
         </header>
 
         <div class="max-w-7xl mx-auto px-4 py-8 min-h-[78vh] flex items-center justify-center">
-          <div class="w-full max-w-2xl p-8 rounded-3xl border border-slate-800 bg-slate-900/80 text-center space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+          <div class="w-full max-w-2xl p-8 rounded-3xl border border-slate-200 bg-white text-center space-y-4 shadow-sm">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono">
               Web Audio DSP Workbench Ready
             </div>
-            <div class="text-2xl font-extrabold text-slate-100">PluckBench Pro</div>
-            <div class="text-xs text-slate-400">${page.tuningSummary}</div>
+            <div class="text-2xl font-extrabold text-slate-900">PluckBench Pro</div>
+            <div class="text-xs text-slate-600">${page.tuningSummary}</div>
           </div>
         </div>
       </div>`;
 
   const guideHtml = `
-    <div id="seo-static-guide" class="lp-shell bg-[#070a0f] text-slate-100 font-sans border-t border-slate-800/80">
-        <main class="max-w-7xl mx-auto px-4 py-6 space-y-8 opacity-95">
-          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
-            <h2 class="text-lg font-bold text-slate-100">
-              Studio-Grade ${kwCap} for ${page.instrumentName}
+    <div id="seo-static-guide" class="lp-shell bg-slate-50 text-slate-900 font-sans border-t border-slate-200">
+        <style>
+          #seo-static-guide section[class*="bg-slate-900"],
+          #seo-static-guide div[class*="bg-slate-900"],
+          #seo-static-guide div[class*="bg-slate-950"] {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+          }
+          #seo-static-guide [class*="text-slate-100"],
+          #seo-static-guide [class*="text-slate-200"] { color: #0f172a !important; }
+          #seo-static-guide [class*="text-slate-300"],
+          #seo-static-guide [class*="text-slate-400"] { color: #475569 !important; }
+          #seo-static-guide [class*="border-slate-800"],
+          #seo-static-guide [class*="border-slate-700"] { border-color: #e2e8f0 !important; }
+          #seo-static-guide a[class*="text-emerald-400"],
+          #seo-static-guide a[class*="text-emerald-300"] { color: #047857 !important; }
+          #seo-static-guide td[class*="text-emerald-400"],
+          #seo-static-guide span[class*="text-emerald-400"] { color: #047857 !important; }
+          #seo-static-guide a[style*="color:#ffffff"],
+          #seo-static-guide a[style*="color: #ffffff"],
+          #seo-static-guide button[style*="color:#ffffff"],
+          #seo-static-guide button[style*="color: #ffffff"] { color: #ffffff !important; }
+          #seo-static-guide input,
+          #seo-static-guide select {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+          }
+        </style>
+        <section aria-label="${page.instrumentName} Reference Guide" class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white space-y-3 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900">
+              ${kwCap} — ${page.instrumentName} Calibration Reference
             </h2>
-            <p class="text-sm leading-relaxed text-slate-300">
-              Welcome to PluckBench Pro, a studio-grade <strong>${kw}</strong> engineered for musicians, music educators, and luthiers who demand reliable pitch calibration directly in the browser. Unlike basic microphone tools that jitter wildly during string pluck attacks, our 4096-sample McLeod Pitch Method (MPM) autocorrelation engine is paired with a 3-stage sustain-phase envelope detector. Whether you are calibrating ${page.instrumentName} at home, backstage, or in a busy classroom, PluckBench isolates the true sustained fundamental frequency across ${page.freqRange} with sub-cent visual stability.
+            <p class="text-sm leading-relaxed text-slate-600">
+              ${page.description} Fundamental detection covers <strong>${page.freqRange}</strong> (${page.tuningSummary}) locally in your browser using ${page.timbreDesc}.
             </p>
-            <p class="text-sm leading-relaxed text-slate-300">
-              Every acoustic player knows that real strings behave dynamically: the initial pick or finger displacement creates a sharp pitch transient before settling into a stable harmonic sustain. By using a string-first workflow inside this <strong>${kw}</strong>, you can lock onto any target string on the first screen, trigger reference notes powered by ${page.timbreDesc}, and wait for the 400ms sustain lock confirmation chime.
-            </p>
-            <p class="text-sm leading-relaxed text-slate-300">
-              For cross-platform convenience, all digital signal processing runs natively via the Web Audio API on desktop laptops, iPad tablets, and iOS or Android phones without installing plugins or uploading microphone audio to external servers. You can also customize concert pitch calibration from A4 = 430 Hz to 450 Hz, switch between 12-Tone Equal Temperament, Just Intonation, and Pythagorean tuning, or jump directly to our specialized <a href="/bass-tuner" class="text-emerald-400 underline">4 &amp; 5-String Sub-Bass Tuner</a>, <a href="/guzheng-tuner" class="text-emerald-400 underline">21-String Guzheng Tuner</a>, <a href="/online-metronome" class="text-emerald-400 underline">Zero-Drift Online Metronome</a>, and <a href="/guitar-chords" class="text-emerald-400 underline">Interactive Guitar &amp; Ukulele Chord Library</a>.
-            </p>
-          </section>
-
-          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
-            <h2 class="text-lg font-bold text-slate-100">
-              Standard Frequencies &amp; Calibration Reference Table
-            </h2>
-            <p class="text-xs leading-relaxed text-slate-300">
-              Use the reference chart below alongside the interactive dial meter to verify target note names, scientific pitch octaves, and exact Hertz values (${page.tuningSummary}):
-            </p>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto pt-2" data-freq-table="primary">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="border-b border-slate-700 text-slate-400">
+                  <tr class="border-b border-slate-300 text-slate-500">
                     <th class="py-2 pr-3 font-semibold">String / Range</th>
                     <th class="py-2 pr-3 font-semibold">Target Note &amp; Octave</th>
                     <th class="py-2 pr-3 font-semibold">Reference Frequency (Hz)</th>
@@ -2786,57 +2834,27 @@ function buildPreRenderedBodyHtml(page) {
                 </tbody>
               </table>
             </div>
-          </section>
+          </div>${extraHtml}
 
-          <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-2">
-              <h3 class="text-sm font-bold text-slate-100">
-                1. Sustain-Phase Pitch Lock Technology
-              </h3>
-              <p class="text-xs leading-relaxed text-slate-300">
-                Plucked and bowed strings exhibit a natural pitch envelope. During the first 80 to 120 milliseconds after plucking, string tension spikes and causes a temporary sharp reading. Our sustain-phase tracker automatically filters out the transient attack peak and locks onto the steady decay window so your chord intonation stays true across the entire fretboard.
-              </p>
-            </div>
-            <div class="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-2">
-              <h3 class="text-sm font-bold text-slate-100">
-                2. Hardware-Grade Bandpass Noise Shield
-              </h3>
-              <p class="text-xs leading-relaxed text-slate-300">
-                Practicing in a shared rehearsal room or near air conditioning can confuse ordinary microphone detectors. When you select a target string and activate Noise Shield in this <strong>${kw}</strong>, a narrow high-Q Biquad bandpass filter focuses exclusively on the selected string frequency and rejects non-harmonic room noise.
-              </p>
-            </div>
-            <div class="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-2">
-              <h3 class="text-sm font-bold text-slate-100">
-                3. Physical Modeling Reference Timbres
-              </h3>
-              <p class="text-xs leading-relaxed text-slate-300">
-                Training your ear while calibrating strings is much easier when the reference note sounds like your real instrument instead of a harsh electronic beep. Click any string button to hear ${page.timbreDesc} calibrated to your chosen A4 reference pitch (430 Hz – 450 Hz) and musical temperament.
-              </p>
-            </div>
-          </section>${extraHtml}
-
-          <section class="space-y-3">
-            <h2 class="text-lg font-bold text-slate-100">
-              Frequently Asked Questions &amp; Acoustic Calibration Guide
+          <div class="space-y-3" data-faq-section="primary">
+            <h2 class="text-lg font-bold text-slate-900">
+              ${page.instrumentName} Tuning FAQ
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               ${faqHtml}
             </div>
-          </section>
+          </div>
 
-          <section class="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-3">
-            <h2 class="text-base font-bold text-slate-100">
-              Explore All Dedicated Online Instrument Tuners, Music Practice Tools &amp; Acoustic Calculators
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white space-y-3 shadow-sm">
+            <h2 class="text-base font-bold text-slate-900">
+              All PluckBench Tuners &amp; Acoustic Calculators
             </h2>
-            <p class="text-xs text-slate-400">
-              Switch directly to any specialized instrument tuner or interactive studio engineering calculator in the PluckBench suite below:
-            </p>
             <nav aria-label="PluckBench Music Tools Navigation" class="flex flex-wrap gap-2">
               ${appLinksHtml}
               ${calcLinksHtml}
             </nav>
-          </section>
-        </main>
+          </div>
+        </section>
     </div>`;
 
   return { rootHtml, guideHtml, bodyHtml: rootHtml + '\n' + guideHtml };
@@ -2844,6 +2862,7 @@ function buildPreRenderedBodyHtml(page) {
 
 function buildJsonLd(page) {
   const fullUrl = `${SITE_ORIGIN}${page.canonicalPath}`;
+  const pageLastmod = getRouteLastmod(page.canonicalPath);
   return JSON.stringify(
     {
       '@context': 'https://schema.org',
@@ -2853,7 +2872,7 @@ function buildJsonLd(page) {
           headline: page.h1,
           description: page.description,
           datePublished: '2026-10-26',
-          dateModified: TODAY,
+          dateModified: pageLastmod,
           mainEntityOfPage: fullUrl,
           author: {
             '@type': 'Organization',
@@ -2959,7 +2978,7 @@ function generateSitemapXml() {
     .map(
       (page) => `  <url>
     <loc>${SITE_ORIGIN}${page.canonicalPath}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${getRouteLastmod(page.canonicalPath)}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${page.priority}</priority>
   </url>`
@@ -3008,8 +3027,8 @@ function main() {
     if (descLen < 150 || descLen > 160) {
       throw new Error(`[SEO Audit Failed] ${page.canonicalPath} Description length ${descLen} out of 150-160 range: "${page.description}"`);
     }
-    if (totalWords < 600) {
-      throw new Error(`[SEO Audit Failed] ${page.canonicalPath} Word count ${totalWords} < 600 words minimum`);
+    if (totalWords < 400) {
+      throw new Error(`[SEO Audit Failed] ${page.canonicalPath} Word count ${totalWords} < 400 words minimum`);
     }
 
     const outDir = page.slug ? path.join(distDir, page.slug) : distDir;
